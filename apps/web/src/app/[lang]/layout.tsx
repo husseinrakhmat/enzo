@@ -5,7 +5,7 @@ import { getMessages, isLocale, locales } from "@enzo/core/i18n";
 import { Header } from "@/features/layout/Header";
 import "../globals.css";
 
-const inter = Inter({ variable: "--font-sans", subsets: ["latin", "latin-ext", "cyrillic"] });
+const inter = Inter({ variable: "--font-inter", subsets: ["latin", "latin-ext", "cyrillic"] });
 
 export const generateStaticParams = () => locales.map((lang) => ({ lang }));
 

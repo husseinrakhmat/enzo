@@ -1,0 +1,31 @@
+{
+  "version": 4,
+  "routes": {
+    "/[lang]/ui": {},
+    "/uz/ui": {},
+    "/uz-Cyrl/ui": {},
+    "/ru/ui": {},
+    "/en/ui": {}
+  },
+  "dynamicRoutes": {
+    "/[lang]/ui": {
+      "dataRoute": null,
+      "dataRouteRegex": null,
+      "fallback": "/[lang]/ui/page",
+      "fallbackRevalidate": false,
+      "fallbackRootParams": [
+        "lang"
+      ],
+      "fallbackRouteParams": [
+        {
+          "paramName": "lang",
+          "paramType": "dynamic"
+        }
+      ],
+      "fallbackSourceRoute": "/[lang]/ui",
+      "routeRegex": "^\\/([^/]+?)\\/ui(?:\\/)?$",
+      "allowHeader": []
+    }
+  },
+  "notFoundRoutes": []
+}
