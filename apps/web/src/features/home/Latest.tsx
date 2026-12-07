@@ -117,6 +117,8 @@ function Spin({ p, i, t, locale }: { p: ProductCardData; i: number; t: T; locale
   };
 
   const img = p.image!;
+  // Haqiqiy orqa surat (/showcase/NN-nom-back.webp); bo'lmasa avvalgidek old rasm
+  const back = /^\/showcase\/\d+-[a-z-]+\.webp$/.test(img) ? img.replace(/\.webp$/, "-back.webp") : img;
   const sale = p.compare_at_price && p.compare_at_price > p.price;
   return (
     <article data-reveal style={{ transitionDelay: `${i * 140}ms` }} className="group">
@@ -134,9 +136,9 @@ function Spin({ p, i, t, locale }: { p: ProductCardData; i: number; t: T; locale
             ))}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img ref={front} src={img} alt={p.title} draggable={false} className="latest-img" style={{ transform: "translateZ(5px)", backfaceVisibility: "hidden" }} />
-            {/* Orqa yuz: ko'zgu aksi, biroz soyada */}
+            {/* Orqa yuz: haqiqiy orqa surat, biroz soyada */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={img} alt="" draggable={false} aria-hidden className="latest-img latest-back" style={{ transform: "translateZ(-5px) rotateY(180deg)", backfaceVisibility: "hidden" }} />
+            <img src={back} onError={(e) => { if (e.currentTarget.src !== new URL(img, location.href).href) e.currentTarget.src = img; }} alt="" draggable={false} aria-hidden className="latest-img latest-back" style={{ transform: "translateZ(-5px) rotateY(180deg)", backfaceVisibility: "hidden" }} />
           </div>
         </div>
         <span className="latest-shadow" aria-hidden />

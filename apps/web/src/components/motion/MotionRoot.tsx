@@ -27,6 +27,7 @@ export function MotionRoot() {
     const setScroll = (y: number) => root.style.setProperty("--scroll", String(Math.round(y)));
     if (!reduce) {
       lenis = new Lenis({ autoRaf: true, lerp: 0.09, wheelMultiplier: 0.9 });
+      (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
       lenis.on("scroll", (l: Lenis) => setScroll(l.scroll));
     } else addEventListener("scroll", () => setScroll(scrollY), { passive: true });
 

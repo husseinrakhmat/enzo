@@ -96,7 +96,7 @@ export function ProductRail({ eyebrow, title, more, href, items, locale, saleLab
 
 export function AiStylist({ t, stylist, products, locale }: { t: Messages["home"]["ai"]; stylist: Messages["stylist"]; products: Product[]; locale: Locale }) {
   return (
-    <section className={`${wrap} py-24`}>
+    <section id="stylist" className={`${wrap} scroll-mt-20 py-24`}>
       <div data-reveal="scale" className="group/ai relative overflow-hidden rounded-[2.5rem] bg-sage px-6 py-16 text-white shadow-raised md:px-16 md:py-20">
         <div className="pointer-events-none absolute -right-24 -top-24 size-96 animate-[float_9s_ease-in-out_infinite] rounded-full bg-moss/40 blur-3xl" aria-hidden />
         <div className="pointer-events-none absolute -bottom-32 left-1/3 size-80 animate-[float_12s_ease-in-out_infinite_reverse] rounded-full bg-mist/20 blur-3xl" aria-hidden />
