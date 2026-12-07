@@ -1,3 +1,0 @@
-module.exports=[9425,a=>{"use strict";var b=a.i(50944),c=a.i(72131),d=a.i(51444);a.s(["LiveRefresh",0,function({tables:a,filter:e}){let f=(0,b.useRouter)();return(0,c.useEffect)(()=>{let b=(0,d.f)(),c=b.channel(`live:${a.join(",")}:${e??""}`);for(let b of a)c.on("postgres_changes",{event:"*",schema:"public",table:b,...e?{filter:e}:{}},()=>f.refresh());return c.subscribe(),()=>{b.removeChannel(c)}},[f,a,e]),null}])}];
-
-//# sourceMappingURL=apps_web_src_features_delivery_LiveRefresh_tsx_04ugge3ribt6k._.js.map
