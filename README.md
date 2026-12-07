@@ -21,3 +21,14 @@ npm install && npm run dev
 - Telefon (SMS): Providers → Phone, SMS provayder (Twilio / Vonage yoki Send SMS hook orqali Eskiz.uz).
 - Google: Providers → Google, Google Cloud'dan Client ID/Secret; Redirect URL: `<sayt>/auth/callback`.
 - Telegram: @BotFather'da bot, `/setdomain` bilan sayt domeni; `.env`ga `TELEGRAM_BOT_TOKEN`, `NEXT_PUBLIC_TELEGRAM_BOT_USERNAME`, `SUPABASE_SERVICE_ROLE_KEY`.
+
+## To'lov va yetkazish (3-bosqich)
+Kabinetlarda ko'rsatiladigan webhook manzillari (`NEXT_PUBLIC_SITE_URL` = sayt domeni):
+- Payme: `POST /api/pay/payme` — kalit `PAYME_KEY`, test uchun `PAYME_TEST=true`
+- Click: `POST /api/pay/click/prepare` va `/api/pay/click/complete`
+- Uzum: `POST /api/pay/uzum/{check,create,confirm,reverse,status}`
+
+Naqd/terminal buyurtma va onlayn to'langan buyurtma uchun yetkazish yozuvi avtomatik yaratiladi.
+Kuryer `/[lang]/courier` sahifasida holatni o'zgartiradi; mijoz `/orders` da real vaqtda ko'radi.
+Kuryerni biriktirish (admin panel 4-bosqichda): `update deliveries set courier_id = '<uuid>' where order_id = '<order>';`
+Yetkazish narxi: `delivery_zones` jadvali (`'*'` = boshqa viloyatlar).

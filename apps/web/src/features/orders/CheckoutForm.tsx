@@ -8,15 +8,20 @@ import { placeOrderAction, type PlaceOrderInput } from "./actions";
 
 const methods = ["cash", "card_terminal", "click", "payme", "uzum"] as const;
 
-export function CheckoutForm({ t, tCart, tLogin, locale }: { t: Messages["checkout"]; tCart: Messages["cart"]; tLogin: string; locale: Locale }) {
+export type Zone = { region: string; fee: number; free_from: number | null };
+
+export function CheckoutForm({ t, tCart, tLogin, locale, zones }: { t: Messages["checkout"]; tCart: Messages["cart"]; tLogin: string; locale: Locale; zones: Zone[] }) {
   const lines = useCart();
   const router = useRouter();
   const [pending, start] = useTransition();
   const [error, setError] = useState<string | null>(null);
+  const [region, setRegion] = useState("Toshkent");
   const [payment, setPayment] = useState<PlaceOrderInput["payment"]>("cash");
 
   if (!lines.length) return <p className="text-zinc-500">{tCart.empty}</p>;
   const subtotal = lines.reduce((s, l) => s + l.price * l.quantity, 0);
+  const zone = zones.find((z) => z.region === region) ?? zones.find((z) => z.region === "*");
+  const fee = !zone ? 0 : zone.free_from != null && subtotal >= zone.free_from ? 0 : zone.fee;
 
   function submit(fd: FormData) {
     setError(null);
@@ -28,7 +33,7 @@ export function CheckoutForm({ t, tCart, tLogin, locale }: { t: Messages["checko
         promo: String(fd.get("promo") ?? ""),
         locale,
       });
-      if (res.ok) { cart.clear(); router.push(`/${locale}/orders?success=${res.orderId}`); }
+      if (res.ok) { cart.clear(); if (res.payUrl) window.location.assign(res.payUrl); else router.push(`/${locale}/orders?success=${res.orderId}`); }
       else setError(res.error);
     });
   }
@@ -37,7 +42,8 @@ export function CheckoutForm({ t, tCart, tLogin, locale }: { t: Messages["checko
   return (
     <form action={submit} className="grid gap-8 md:grid-cols-2">
       <div className="flex flex-col gap-3">
-        <input name="region" placeholder={t.region} className={input} defaultValue="Toshkent" required />
+        <input name="region" list="regions" placeholder={t.region} className={input} value={region} onChange={(e) => setRegion(e.target.value)} required />
+        <datalist id="regions">{zones.filter((z) => z.region !== "*").map((z) => <option key={z.region} value={z.region} />)}</datalist>
         <input name="city" placeholder={t.city} className={input} required />
         <input name="line1" placeholder={t.address} className={input} required minLength={3} />
         <input name="phone" placeholder={t.phone} className={input} defaultValue="+998" required inputMode="tel" />
@@ -55,7 +61,8 @@ export function CheckoutForm({ t, tCart, tLogin, locale }: { t: Messages["checko
           </div>
         ))}
         <input name="promo" placeholder={t.promo} className={input} />
-        <div className="flex justify-between font-semibold"><span>{tCart.total}</span><span>{formatMoney(subtotal, locale)}</span></div>
+        <div className="flex justify-between text-sm"><span>{t.delivery}</span><span>{fee ? formatMoney(fee, locale) : t.free}</span></div>
+        <div className="flex justify-between font-semibold"><span>{tCart.total}</span><span>{formatMoney(subtotal + fee, locale)}</span></div>
         {error === "login" ? (
           <Link href={`/${locale}/login`} className="text-sm text-red-600 underline">{t.loginRequired} → {tLogin}</Link>
         ) : error && <p className="text-sm text-red-600">{t.errors[error as keyof typeof t.errors] ?? t.errors.generic}</p>}

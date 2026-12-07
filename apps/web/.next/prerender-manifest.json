@@ -187,7 +187,44 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 10976,
+      "htmlSize": 11088,
+      "experimentalPPR": true,
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "next-action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(?:[\\w-]-Google|Google-[\\w-]|Chrome-Lighthouse|Slurp|DuckDuckBot|baiduspider|yandex|sogou|bitlybot|tumblr|vkShare|quora link preview|redditbot|ia_archiver|Bingbot|BingPreview|applebot|facebookexternalhit|facebookcatalog|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|SkypeUriPreview|Yeti|googleweblight).*"
+        }
+      ],
+      "initialRevalidateSeconds": 3600,
+      "initialExpireSeconds": 86400,
+      "srcRoute": "/[lang]/checkout",
+      "dataRoute": "/en/checkout.rsc",
+      "prefetchDataRoute": "/en/checkout.rsc",
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
+    "/en/courier": {
+      "renderingMode": "PARTIALLY_STATIC",
+      "routeType": "page",
+      "response": "initial",
+      "compute": "resuming",
+      "htmlSize": 2361,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -206,9 +243,8 @@
         }
       ],
       "initialRevalidateSeconds": false,
-      "srcRoute": "/[lang]/checkout",
-      "dataRoute": "/en/checkout.rsc",
-      "prefetchDataRoute": "/en/checkout.rsc",
+      "srcRoute": "/[lang]/courier",
+      "dataRoute": "/en/courier.rsc",
       "allowHeader": [
         "host",
         "x-matched-path",
@@ -223,7 +259,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 10804,
+      "htmlSize": 11052,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -259,7 +295,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 2223,
+      "htmlSize": 2363,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -435,7 +471,44 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 11439,
+      "htmlSize": 11573,
+      "experimentalPPR": true,
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "next-action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(?:[\\w-]-Google|Google-[\\w-]|Chrome-Lighthouse|Slurp|DuckDuckBot|baiduspider|yandex|sogou|bitlybot|tumblr|vkShare|quora link preview|redditbot|ia_archiver|Bingbot|BingPreview|applebot|facebookexternalhit|facebookcatalog|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|SkypeUriPreview|Yeti|googleweblight).*"
+        }
+      ],
+      "initialRevalidateSeconds": 3600,
+      "initialExpireSeconds": 86400,
+      "srcRoute": "/[lang]/checkout",
+      "dataRoute": "/ru/checkout.rsc",
+      "prefetchDataRoute": "/ru/checkout.rsc",
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
+    "/ru/courier": {
+      "renderingMode": "PARTIALLY_STATIC",
+      "routeType": "page",
+      "response": "initial",
+      "compute": "resuming",
+      "htmlSize": 2420,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -454,9 +527,8 @@
         }
       ],
       "initialRevalidateSeconds": false,
-      "srcRoute": "/[lang]/checkout",
-      "dataRoute": "/ru/checkout.rsc",
-      "prefetchDataRoute": "/ru/checkout.rsc",
+      "srcRoute": "/[lang]/courier",
+      "dataRoute": "/ru/courier.rsc",
       "allowHeader": [
         "host",
         "x-matched-path",
@@ -471,7 +543,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 11072,
+      "htmlSize": 11320,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -507,7 +579,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 2287,
+      "htmlSize": 2427,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -650,7 +722,44 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 11081,
+      "htmlSize": 11195,
+      "experimentalPPR": true,
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "next-action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(?:[\\w-]-Google|Google-[\\w-]|Chrome-Lighthouse|Slurp|DuckDuckBot|baiduspider|yandex|sogou|bitlybot|tumblr|vkShare|quora link preview|redditbot|ia_archiver|Bingbot|BingPreview|applebot|facebookexternalhit|facebookcatalog|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|SkypeUriPreview|Yeti|googleweblight).*"
+        }
+      ],
+      "initialRevalidateSeconds": 3600,
+      "initialExpireSeconds": 86400,
+      "srcRoute": "/[lang]/checkout",
+      "dataRoute": "/uz/checkout.rsc",
+      "prefetchDataRoute": "/uz/checkout.rsc",
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
+    "/uz/courier": {
+      "renderingMode": "PARTIALLY_STATIC",
+      "routeType": "page",
+      "response": "initial",
+      "compute": "resuming",
+      "htmlSize": 2373,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -669,9 +778,8 @@
         }
       ],
       "initialRevalidateSeconds": false,
-      "srcRoute": "/[lang]/checkout",
-      "dataRoute": "/uz/checkout.rsc",
-      "prefetchDataRoute": "/uz/checkout.rsc",
+      "srcRoute": "/[lang]/courier",
+      "dataRoute": "/uz/courier.rsc",
       "allowHeader": [
         "host",
         "x-matched-path",
@@ -686,7 +794,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 10844,
+      "htmlSize": 11092,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -722,7 +830,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 2240,
+      "htmlSize": 2380,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -865,7 +973,44 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 11564,
+      "htmlSize": 11688,
+      "experimentalPPR": true,
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "next-action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(?:[\\w-]-Google|Google-[\\w-]|Chrome-Lighthouse|Slurp|DuckDuckBot|baiduspider|yandex|sogou|bitlybot|tumblr|vkShare|quora link preview|redditbot|ia_archiver|Bingbot|BingPreview|applebot|facebookexternalhit|facebookcatalog|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|SkypeUriPreview|Yeti|googleweblight).*"
+        }
+      ],
+      "initialRevalidateSeconds": 3600,
+      "initialExpireSeconds": 86400,
+      "srcRoute": "/[lang]/checkout",
+      "dataRoute": "/uz-Cyrl/checkout.rsc",
+      "prefetchDataRoute": "/uz-Cyrl/checkout.rsc",
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
+    "/uz-Cyrl/courier": {
+      "renderingMode": "PARTIALLY_STATIC",
+      "routeType": "page",
+      "response": "initial",
+      "compute": "resuming",
+      "htmlSize": 2456,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -884,9 +1029,8 @@
         }
       ],
       "initialRevalidateSeconds": false,
-      "srcRoute": "/[lang]/checkout",
-      "dataRoute": "/uz-Cyrl/checkout.rsc",
-      "prefetchDataRoute": "/uz-Cyrl/checkout.rsc",
+      "srcRoute": "/[lang]/courier",
+      "dataRoute": "/uz-Cyrl/courier.rsc",
       "allowHeader": [
         "host",
         "x-matched-path",
@@ -901,7 +1045,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 11149,
+      "htmlSize": 11397,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -937,7 +1081,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 2328,
+      "htmlSize": 2468,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -1359,6 +1503,59 @@
         }
       ],
       "dataRouteRegex": "^/([^/]+?)/checkout\\.rsc$",
+      "prefetchDataRoute": null,
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
+    "/[lang]/courier": {
+      "experimentalPPR": true,
+      "remainingPrerenderableParams": [
+        {
+          "paramName": "lang",
+          "paramType": "dynamic"
+        }
+      ],
+      "throwOnEmptyStaticShell": false,
+      "renderingMode": "PARTIALLY_STATIC",
+      "routeType": "page",
+      "response": "empty",
+      "compute": "dynamic",
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "next-action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(?:[\\w-]-Google|Google-[\\w-]|Chrome-Lighthouse|Slurp|DuckDuckBot|baiduspider|yandex|sogou|bitlybot|tumblr|vkShare|quora link preview|redditbot|ia_archiver|Bingbot|BingPreview|applebot|facebookexternalhit|facebookcatalog|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|SkypeUriPreview|Yeti|googleweblight).*"
+        }
+      ],
+      "routeRegex": "^/([^/]+?)/courier(?:/)?$",
+      "dataRoute": "/[lang]/courier.rsc",
+      "fallback": null,
+      "fallbackRootParams": [
+        "lang"
+      ],
+      "fallbackSourceRoute": "/[lang]/courier",
+      "fallbackRouteParams": [
+        {
+          "paramName": "lang",
+          "paramType": "dynamic"
+        }
+      ],
+      "dataRouteRegex": "^/([^/]+?)/courier\\.rsc$",
       "prefetchDataRoute": null,
       "allowHeader": [
         "host",

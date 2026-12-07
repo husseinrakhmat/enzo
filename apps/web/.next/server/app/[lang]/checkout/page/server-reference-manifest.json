@@ -3,12 +3,44 @@
     "40778faa7a335b859fc54d1a10853084d6abb9a94a": {
       "workers": {
         "app/[lang]/checkout/page": {
-          "moduleId": 27900,
+          "moduleId": 40589,
           "async": false
         }
       },
       "exportedName": "placeOrderAction",
       "filename": "apps/web/src/features/orders/actions.ts"
+    },
+    "80d0d9a8a3d1d826ed3035a66970af353941d62c26": {
+      "workers": {
+        "app/[lang]/checkout/page": {
+          "moduleId": 40589,
+          "async": false,
+          "durability": "13214e70901c97f8721b3a1a957a7a5f"
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_0",
+      "filename": "apps/web/src/features/orders/zones.ts",
+      "durability": {
+        "13214e70901c97f8721b3a1a957a7a5f": {
+          "codeHash": "23468b34bc5d15492ecd9886a9a161a1",
+          "runtimeEnvVarsRead": [
+            "NEXT_OTEL_FETCH_DISABLED",
+            "NEXT_OTEL_PERFORMANCE_PREFIX",
+            "NEXT_OTEL_VERBOSE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_MAX_SIZE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_TTL",
+            "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+            "NEXT_PUBLIC_SUPABASE_URL",
+            "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY"
+          ],
+          "runtimeEnvVarsExistence": [
+            "NEXT_PRIVATE_DEBUG_CACHE",
+            "NEXT_PRIVATE_DEBUG_RUNTIME_DATA",
+            "NEXT_PRIVATE_DEBUG_VALIDATION",
+            "__NEXT_DEV_SERVER"
+          ]
+        }
+      }
     }
   },
   "edge": {}

@@ -1,0 +1,21 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 0, "column": 38}, "map": {"version":3,"sources":["../../../../../../apps/web/src/features/orders/zones.ts"],"sourcesContent":["import \"server-only\";\nimport { cacheLife, cacheTag } from \"next/cache\";\nimport { hasSupabase } from \"@/lib/supabase/env\";\nimport { createPublicClient } from \"@/lib/supabase/public\";\nimport type { Zone } from \"./CheckoutForm\";\n\nexport async function listZones(): Promise<Zone[]> {\n  \"use cache\";\n  cacheLife(\"hours\");\n  cacheTag(\"delivery_zones\");\n  if (!hasSupabase) return [{ region: \"*\", fee: 0, free_from: null }];\n  const { data } = await createPublicClient().from(\"delivery_zones\").select(\"region, fee, free_from\").eq(\"active\", true);\n  return data ?? [];\n}\n"],"names":["listZones","region","fee","free_from","data","from","select","eq"],"mappings":"wCACA,EAAA,EAAA,CAAA,CAAA,OACA,EAAA,EAAA,CAAA,CAAA,OACA,EAAA,EAAA,CAAA,CAAA,OAGO,IAAA,EAAA,eAAeA,EAIpB,GAFA,CAAA,EAAA,EAAA,SAAS,EAAC,SACV,CAAA,EAAA,EAAA,QAAQ,EAAC,kBACL,CAAC,EAAA,CAAW,CAAE,MAAO,CAAC,CAAEC,OAAQ,IAAKC,IAAK,EAAGC,UAAW,IAAK,EAAE,CACnE,GAAM,MAAEC,CAAI,CAAE,CAAG,MAAM,CAAA,EAAA,EAAA,CAAkB,IAAGC,IAAI,CAAC,kBAAkBC,MAAM,CAAC,0BAA0BC,EAAE,CAAC,UAAU,GACjH,OAAOH,GAAQ,EAAE,AACnB,MAPO,EAAA,OAAA,cAAA,CAAA,CAAA,EAAA,EAAA,uBAON,EAAA,CAAA,EAAA,EAAA,KAAA,EAPM,SAAeJ,QAAf,CAAA,EAAA,EAAA,KAAA,EAAA,UAAA,6CAAA,EAAA,EAAA,EAAA,8FAAeA"}},
+    {"offset": {"line": 0, "column": 628}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 656}, "map": {"version":3,"sources":["../../../../../../node_modules/next/src/server/route-modules/app-page/vendored/rsc/react.ts"],"sourcesContent":["module.exports = (\n  require('../../module.compiled') as typeof import('../../module.compiled')\n).vendored['react-rsc']!.React\n"],"names":["module","exports","require","vendored","React"],"mappings":"AAAAA,EAAOC,OAAO,CACZC,EAAQ,CAAA,CAAA,IAAA,GACRC,QAAQ,CAAC,YAAY,CAAEC,KAAK","ignoreList":[0]}},
+    {"offset": {"line": 0, "column": 705}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 712}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 768}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 775}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 893}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 900}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 1072}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 1079}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 1251}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 1258}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 1324}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 1331}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 1383}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
+}

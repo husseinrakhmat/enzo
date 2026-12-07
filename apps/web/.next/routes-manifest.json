@@ -23,6 +23,22 @@
   },
   "dynamicRoutes": [
     {
+      "page": "/api/pay/click/[action]",
+      "regex": "^/api/pay/click/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPaction": "nxtPaction"
+      },
+      "namedRegex": "^/api/pay/click/(?<nxtPaction>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/pay/uzum/[action]",
+      "regex": "^/api/pay/uzum/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPaction": "nxtPaction"
+      },
+      "namedRegex": "^/api/pay/uzum/(?<nxtPaction>[^/]+?)(?:/)?$"
+    },
+    {
       "page": "/[lang]",
       "regex": "^/([^/]+?)(?:/)?$",
       "routeKeys": {
@@ -84,6 +100,23 @@
         {
           "destination": "/[lang]/checkout.segments/$d$lang/checkout$segment",
           "source": "^/(?<nxtPlang>[^/]+?)/checkout\\.segments/\\$d\\$lang/checkout(?<segment>/__PAGE__\\.segment\\.rsc|\\.segment\\.rsc)(?:/)?$",
+          "routeKeys": {
+            "nxtPlang": "nxtPlang"
+          }
+        }
+      ]
+    },
+    {
+      "page": "/[lang]/courier",
+      "regex": "^/([^/]+?)/courier(?:/)?$",
+      "routeKeys": {
+        "nxtPlang": "nxtPlang"
+      },
+      "namedRegex": "^/(?<nxtPlang>[^/]+?)/courier(?:/)?$",
+      "prefetchSegmentDataRoutes": [
+        {
+          "destination": "/[lang]/courier.segments/$d$lang/courier$segment",
+          "source": "^/(?<nxtPlang>[^/]+?)/courier\\.segments/\\$d\\$lang/courier(?<segment>/__PAGE__\\.segment\\.rsc|\\.segment\\.rsc)(?:/)?$",
           "routeKeys": {
             "nxtPlang": "nxtPlang"
           }
@@ -238,6 +271,12 @@
       "regex": "^/api/auth/telegram(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/api/auth/telegram(?:/)?$"
+    },
+    {
+      "page": "/api/pay/payme",
+      "regex": "^/api/pay/payme(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/pay/payme(?:/)?$"
     },
     {
       "page": "/api/recommend",

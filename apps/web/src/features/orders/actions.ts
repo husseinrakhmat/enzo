@@ -2,6 +2,7 @@
 import { z } from "zod";
 import { isLocale } from "@enzo/core/i18n";
 import { createClient } from "@/lib/supabase/server";
+import { paymentUrl } from "@/features/payments/checkoutUrl";
 
 const input = z.object({
   items: z.array(z.object({ variant_id: z.string().uuid(), quantity: z.number().int().min(1).max(99) })).min(1).max(50),
@@ -11,7 +12,7 @@ const input = z.object({
   locale: z.string().refine(isLocale),
 });
 export type PlaceOrderInput = z.infer<typeof input>;
-export type PlaceOrderResult = { ok: true; orderId: string } | { ok: false; error: "login" | "invalid_promo" | "out_of_stock" | "address_required" | "generic" };
+export type PlaceOrderResult = { ok: true; orderId: string; payUrl: string | null } | { ok: false; error: "login" | "invalid_promo" | "out_of_stock" | "address_required" | "generic" };
 
 export async function placeOrderAction(raw: PlaceOrderInput): Promise<PlaceOrderResult> {
   const parsed = input.safeParse(raw);
@@ -29,5 +30,7 @@ export async function placeOrderAction(raw: PlaceOrderInput): Promise<PlaceOrder
     const known = ["invalid_promo", "out_of_stock", "address_required"].find((k) => error.message.startsWith(k));
     return { ok: false, error: (known as PlaceOrderResult extends { error: infer E } ? E : never) ?? "generic" };
   }
-  return { ok: true, orderId: data as string };
+  const orderId = data as string;
+  const { data: order } = await supabase.from("orders").select("total").eq("id", orderId).single();
+  return { ok: true, orderId, payUrl: order ? paymentUrl(payment, orderId, order.total, locale) : null };
 }

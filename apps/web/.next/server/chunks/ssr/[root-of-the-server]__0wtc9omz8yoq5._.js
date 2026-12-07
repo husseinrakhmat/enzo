@@ -1,3 +1,0 @@
-module.exports=[37936,(a,b,c)=>{"use strict";Object.defineProperty(c,"__esModule",{value:!0}),Object.defineProperty(c,"registerServerReference",{enumerable:!0,get:function(){return d.registerServerReference}});let d=a.r(11857)},717,(a,b,c)=>{"use strict";b.exports=a.r(24951).vendored["react-rsc"].React},24725,(a,b,c)=>{b.exports=a.x("next/dist/server/app-render/after-task-async-storage.external.js",()=>require("next/dist/server/app-render/after-task-async-storage.external.js"))}];
-
-//# sourceMappingURL=%5Broot-of-the-server%5D__0wtc9omz8yoq5._.js.map

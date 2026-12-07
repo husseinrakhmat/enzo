@@ -1,0 +1,3 @@
+{
+  "/api/pay/click/[action]/route": "app/api/pay/click/[action]/route.js"
+}
