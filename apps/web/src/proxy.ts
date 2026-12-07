@@ -16,5 +16,6 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next|favicon.ico|.*\\.(?:png|jpg|jpeg|svg|webp|ico)$).*)"],
+  // Kengaytmali har qanday fayl (mp4, jpg, woff2...) til yo'naltirishidan chetda
+  matcher: ["/((?!_next|.*\\.[a-zA-Z0-9]+$).*)"],
 };
