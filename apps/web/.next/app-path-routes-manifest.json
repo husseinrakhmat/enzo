@@ -1,0 +1,11 @@
+{
+  "/[lang]/login/page": "/[lang]/login",
+  "/[lang]/page": "/[lang]",
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/api/auth/telegram/route": "/api/auth/telegram",
+  "/api/recommend/route": "/api/recommend",
+  "/auth/callback/route": "/auth/callback",
+  "/auth/signout/route": "/auth/signout",
+  "/favicon.ico/route": "/favicon.ico"
+}

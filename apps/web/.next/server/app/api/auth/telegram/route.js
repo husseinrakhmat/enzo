@@ -1,0 +1,11 @@
+var R=require("../../../../chunks/[turbopack]_runtime.js")("server/app/api/auth/telegram/route.js")
+R.c("server/chunks/[externals]__0wc79dh2y394d._.js")
+R.c("server/chunks/node_modules_next_0mfo826eex_a5._.js")
+R.c("server/chunks/[root-of-the-server]__1nonrdwwy9l00._.js")
+R.c("server/chunks/node_modules_next_dist_01ul4vgw3527m._.js")
+R.c("server/chunks/[root-of-the-server]__12uj0887q1ayr._.js")
+R.c("server/chunks/_02lnc7b0hptx6._.js")
+R.c("server/chunks/_0ll11jqoh2ofa._.js")
+R.c("server/chunks/044u_web__next-internal_server_app_api_auth_telegram_route_actions_mjs_07p--5eoi5g_-._.js")
+R.m(83344)
+module.exports=R.m(83344).exports

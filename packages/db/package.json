@@ -1,0 +1,9 @@
+{
+  "name": "@enzo/db",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "gen:types": "supabase gen types typescript --project-id sdspinbccoqlfropdkjo --schema public > src/database.types.ts"
+  },
+  "devDependencies": { "supabase": "^2" }
+}

@@ -1,0 +1,43 @@
+{
+  "node": {
+    "80828e3e2716e25089969b8dea8d6fb43c772cccc5": {
+      "workers": {
+        "app/[lang]/page": {
+          "moduleId": 73990,
+          "async": false,
+          "durability": "5043c50d35094814fcb6c1843641e55a"
+        },
+        "app/api/recommend/route": {
+          "moduleId": 82990,
+          "async": false,
+          "durability": "5043c50d35094814fcb6c1843641e55a"
+        }
+      },
+      "filename": "apps/web/src/features/catalog/repository.ts",
+      "exportedName": "$$RSC_SERVER_CACHE_0",
+      "durability": {
+        "5043c50d35094814fcb6c1843641e55a": {
+          "codeHash": "10163f32e0df1a06dfe60a64881e439c",
+          "runtimeEnvVarsRead": [
+            "NEXT_OTEL_FETCH_DISABLED",
+            "NEXT_OTEL_PERFORMANCE_PREFIX",
+            "NEXT_OTEL_VERBOSE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_MAX_SIZE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_TTL",
+            "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+            "NEXT_PUBLIC_SUPABASE_URL",
+            "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY"
+          ],
+          "runtimeEnvVarsExistence": [
+            "NEXT_PRIVATE_DEBUG_CACHE",
+            "NEXT_PRIVATE_DEBUG_RUNTIME_DATA",
+            "NEXT_PRIVATE_DEBUG_VALIDATION",
+            "__NEXT_DEV_SERVER"
+          ]
+        }
+      }
+    }
+  },
+  "edge": {},
+  "encryptionKey": "0inStft2RE+u8ULLtb9JX1A8XbiKQF5o6MzQWWDb6Qs="
+}
