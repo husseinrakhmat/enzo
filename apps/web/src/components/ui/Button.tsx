@@ -3,7 +3,7 @@ import type { ComponentProps } from "react";
 import { cn } from "./cn";
 
 type Variant = "primary" | "secondary" | "ghost";
-const base = "inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 text-[15px] font-medium transition active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50";
+const base = "inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 text-[15px] font-medium transition duration-300 ease-out-soft hover:-translate-y-0.5 hover:shadow-raised active:translate-y-0 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50";
 const variants: Record<Variant, string> = {
   primary: "bg-sage text-white shadow-soft hover:bg-sage-dark",
   secondary: "border border-sand bg-surface text-ink shadow-soft hover:bg-white",

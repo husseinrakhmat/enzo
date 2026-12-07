@@ -136,7 +136,7 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$apps$2f$web$2f$src$2f$compon
 ;
 ;
 ;
-const base = "inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 text-[15px] font-medium transition active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50";
+const base = "inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 text-[15px] font-medium transition duration-300 ease-out-soft hover:-translate-y-0.5 hover:shadow-raised active:translate-y-0 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50";
 const variants = {
     primary: "bg-sage text-white shadow-soft hover:bg-sage-dark",
     secondary: "border border-sand bg-surface text-ink shadow-soft hover:bg-white",
@@ -392,7 +392,7 @@ function ProductCard({ product, locale, note, saleLabel }) {
         className: "group flex flex-col gap-3",
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "relative overflow-hidden rounded-card bg-mist shadow-soft",
+                className: "relative overflow-hidden rounded-card bg-mist shadow-soft transition duration-500 ease-out-soft group-hover:-translate-y-1.5 group-hover:shadow-raised",
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
                         src: product.image ?? "",
@@ -402,6 +402,32 @@ function ProductCard({ product, locale, note, saleLabel }) {
                     }, void 0, false, {
                         fileName: "[project]/apps/web/src/features/catalog/ProductCard.tsx",
                         lineNumber: 12,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                        className: "absolute bottom-3 right-3 grid size-10 translate-y-3 place-items-center rounded-full bg-surface/90 opacity-0 shadow-soft backdrop-blur transition duration-500 ease-out-soft group-hover:translate-y-0 group-hover:opacity-100",
+                        "aria-hidden": true,
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
+                            className: "size-4",
+                            viewBox: "0 0 24 24",
+                            fill: "none",
+                            stroke: "currentColor",
+                            strokeWidth: "1.6",
+                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
+                                d: "M7 17 17 7M9 7h8v8"
+                            }, void 0, false, {
+                                fileName: "[project]/apps/web/src/features/catalog/ProductCard.tsx",
+                                lineNumber: 15,
+                                columnNumber: 107
+                            }, this)
+                        }, void 0, false, {
+                            fileName: "[project]/apps/web/src/features/catalog/ProductCard.tsx",
+                            lineNumber: 15,
+                            columnNumber: 11
+                        }, this)
+                    }, void 0, false, {
+                        fileName: "[project]/apps/web/src/features/catalog/ProductCard.tsx",
+                        lineNumber: 14,
                         columnNumber: 9
                     }, this),
                     off > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -414,7 +440,7 @@ function ProductCard({ product, locale, note, saleLabel }) {
                         ]
                     }, void 0, true, {
                         fileName: "[project]/apps/web/src/features/catalog/ProductCard.tsx",
-                        lineNumber: 15,
+                        lineNumber: 18,
                         columnNumber: 11
                     }, this)
                 ]
@@ -427,11 +453,11 @@ function ProductCard({ product, locale, note, saleLabel }) {
                 className: "px-1",
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
-                        className: "font-serif text-lg leading-snug",
+                        className: "font-serif text-lg leading-snug transition-colors group-hover:text-sage-dark",
                         children: product.title
                     }, void 0, false, {
                         fileName: "[project]/apps/web/src/features/catalog/ProductCard.tsx",
-                        lineNumber: 21,
+                        lineNumber: 24,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -442,7 +468,7 @@ function ProductCard({ product, locale, note, saleLabel }) {
                                 children: (0, __TURBOPACK__imported__module__$5b$project$5d2f$packages$2f$core$2f$src$2f$i18n$2f$index$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["formatMoney"])(product.price, locale)
                             }, void 0, false, {
                                 fileName: "[project]/apps/web/src/features/catalog/ProductCard.tsx",
-                                lineNumber: 23,
+                                lineNumber: 26,
                                 columnNumber: 11
                             }, this),
                             off > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -450,13 +476,13 @@ function ProductCard({ product, locale, note, saleLabel }) {
                                 children: (0, __TURBOPACK__imported__module__$5b$project$5d2f$packages$2f$core$2f$src$2f$i18n$2f$index$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["formatMoney"])(product.compare_at_price, locale)
                             }, void 0, false, {
                                 fileName: "[project]/apps/web/src/features/catalog/ProductCard.tsx",
-                                lineNumber: 24,
+                                lineNumber: 27,
                                 columnNumber: 23
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/apps/web/src/features/catalog/ProductCard.tsx",
-                        lineNumber: 22,
+                        lineNumber: 25,
                         columnNumber: 9
                     }, this),
                     note && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -464,13 +490,13 @@ function ProductCard({ product, locale, note, saleLabel }) {
                         children: note
                     }, void 0, false, {
                         fileName: "[project]/apps/web/src/features/catalog/ProductCard.tsx",
-                        lineNumber: 26,
+                        lineNumber: 29,
                         columnNumber: 18
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/apps/web/src/features/catalog/ProductCard.tsx",
-                lineNumber: 20,
+                lineNumber: 23,
                 columnNumber: 7
             }, this)
         ]
@@ -493,43 +519,61 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$apps$2f$web$2f$src$2f$compon
 ;
 ;
 /*
-  Fon videodagi xona bilan bir xil. Video seksiyaning 6%–96% oralig'ida, shuning uchun
-  videodagi pol chizig'i (81.25%) seksiyada 79.1% ga tushadi — fon ham aynan shu yerda
-  qorong'i soya bilan "polga" o'tadi va pastga qarab yorishadi (videodagidek).
-*/ const ROOM = `linear-gradient(to bottom,
-  #d3d9e1 0%, #d1d7df 6%, #cdd3db 17%, #c7d0d5 28.5%, #c1cacf 39.75%, #bbc4c9 51%, #b4bdc2 62%, #b1b7bd 73.5%, #afb5bb 79%,
-  #949195 79.1%, #8b8a8d 82%, #959497 85%, #9c9b9e 89%, #a4a5aa 95%, #a6a7ac 100%)`;
-// Videoning to'rt tomoni fonga erib ketadi
+  Sahna videoning o'z piksellaridan qurilgan:
+  - wall.png — video o'ng chetidagi devor ustuni (barcha kadrlar medianasi — o'tib ketgan kiyimlar chiqarib tashlangan), gorizontal cho'zilgan;
+  - floor.jpg — videodagi haqiqiy beton pol bo'lagi (yorug'lik trendi tekislangan, ko'zgu-takrorlanuvchi).
+  Video seksiyadan 25% baland (tepasi — bo'sh devor — kesiladi), pastki cheti bilan polga tayanadi.
+  Video kadri 720×1280; pol chizig'i 1034px → seksiyada 100% − (246/1280)·125% = 75.98%.
+  O'lchamlar cqh'da — sahna, video va pol teksturasi doim bir xil masshtabda.
+*/ const VIDEO_H = "125cqh";
+const VIDEO_W = "70.31cqh"; // 720/1280 × 125
+const FLOOR_H = "24.02cqh"; // 246/1280 × 125
+const TILE_W = "48.83cqh"; // 500/1280 × 125 (ko'zgu juftligi)
+const RIGHT = "clamp(1.5rem, 6vw, 7rem)";
+// Faqat ingichka chegaralar: chapda javon (videoda kesilgan) yumshoq yo'qoladi, tepada devor tekis qo'shiladi
 const MASK = {
-    maskImage: "linear-gradient(to right, transparent, black 38%, black 86%, transparent), linear-gradient(to bottom, transparent, black 7%, black 93%, transparent)",
+    maskImage: "linear-gradient(to right, transparent, black 16%, black 91%, transparent), linear-gradient(to bottom, transparent 18%, black 24%)",
     maskComposite: "intersect",
     WebkitMaskComposite: "source-in"
 };
-// Beton pol teksturasi (juda yengil shovqin)
-const NOISE = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`;
 function Hero({ t, locale }) {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
-        className: "relative isolate flex h-[calc(100svh-6.5rem)] min-h-[560px] overflow-hidden",
+        className: "relative isolate flex h-[calc(100svh-6.5rem)] min-h-[560px] overflow-hidden [container-type:size]",
         style: {
-            background: ROOM
+            background: "#c6cfd4"
         },
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "absolute inset-x-0 bottom-0 top-[79.1%] -z-20 opacity-[0.18] mix-blend-multiply",
+                className: "absolute inset-0 -z-30",
                 style: {
-                    backgroundImage: NOISE
+                    background: `url(/hero/wall.png) center bottom / 100% ${VIDEO_H} no-repeat`
                 },
                 "aria-hidden": true
             }, void 0, false, {
                 fileName: "[project]/apps/web/src/features/home/Hero.tsx",
-                lineNumber: 25,
+                lineNumber: 32,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "absolute inset-x-0 bottom-0 -z-20",
+                style: {
+                    height: FLOOR_H,
+                    background: `url(/hero/floor.jpg) right calc(${RIGHT} - ${TILE_W} / 2) bottom / auto 100% repeat-x`
+                },
+                "aria-hidden": true
+            }, void 0, false, {
+                fileName: "[project]/apps/web/src/features/home/Hero.tsx",
+                lineNumber: 34,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("video", {
-                className: "absolute right-[6vw] top-[6%] -z-10 h-[90%] w-auto max-w-none max-md:right-[-20vw] max-md:opacity-50",
+                className: "hero-video absolute bottom-0 -z-10 max-w-none max-md:opacity-40",
                 style: {
                     ...MASK,
-                    WebkitMaskImage: MASK.maskImage
+                    WebkitMaskImage: MASK.maskImage,
+                    height: VIDEO_H,
+                    width: VIDEO_W,
+                    right: RIGHT
                 },
                 src: "/hero/hero.mp4",
                 poster: "/hero/hero-poster.jpg",
@@ -541,74 +585,88 @@ function Hero({ t, locale }) {
                 "aria-hidden": true
             }, void 0, false, {
                 fileName: "[project]/apps/web/src/features/home/Hero.tsx",
-                lineNumber: 26,
+                lineNumber: 39,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "relative flex w-full flex-col justify-center gap-8 px-6 md:w-1/2 md:px-12",
+                className: "relative flex w-full flex-col justify-center gap-8 px-6 pb-[18cqh] md:w-1/2 md:px-12",
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                        className: "eyebrow tracking-[0.3em] text-ink/70",
+                        className: "eyebrow animate-rise tracking-[0.3em] text-ink/70",
                         children: t.newCollection.join(" ")
                     }, void 0, false, {
                         fileName: "[project]/apps/web/src/features/home/Hero.tsx",
-                        lineNumber: 33,
+                        lineNumber: 46,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
                         className: "font-display text-5xl leading-[1.05] md:text-7xl",
                         children: t.tagline.map((l, i)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                className: i === 1 ? "block font-serif italic font-light text-sage-dark" : "block",
+                                className: `animate-rise block ${i === 1 ? "font-serif font-light italic text-sage-dark" : ""}`,
+                                style: {
+                                    "--d": 120 + i * 120
+                                },
                                 children: l
                             }, l, false, {
                                 fileName: "[project]/apps/web/src/features/home/Hero.tsx",
-                                lineNumber: 37,
-                                columnNumber: 36
+                                lineNumber: 49,
+                                columnNumber: 13
                             }, this))
                     }, void 0, false, {
                         fileName: "[project]/apps/web/src/features/home/Hero.tsx",
-                        lineNumber: 36,
+                        lineNumber: 47,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-8",
+                        className: "animate-rise flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-8",
+                        style: {
+                            "--d": 520
+                        },
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$apps$2f$web$2f$src$2f$components$2f$ui$2f$Button$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["ButtonLink"], {
                                 href: `/${locale}/catalog`,
+                                className: "group",
                                 children: [
                                     t.shopNow,
-                                    " →"
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                        className: "transition-transform duration-300 group-hover:translate-x-1",
+                                        children: "→"
+                                    }, void 0, false, {
+                                        fileName: "[project]/apps/web/src/features/home/Hero.tsx",
+                                        lineNumber: 54,
+                                        columnNumber: 24
+                                    }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/apps/web/src/features/home/Hero.tsx",
-                                lineNumber: 40,
+                                lineNumber: 53,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
                                 href: `/${locale}/catalog?sort=new`,
-                                className: "eyebrow border-b border-ink pb-1 text-[11px] tracking-[0.2em]",
+                                className: "link-underline eyebrow pb-1 text-[11px] tracking-[0.2em]",
                                 children: t.exploreNew
                             }, void 0, false, {
                                 fileName: "[project]/apps/web/src/features/home/Hero.tsx",
-                                lineNumber: 41,
+                                lineNumber: 56,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/apps/web/src/features/home/Hero.tsx",
-                        lineNumber: 39,
+                        lineNumber: 52,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/apps/web/src/features/home/Hero.tsx",
-                lineNumber: 32,
+                lineNumber: 45,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/apps/web/src/features/home/Hero.tsx",
-        lineNumber: 23,
+        lineNumber: 27,
         columnNumber: 5
     }, this);
 }
@@ -656,6 +714,7 @@ const Arrow = ({ className = "size-4" })=>/*#__PURE__*/ (0, __TURBOPACK__importe
 // Bo'lim sarlavhasi: eyebrow + display sarlavha + ixtiyoriy "hammasi" havolasi
 function Heading({ eyebrow, title, accent, href, more }) {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+        "data-reveal": true,
         className: "mb-10 flex flex-wrap items-end justify-between gap-4",
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -694,7 +753,7 @@ function Heading({ eyebrow, title, accent, href, more }) {
             }, this),
             href && more && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$react$2d$server$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"], {
                 href: href,
-                className: "group flex items-center gap-2 border-b border-ink/30 pb-1 text-sm hover:border-sage hover:text-sage",
+                className: "group link-underline flex items-center gap-2 pb-1 text-sm",
                 children: [
                     more,
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(Arrow, {
@@ -755,68 +814,88 @@ function Categories({ t, nav, locale }) {
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 className: "grid grid-cols-2 gap-5 md:grid-cols-4",
-                children: items.map((c, i)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$react$2d$server$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"], {
-                        href: `/${locale}${c.href}`,
-                        className: `group relative flex aspect-[3/4] flex-col justify-between overflow-hidden rounded-card bg-gradient-to-br ${c.bg} p-6 shadow-soft transition hover:shadow-raised ${i % 2 ? "md:translate-y-10" : ""}`,
-                        children: [
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                className: "font-display text-7xl text-white/50 md:text-8xl",
-                                children: [
-                                    "0",
-                                    i + 1
-                                ]
-                            }, void 0, true, {
-                                fileName: "[project]/apps/web/src/features/home/Sections.tsx",
-                                lineNumber: 46,
-                                columnNumber: 13
-                            }, this),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                children: [
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                        className: "font-script text-3xl text-ink/60",
-                                        children: t.accent
-                                    }, void 0, false, {
-                                        fileName: "[project]/apps/web/src/features/home/Sections.tsx",
-                                        lineNumber: 48,
-                                        columnNumber: 15
-                                    }, this),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                        className: "mt-1 flex items-center justify-between",
-                                        children: [
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
-                                                className: "font-display text-2xl md:text-3xl",
-                                                children: c.label
-                                            }, void 0, false, {
-                                                fileName: "[project]/apps/web/src/features/home/Sections.tsx",
-                                                lineNumber: 50,
-                                                columnNumber: 17
-                                            }, this),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                className: "grid size-10 place-items-center rounded-full bg-surface/80 transition group-hover:bg-sage group-hover:text-white",
-                                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(Arrow, {}, void 0, false, {
+                children: items.map((c, i)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        "data-reveal": true,
+                        className: i % 2 ? "md:mt-10" : "",
+                        style: {
+                            "--d": i * 110
+                        },
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$react$2d$server$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"], {
+                            href: `/${locale}${c.href}`,
+                            className: `group relative flex aspect-[3/4] flex-col justify-between overflow-hidden rounded-card bg-gradient-to-br ${c.bg} p-6 shadow-soft transition duration-500 ease-out-soft hover:-translate-y-2 hover:shadow-raised`,
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                    className: "pointer-events-none absolute -right-10 -top-10 size-48 rounded-full bg-white/30 blur-2xl transition duration-700 group-hover:scale-150",
+                                    "aria-hidden": true
+                                }, void 0, false, {
+                                    fileName: "[project]/apps/web/src/features/home/Sections.tsx",
+                                    lineNumber: 47,
+                                    columnNumber: 13
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                    className: "relative font-display text-7xl text-white/50 transition duration-700 ease-out-soft group-hover:translate-x-2 group-hover:text-white/70 md:text-8xl",
+                                    children: [
+                                        "0",
+                                        i + 1
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/apps/web/src/features/home/Sections.tsx",
+                                    lineNumber: 48,
+                                    columnNumber: 13
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    className: "relative",
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                            className: "font-script text-3xl text-ink/60",
+                                            children: t.accent
+                                        }, void 0, false, {
+                                            fileName: "[project]/apps/web/src/features/home/Sections.tsx",
+                                            lineNumber: 50,
+                                            columnNumber: 15
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "mt-1 flex items-center justify-between",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
+                                                    className: "font-display text-2xl md:text-3xl",
+                                                    children: c.label
+                                                }, void 0, false, {
                                                     fileName: "[project]/apps/web/src/features/home/Sections.tsx",
-                                                    lineNumber: 51,
-                                                    columnNumber: 148
+                                                    lineNumber: 52,
+                                                    columnNumber: 17
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                    className: "grid size-10 place-items-center rounded-full bg-surface/80 transition duration-300 group-hover:rotate-[-45deg] group-hover:bg-sage group-hover:text-white",
+                                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(Arrow, {}, void 0, false, {
+                                                        fileName: "[project]/apps/web/src/features/home/Sections.tsx",
+                                                        lineNumber: 53,
+                                                        columnNumber: 189
+                                                    }, this)
+                                                }, void 0, false, {
+                                                    fileName: "[project]/apps/web/src/features/home/Sections.tsx",
+                                                    lineNumber: 53,
+                                                    columnNumber: 17
                                                 }, this)
-                                            }, void 0, false, {
-                                                fileName: "[project]/apps/web/src/features/home/Sections.tsx",
-                                                lineNumber: 51,
-                                                columnNumber: 17
-                                            }, this)
-                                        ]
-                                    }, void 0, true, {
-                                        fileName: "[project]/apps/web/src/features/home/Sections.tsx",
-                                        lineNumber: 49,
-                                        columnNumber: 15
-                                    }, this)
-                                ]
-                            }, void 0, true, {
-                                fileName: "[project]/apps/web/src/features/home/Sections.tsx",
-                                lineNumber: 47,
-                                columnNumber: 13
-                            }, this)
-                        ]
-                    }, c.href, true, {
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/apps/web/src/features/home/Sections.tsx",
+                                            lineNumber: 51,
+                                            columnNumber: 15
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/apps/web/src/features/home/Sections.tsx",
+                                    lineNumber: 49,
+                                    columnNumber: 13
+                                }, this)
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/apps/web/src/features/home/Sections.tsx",
+                            lineNumber: 45,
+                            columnNumber: 11
+                        }, this)
+                    }, c.href, false, {
                         fileName: "[project]/apps/web/src/features/home/Sections.tsx",
                         lineNumber: 44,
                         columnNumber: 11
@@ -847,12 +926,16 @@ function ProductRail({ eyebrow, title, more, href, items, locale, saleLabel, ton
                     more: more
                 }, void 0, false, {
                     fileName: "[project]/apps/web/src/features/home/Sections.tsx",
-                    lineNumber: 68,
+                    lineNumber: 71,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                     className: "-mx-6 flex snap-x gap-5 overflow-x-auto px-6 pb-4 md:mx-0 md:grid md:grid-cols-4 md:overflow-visible md:px-0",
-                    children: items.map((p)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                    children: items.map((p, i)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            "data-reveal": "scale",
+                            style: {
+                                "--d": i % 4 * 100
+                            },
                             className: "w-[70vw] shrink-0 snap-start sm:w-[42vw] md:w-auto",
                             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$apps$2f$web$2f$src$2f$features$2f$catalog$2f$ProductCard$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["ProductCard"], {
                                 product: p,
@@ -860,28 +943,28 @@ function ProductRail({ eyebrow, title, more, href, items, locale, saleLabel, ton
                                 saleLabel: saleLabel
                             }, void 0, false, {
                                 fileName: "[project]/apps/web/src/features/home/Sections.tsx",
-                                lineNumber: 72,
+                                lineNumber: 75,
                                 columnNumber: 15
                             }, this)
                         }, p.id, false, {
                             fileName: "[project]/apps/web/src/features/home/Sections.tsx",
-                            lineNumber: 71,
+                            lineNumber: 74,
                             columnNumber: 13
                         }, this))
                 }, void 0, false, {
                     fileName: "[project]/apps/web/src/features/home/Sections.tsx",
-                    lineNumber: 69,
+                    lineNumber: 72,
                     columnNumber: 9
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/apps/web/src/features/home/Sections.tsx",
-            lineNumber: 67,
+            lineNumber: 70,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/apps/web/src/features/home/Sections.tsx",
-        lineNumber: 66,
+        lineNumber: 69,
         columnNumber: 5
     }, this);
 }
@@ -889,22 +972,23 @@ function AiStylist({ t, stylist, products, locale }) {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
         className: `${wrap} py-24`,
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-            className: "relative overflow-hidden rounded-[2.5rem] bg-sage px-6 py-16 text-white shadow-raised md:px-16 md:py-20",
+            "data-reveal": "scale",
+            className: "group/ai relative overflow-hidden rounded-[2.5rem] bg-sage px-6 py-16 text-white shadow-raised md:px-16 md:py-20",
             children: [
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "pointer-events-none absolute -right-24 -top-24 size-96 rounded-full bg-moss/40 blur-3xl",
+                    className: "pointer-events-none absolute -right-24 -top-24 size-96 animate-[float_9s_ease-in-out_infinite] rounded-full bg-moss/40 blur-3xl",
                     "aria-hidden": true
                 }, void 0, false, {
                     fileName: "[project]/apps/web/src/features/home/Sections.tsx",
-                    lineNumber: 85,
+                    lineNumber: 88,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "pointer-events-none absolute -bottom-32 left-1/3 size-80 rounded-full bg-mist/20 blur-3xl",
+                    className: "pointer-events-none absolute -bottom-32 left-1/3 size-80 animate-[float_12s_ease-in-out_infinite_reverse] rounded-full bg-mist/20 blur-3xl",
                     "aria-hidden": true
                 }, void 0, false, {
                     fileName: "[project]/apps/web/src/features/home/Sections.tsx",
-                    lineNumber: 86,
+                    lineNumber: 89,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -917,7 +1001,7 @@ function AiStylist({ t, stylist, products, locale }) {
                                     children: t.eyebrow
                                 }, void 0, false, {
                                     fileName: "[project]/apps/web/src/features/home/Sections.tsx",
-                                    lineNumber: 89,
+                                    lineNumber: 92,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -925,7 +1009,7 @@ function AiStylist({ t, stylist, products, locale }) {
                                     children: t.accent
                                 }, void 0, false, {
                                     fileName: "[project]/apps/web/src/features/home/Sections.tsx",
-                                    lineNumber: 90,
+                                    lineNumber: 93,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
@@ -933,7 +1017,7 @@ function AiStylist({ t, stylist, products, locale }) {
                                     children: t.title
                                 }, void 0, false, {
                                     fileName: "[project]/apps/web/src/features/home/Sections.tsx",
-                                    lineNumber: 91,
+                                    lineNumber: 94,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -941,13 +1025,13 @@ function AiStylist({ t, stylist, products, locale }) {
                                     children: t.text
                                 }, void 0, false, {
                                     fileName: "[project]/apps/web/src/features/home/Sections.tsx",
-                                    lineNumber: 92,
+                                    lineNumber: 95,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/apps/web/src/features/home/Sections.tsx",
-                            lineNumber: 88,
+                            lineNumber: 91,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -958,29 +1042,29 @@ function AiStylist({ t, stylist, products, locale }) {
                                 locale: locale
                             }, void 0, false, {
                                 fileName: "[project]/apps/web/src/features/home/Sections.tsx",
-                                lineNumber: 94,
+                                lineNumber: 97,
                                 columnNumber: 37
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/apps/web/src/features/home/Sections.tsx",
-                            lineNumber: 94,
+                            lineNumber: 97,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/apps/web/src/features/home/Sections.tsx",
-                    lineNumber: 87,
+                    lineNumber: 90,
                     columnNumber: 9
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/apps/web/src/features/home/Sections.tsx",
-            lineNumber: 84,
+            lineNumber: 87,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/apps/web/src/features/home/Sections.tsx",
-        lineNumber: 83,
+        lineNumber: 86,
         columnNumber: 5
     }, this);
 }
@@ -996,10 +1080,14 @@ function Benefits({ t }) {
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: `${wrap} grid grid-cols-2 gap-x-6 gap-y-10 py-14 md:grid-cols-4`,
             children: t.map((b, i)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "flex gap-4",
+                    "data-reveal": true,
+                    className: "group flex gap-4",
+                    style: {
+                        "--d": i * 100
+                    },
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                            className: "grid size-12 shrink-0 place-items-center rounded-full bg-mist text-sage",
+                            className: "grid size-12 shrink-0 place-items-center rounded-full bg-mist text-sage transition duration-500 ease-spring group-hover:scale-110 group-hover:bg-sage group-hover:text-white",
                             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
                                 className: "size-5",
                                 viewBox: "0 0 24 24",
@@ -1011,17 +1099,17 @@ function Benefits({ t }) {
                                     d: benefitIcons[i]
                                 }, void 0, false, {
                                     fileName: "[project]/apps/web/src/features/home/Sections.tsx",
-                                    lineNumber: 114,
+                                    lineNumber: 117,
                                     columnNumber: 134
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/apps/web/src/features/home/Sections.tsx",
-                                lineNumber: 114,
+                                lineNumber: 117,
                                 columnNumber: 15
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/apps/web/src/features/home/Sections.tsx",
-                            lineNumber: 113,
+                            lineNumber: 116,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1031,7 +1119,7 @@ function Benefits({ t }) {
                                     children: b.title
                                 }, void 0, false, {
                                     fileName: "[project]/apps/web/src/features/home/Sections.tsx",
-                                    lineNumber: 117,
+                                    lineNumber: 120,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1039,29 +1127,29 @@ function Benefits({ t }) {
                                     children: b.text
                                 }, void 0, false, {
                                     fileName: "[project]/apps/web/src/features/home/Sections.tsx",
-                                    lineNumber: 118,
+                                    lineNumber: 121,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/apps/web/src/features/home/Sections.tsx",
-                            lineNumber: 116,
+                            lineNumber: 119,
                             columnNumber: 13
                         }, this)
                     ]
                 }, b.title, true, {
                     fileName: "[project]/apps/web/src/features/home/Sections.tsx",
-                    lineNumber: 112,
+                    lineNumber: 115,
                     columnNumber: 11
                 }, this))
         }, void 0, false, {
             fileName: "[project]/apps/web/src/features/home/Sections.tsx",
-            lineNumber: 110,
+            lineNumber: 113,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/apps/web/src/features/home/Sections.tsx",
-        lineNumber: 109,
+        lineNumber: 112,
         columnNumber: 5
     }, this);
 }
@@ -1071,54 +1159,69 @@ function TelegramCta({ t }) {
         className: `${wrap} py-24 text-center`,
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                "data-reveal": true,
                 className: "font-script text-5xl text-sage md:text-6xl",
                 children: t.accent
             }, void 0, false, {
                 fileName: "[project]/apps/web/src/features/home/Sections.tsx",
-                lineNumber: 131,
+                lineNumber: 134,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
+                "data-reveal": true,
+                style: {
+                    "--d": 120
+                },
                 className: "mx-auto mt-2 max-w-3xl font-display text-3xl leading-snug md:text-4xl",
                 children: t.title
             }, void 0, false, {
                 fileName: "[project]/apps/web/src/features/home/Sections.tsx",
-                lineNumber: 132,
+                lineNumber: 135,
                 columnNumber: 7
             }, this),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
-                href: href,
-                target: "_blank",
-                rel: "noopener noreferrer",
-                className: "mt-10 inline-flex items-center gap-3 rounded-full bg-ink px-8 py-4 text-sm text-white shadow-soft transition hover:bg-sage",
-                children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
-                        className: "size-5",
-                        viewBox: "0 0 24 24",
-                        fill: "currentColor",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
-                            d: "M21.4 4.6 2.9 11.7c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.7.4.9.9.9.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8L22.9 6c.3-1.3-.5-1.9-1.5-1.4ZM9.6 14.2l8.6-5.4c.4-.3.8-.1.5.2l-7.1 6.4-.3 3.2-1.7-4.4Z"
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                "data-reveal": true,
+                style: {
+                    "--d": 240
+                },
+                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
+                    href: href,
+                    target: "_blank",
+                    rel: "noopener noreferrer",
+                    className: "group mt-10 inline-flex items-center gap-3 rounded-full bg-ink px-8 py-4 text-sm text-white shadow-soft transition duration-300 hover:-translate-y-0.5 hover:bg-sage hover:shadow-raised active:scale-95",
+                    children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
+                            className: "size-5 transition duration-500 ease-spring group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:-rotate-12",
+                            viewBox: "0 0 24 24",
+                            fill: "currentColor",
+                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
+                                d: "M21.4 4.6 2.9 11.7c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.7.4.9.9.9.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8L22.9 6c.3-1.3-.5-1.9-1.5-1.4ZM9.6 14.2l8.6-5.4c.4-.3.8-.1.5.2l-7.1 6.4-.3 3.2-1.7-4.4Z"
+                            }, void 0, false, {
+                                fileName: "[project]/apps/web/src/features/home/Sections.tsx",
+                                lineNumber: 139,
+                                columnNumber: 185
+                            }, this)
                         }, void 0, false, {
                             fileName: "[project]/apps/web/src/features/home/Sections.tsx",
-                            lineNumber: 135,
-                            columnNumber: 73
-                        }, this)
-                    }, void 0, false, {
-                        fileName: "[project]/apps/web/src/features/home/Sections.tsx",
-                        lineNumber: 135,
-                        columnNumber: 9
-                    }, this),
-                    t.cta
-                ]
-            }, void 0, true, {
+                            lineNumber: 139,
+                            columnNumber: 9
+                        }, this),
+                        t.cta
+                    ]
+                }, void 0, true, {
+                    fileName: "[project]/apps/web/src/features/home/Sections.tsx",
+                    lineNumber: 137,
+                    columnNumber: 7
+                }, this)
+            }, void 0, false, {
                 fileName: "[project]/apps/web/src/features/home/Sections.tsx",
-                lineNumber: 133,
+                lineNumber: 136,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/apps/web/src/features/home/Sections.tsx",
-        lineNumber: 130,
+        lineNumber: 133,
         columnNumber: 5
     }, this);
 }

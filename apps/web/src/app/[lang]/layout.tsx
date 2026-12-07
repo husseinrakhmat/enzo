@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { Allura, Cormorant_Garamond, Great_Vibes, Inter, Playfair_Display } from "next/font/google";
+import { Allura, Bodoni_Moda, Cormorant_Garamond, Great_Vibes, Inter, Playfair_Display, Tenor_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
 import { getMessages, isLocale, locales } from "@enzo/core/i18n";
+import { RevealObserver } from "@/components/motion/RevealObserver";
 import { Footer } from "@/features/layout/Footer";
 import { Header } from "@/features/layout/Header";
 import "../globals.css";
@@ -12,7 +13,10 @@ const display = Playfair_Display({ variable: "--font-playfair", subsets: ["latin
 const serif = Cormorant_Garamond({ variable: "--font-cormorant", weight: ["300", "400", "500", "600"], style: ["normal", "italic"], subsets: ["latin", "latin-ext", "cyrillic"] });
 const allura = Allura({ variable: "--font-allura", weight: "400", subsets: ["latin", "latin-ext"] });
 const vibes = Great_Vibes({ variable: "--font-vibes", weight: "400", subsets: ["latin", "latin-ext", "cyrillic"] });
-const fonts = [inter, display, serif, allura, vibes].map((f) => f.variable).join(" ");
+// Header: moda jurnallariga xos "luxury" shriftlar (bepul, OFL)
+const luxe = Tenor_Sans({ variable: "--font-tenor", weight: "400", subsets: ["latin", "latin-ext", "cyrillic"] });
+const logo = Bodoni_Moda({ variable: "--font-bodoni", weight: ["400", "500"], subsets: ["latin", "latin-ext"] });
+const fonts = [inter, display, serif, allura, vibes, luxe, logo].map((f) => f.variable).join(" ");
 
 export const generateStaticParams = () => locales.map((lang) => ({ lang }));
 
@@ -25,11 +29,16 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   return (
-    <html lang={lang} className={`${fonts} h-full antialiased`}>
+    <html lang={lang} className={`${fonts} h-full antialiased`} suppressHydrationWarning>
+      <head>
+        {/* Animatsiyalar faqat JS ishlaganda yoqiladi (JSsiz kontent ko'rinib turadi) */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.dataset.motion=''" }} />
+      </head>
       <body className="flex min-h-full flex-col font-sans">
         <Header />
         {children}
         <Footer />
+        <RevealObserver />
       </body>
     </html>
   );

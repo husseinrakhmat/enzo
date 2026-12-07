@@ -2,10 +2,10 @@
 4:"/_next/static/chunks/3-tnfsmfboyis.js"
 5:I[39756,["$4"],"default"]
 6:I[37457,["$4"],"default"]
-b:"/_next/static/chunks/1rll2ey98zl3q.js"
-c:"/_next/static/chunks/30xha2scekfm9.js"
-d:"/_next/static/chunks/2_kd5t-cdglw0.js"
-e:"/_next/static/chunks/2n-_q_07fio57.js"
+b:"/_next/static/chunks/1aqf-5lbwdmvx.js"
+c:"/_next/static/chunks/43_ml7ug7-fj1.js"
+d:"/_next/static/chunks/30xha2scekfm9.js"
+e:"/_next/static/chunks/2_kd5t-cdglw0.js"
 f:I[30748,["$b","$c","$d","$e"],"LoginForm"]
 10:I[97367,["$4"],"OutletBoundary"]
 11:"$Sreact.suspense"
@@ -21,14 +21,14 @@ f:I[30748,["$b","$c","$d","$e"],"LoginForm"]
 9:C
 14:X
 14:C
-a:[["children",{"s":"__PAGE__","h":114850,"d":{"r":["$","$3","c",{"children":[["$","main",null,{"className":"mx-auto w-full max-w-sm px-4 py-16","children":[["$","h1",null,{"className":"mb-6 text-2xl font-bold","children":"Sign in"}],["$","$Lf",null,{"t":{"title":"Sign in","phone":"Phone number","sendCode":"Send code","code":"SMS code","verify":"Verify","google":"Continue with Google","telegram":"Continue with Telegram","or":"or","codeSent":"Code sent","error":"Sign-in failed. Please try again."},"locale":"en"}]]}],[["$","script","script-0",{"src":"/_next/static/chunks/2_kd5t-cdglw0.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/2n-_q_07fio57.js","async":true}]],["$","$L10",null,{"children":["$","$11",null,{"name":"Next.MetadataOutlet","children":"$@12"}]}]]}],"p":"$@13","v":"$14","s":"$9"}}]]
+a:[["children",{"s":"__PAGE__","h":114850,"d":{"r":["$","$3","c",{"children":[["$","main",null,{"className":"mx-auto w-full max-w-sm px-4 py-16","children":[["$","h1",null,{"className":"mb-6 text-2xl font-bold","children":"Sign in"}],["$","$Lf",null,{"t":{"title":"Sign in","phone":"Phone number","sendCode":"Send code","code":"SMS code","verify":"Verify","google":"Continue with Google","telegram":"Continue with Telegram","or":"or","codeSent":"Code sent","error":"Sign-in failed. Please try again."},"locale":"en"}]]}],[["$","script","script-0",{"src":"/_next/static/chunks/2_kd5t-cdglw0.js","async":true}]],["$","$L10",null,{"children":["$","$11",null,{"name":"Next.MetadataOutlet","children":"$@12"}]}]]}],"p":"$@13","v":"$14","s":"$9"}}]]
 2:[["children",{"s":"login","h":114754,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
 1:[["children",{"s":{"n":"lang","t":"d","k":null,"s":["api","auth"]},"h":114738,"c":"$Q2"}]]
 1b:X
 1b:T4,lang1b:C
 1e:X
 1e:T4,lang1e:C
-0:{"t":{"t":{"s":"","h":114770,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L16",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L18",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$11",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"ENZO"}],["$","meta","1",{"name":"description","content":"Clothing store with AI recommendations"}],["$","link","2",{"rel":"icon","href":"/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L19","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1a","v":"$1b","s":"$9"}},"u":"$@1c","a":"$@1d","b":"sdc3RSebLYMuIqy9yTR3E","r":"$1e"}
+0:{"t":{"t":{"s":"","h":114770,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L16",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L18",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$11",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"ENZO"}],["$","meta","1",{"name":"description","content":"Clothing store with AI recommendations"}],["$","link","2",{"rel":"icon","href":"/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L19","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1a","v":"$1b","s":"$9"}},"u":"$@1c","a":"$@1d","b":"-zuZGyEwBFinyGf04HOZa","r":"$1e"}
 12:null
 1c:false
 1d:[]

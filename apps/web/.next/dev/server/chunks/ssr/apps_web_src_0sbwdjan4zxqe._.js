@@ -265,7 +265,7 @@ function ProductCard({ product, locale, note, saleLabel }) {
         className: "group flex flex-col gap-3",
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "relative overflow-hidden rounded-card bg-mist shadow-soft",
+                className: "relative overflow-hidden rounded-card bg-mist shadow-soft transition duration-500 ease-out-soft group-hover:-translate-y-1.5 group-hover:shadow-raised",
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
                         src: product.image ?? "",
@@ -275,6 +275,32 @@ function ProductCard({ product, locale, note, saleLabel }) {
                     }, void 0, false, {
                         fileName: "[project]/apps/web/src/features/catalog/ProductCard.tsx",
                         lineNumber: 12,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                        className: "absolute bottom-3 right-3 grid size-10 translate-y-3 place-items-center rounded-full bg-surface/90 opacity-0 shadow-soft backdrop-blur transition duration-500 ease-out-soft group-hover:translate-y-0 group-hover:opacity-100",
+                        "aria-hidden": true,
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
+                            className: "size-4",
+                            viewBox: "0 0 24 24",
+                            fill: "none",
+                            stroke: "currentColor",
+                            strokeWidth: "1.6",
+                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
+                                d: "M7 17 17 7M9 7h8v8"
+                            }, void 0, false, {
+                                fileName: "[project]/apps/web/src/features/catalog/ProductCard.tsx",
+                                lineNumber: 15,
+                                columnNumber: 107
+                            }, this)
+                        }, void 0, false, {
+                            fileName: "[project]/apps/web/src/features/catalog/ProductCard.tsx",
+                            lineNumber: 15,
+                            columnNumber: 11
+                        }, this)
+                    }, void 0, false, {
+                        fileName: "[project]/apps/web/src/features/catalog/ProductCard.tsx",
+                        lineNumber: 14,
                         columnNumber: 9
                     }, this),
                     off > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -287,7 +313,7 @@ function ProductCard({ product, locale, note, saleLabel }) {
                         ]
                     }, void 0, true, {
                         fileName: "[project]/apps/web/src/features/catalog/ProductCard.tsx",
-                        lineNumber: 15,
+                        lineNumber: 18,
                         columnNumber: 11
                     }, this)
                 ]
@@ -300,11 +326,11 @@ function ProductCard({ product, locale, note, saleLabel }) {
                 className: "px-1",
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
-                        className: "font-serif text-lg leading-snug",
+                        className: "font-serif text-lg leading-snug transition-colors group-hover:text-sage-dark",
                         children: product.title
                     }, void 0, false, {
                         fileName: "[project]/apps/web/src/features/catalog/ProductCard.tsx",
-                        lineNumber: 21,
+                        lineNumber: 24,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -315,7 +341,7 @@ function ProductCard({ product, locale, note, saleLabel }) {
                                 children: (0, __TURBOPACK__imported__module__$5b$project$5d2f$packages$2f$core$2f$src$2f$i18n$2f$index$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["formatMoney"])(product.price, locale)
                             }, void 0, false, {
                                 fileName: "[project]/apps/web/src/features/catalog/ProductCard.tsx",
-                                lineNumber: 23,
+                                lineNumber: 26,
                                 columnNumber: 11
                             }, this),
                             off > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -323,13 +349,13 @@ function ProductCard({ product, locale, note, saleLabel }) {
                                 children: (0, __TURBOPACK__imported__module__$5b$project$5d2f$packages$2f$core$2f$src$2f$i18n$2f$index$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["formatMoney"])(product.compare_at_price, locale)
                             }, void 0, false, {
                                 fileName: "[project]/apps/web/src/features/catalog/ProductCard.tsx",
-                                lineNumber: 24,
+                                lineNumber: 27,
                                 columnNumber: 23
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/apps/web/src/features/catalog/ProductCard.tsx",
-                        lineNumber: 22,
+                        lineNumber: 25,
                         columnNumber: 9
                     }, this),
                     note && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -337,13 +363,13 @@ function ProductCard({ product, locale, note, saleLabel }) {
                         children: note
                     }, void 0, false, {
                         fileName: "[project]/apps/web/src/features/catalog/ProductCard.tsx",
-                        lineNumber: 26,
+                        lineNumber: 29,
                         columnNumber: 18
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/apps/web/src/features/catalog/ProductCard.tsx",
-                lineNumber: 20,
+                lineNumber: 23,
                 columnNumber: 7
             }, this)
         ]
@@ -397,7 +423,7 @@ function Stylist({ products, t, locale }) {
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
                 onSubmit: submit,
-                className: "flex gap-2 rounded-full bg-surface p-1.5 shadow-soft",
+                className: "flex gap-2 rounded-full bg-surface p-1.5 shadow-soft ring-sage/30 transition focus-within:ring-4",
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
                         value: query,
@@ -412,8 +438,15 @@ function Stylist({ products, t, locale }) {
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                         disabled: state === "loading" || query.length < 2,
-                        className: "rounded-full bg-sage px-6 py-2.5 text-sm text-white transition hover:bg-sage-dark disabled:opacity-50",
-                        children: state === "loading" ? "…" : t.submit
+                        className: "min-w-24 rounded-full bg-sage px-6 py-2.5 text-sm text-white transition duration-300 hover:bg-sage-dark active:scale-95 disabled:opacity-50",
+                        children: state === "loading" ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                            className: "inline-block size-4 animate-[spin_0.8s_linear_infinite] rounded-full border-2 border-white/40 border-t-white align-middle",
+                            "aria-label": "…"
+                        }, void 0, false, {
+                            fileName: "[project]/apps/web/src/features/recommendations/Stylist.tsx",
+                            lineNumber: 31,
+                            columnNumber: 34
+                        }, this) : t.submit
                     }, void 0, false, {
                         fileName: "[project]/apps/web/src/features/recommendations/Stylist.tsx",
                         lineNumber: 29,
@@ -435,23 +468,33 @@ function Stylist({ products, t, locale }) {
             }, this),
             items.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 className: "mt-8 grid grid-cols-2 gap-5 md:grid-cols-5",
-                children: items.map((i)=>{
+                children: items.map((i, n)=>{
                     const p = byId.get(i.id);
-                    return p && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$apps$2f$web$2f$src$2f$features$2f$catalog$2f$ProductCard$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["ProductCard"], {
-                        product: {
-                            id: p.id,
-                            slug: p.slug,
-                            title: p.name,
-                            price: p.price,
-                            compare_at_price: null,
-                            image: p.image
+                    return p && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        "data-reveal": "scale",
+                        style: {
+                            "--d": n * 90
                         },
-                        locale: locale,
-                        note: i.reason || undefined
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$apps$2f$web$2f$src$2f$features$2f$catalog$2f$ProductCard$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["ProductCard"], {
+                            product: {
+                                id: p.id,
+                                slug: p.slug,
+                                title: p.name,
+                                price: p.price,
+                                compare_at_price: null,
+                                image: p.image
+                            },
+                            locale: locale,
+                            note: i.reason || undefined
+                        }, void 0, false, {
+                            fileName: "[project]/apps/web/src/features/recommendations/Stylist.tsx",
+                            lineNumber: 37,
+                            columnNumber: 157
+                        }, this)
                     }, i.id, false, {
                         fileName: "[project]/apps/web/src/features/recommendations/Stylist.tsx",
                         lineNumber: 37,
-                        columnNumber: 69
+                        columnNumber: 72
                     }, this);
                 })
             }, void 0, false, {

@@ -11,7 +11,7 @@ const Arrow = ({ className = "size-4" }: { className?: string }) => (
 // Bo'lim sarlavhasi: eyebrow + display sarlavha + ixtiyoriy "hammasi" havolasi
 function Heading({ eyebrow, title, accent, href, more }: { eyebrow: string; title: string; accent?: string; href?: string; more?: string }) {
   return (
-    <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+    <div data-reveal className="mb-10 flex flex-wrap items-end justify-between gap-4">
       <div>
         <p className="eyebrow text-ink-soft">{eyebrow}</p>
         <h2 className="mt-3 font-display text-4xl leading-tight md:text-5xl">
@@ -19,7 +19,7 @@ function Heading({ eyebrow, title, accent, href, more }: { eyebrow: string; titl
         </h2>
       </div>
       {href && more && (
-        <Link href={href} className="group flex items-center gap-2 border-b border-ink/30 pb-1 text-sm hover:border-sage hover:text-sage">
+        <Link href={href} className="group link-underline flex items-center gap-2 pb-1 text-sm">
           {more}<Arrow className="size-4 transition group-hover:translate-x-1" />
         </Link>
       )}
@@ -41,17 +41,20 @@ export function Categories({ t, nav, locale }: { t: Messages["home"]["categories
       <Heading eyebrow={t.eyebrow} title={t.title} />
       <div className="grid grid-cols-2 gap-5 md:grid-cols-4">
         {items.map((c, i) => (
-          <Link key={c.href} href={`/${locale}${c.href}`}
-            className={`group relative flex aspect-[3/4] flex-col justify-between overflow-hidden rounded-card bg-gradient-to-br ${c.bg} p-6 shadow-soft transition hover:shadow-raised ${i % 2 ? "md:translate-y-10" : ""}`}>
-            <span className="font-display text-7xl text-white/50 md:text-8xl">0{i + 1}</span>
-            <div>
+          <div key={c.href} data-reveal className={i % 2 ? "md:mt-10" : ""} style={{ "--d": i * 110 } as React.CSSProperties}>
+          <Link href={`/${locale}${c.href}`}
+            className={`group relative flex aspect-[3/4] flex-col justify-between overflow-hidden rounded-card bg-gradient-to-br ${c.bg} p-6 shadow-soft transition duration-500 ease-out-soft hover:-translate-y-2 hover:shadow-raised`}>
+            <span className="pointer-events-none absolute -right-10 -top-10 size-48 rounded-full bg-white/30 blur-2xl transition duration-700 group-hover:scale-150" aria-hidden />
+            <span className="relative font-display text-7xl text-white/50 transition duration-700 ease-out-soft group-hover:translate-x-2 group-hover:text-white/70 md:text-8xl">0{i + 1}</span>
+            <div className="relative">
               <p className="font-script text-3xl text-ink/60">{t.accent}</p>
               <div className="mt-1 flex items-center justify-between">
                 <h3 className="font-display text-2xl md:text-3xl">{c.label}</h3>
-                <span className="grid size-10 place-items-center rounded-full bg-surface/80 transition group-hover:bg-sage group-hover:text-white"><Arrow /></span>
+                <span className="grid size-10 place-items-center rounded-full bg-surface/80 transition duration-300 group-hover:rotate-[-45deg] group-hover:bg-sage group-hover:text-white"><Arrow /></span>
               </div>
             </div>
           </Link>
+          </div>
         ))}
       </div>
     </section>
@@ -67,8 +70,8 @@ export function ProductRail({ eyebrow, title, more, href, items, locale, saleLab
       <div className={wrap}>
         <Heading eyebrow={eyebrow} title={title} href={href} more={more} />
         <div className="-mx-6 flex snap-x gap-5 overflow-x-auto px-6 pb-4 md:mx-0 md:grid md:grid-cols-4 md:overflow-visible md:px-0">
-          {items.map((p) => (
-            <div key={p.id} className="w-[70vw] shrink-0 snap-start sm:w-[42vw] md:w-auto">
+          {items.map((p, i) => (
+            <div key={p.id} data-reveal="scale" style={{ "--d": (i % 4) * 100 } as React.CSSProperties} className="w-[70vw] shrink-0 snap-start sm:w-[42vw] md:w-auto">
               <ProductCard product={p} locale={locale} saleLabel={saleLabel} />
             </div>
           ))}
@@ -81,9 +84,9 @@ export function ProductRail({ eyebrow, title, more, href, items, locale, saleLab
 export function AiStylist({ t, stylist, products, locale }: { t: Messages["home"]["ai"]; stylist: Messages["stylist"]; products: Product[]; locale: Locale }) {
   return (
     <section className={`${wrap} py-24`}>
-      <div className="relative overflow-hidden rounded-[2.5rem] bg-sage px-6 py-16 text-white shadow-raised md:px-16 md:py-20">
-        <div className="pointer-events-none absolute -right-24 -top-24 size-96 rounded-full bg-moss/40 blur-3xl" aria-hidden />
-        <div className="pointer-events-none absolute -bottom-32 left-1/3 size-80 rounded-full bg-mist/20 blur-3xl" aria-hidden />
+      <div data-reveal="scale" className="group/ai relative overflow-hidden rounded-[2.5rem] bg-sage px-6 py-16 text-white shadow-raised md:px-16 md:py-20">
+        <div className="pointer-events-none absolute -right-24 -top-24 size-96 animate-[float_9s_ease-in-out_infinite] rounded-full bg-moss/40 blur-3xl" aria-hidden />
+        <div className="pointer-events-none absolute -bottom-32 left-1/3 size-80 animate-[float_12s_ease-in-out_infinite_reverse] rounded-full bg-mist/20 blur-3xl" aria-hidden />
         <div className="relative grid gap-10 md:grid-cols-[1fr_1.1fr] md:items-center">
           <div>
             <p className="eyebrow text-white/70">{t.eyebrow}</p>
@@ -109,8 +112,8 @@ export function Benefits({ t }: { t: Messages["home"]["benefits"] }) {
     <section className="border-y border-line bg-surface">
       <div className={`${wrap} grid grid-cols-2 gap-x-6 gap-y-10 py-14 md:grid-cols-4`}>
         {t.map((b, i) => (
-          <div key={b.title} className="flex gap-4">
-            <span className="grid size-12 shrink-0 place-items-center rounded-full bg-mist text-sage">
+          <div key={b.title} data-reveal className="group flex gap-4" style={{ "--d": i * 100 } as React.CSSProperties}>
+            <span className="grid size-12 shrink-0 place-items-center rounded-full bg-mist text-sage transition duration-500 ease-spring group-hover:scale-110 group-hover:bg-sage group-hover:text-white">
               <svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"><path d={benefitIcons[i]} /></svg>
             </span>
             <div>
@@ -128,13 +131,15 @@ export function TelegramCta({ t }: { t: Messages["home"]["telegram"] }) {
   const href = process.env.NEXT_PUBLIC_TELEGRAM_CHANNEL ?? "https://t.me";
   return (
     <section className={`${wrap} py-24 text-center`}>
-      <p className="font-script text-5xl text-sage md:text-6xl">{t.accent}</p>
-      <h2 className="mx-auto mt-2 max-w-3xl font-display text-3xl leading-snug md:text-4xl">{t.title}</h2>
+      <p data-reveal className="font-script text-5xl text-sage md:text-6xl">{t.accent}</p>
+      <h2 data-reveal style={{ "--d": 120 } as React.CSSProperties} className="mx-auto mt-2 max-w-3xl font-display text-3xl leading-snug md:text-4xl">{t.title}</h2>
+      <div data-reveal style={{ "--d": 240 } as React.CSSProperties}>
       <a href={href} target="_blank" rel="noopener noreferrer"
-        className="mt-10 inline-flex items-center gap-3 rounded-full bg-ink px-8 py-4 text-sm text-white shadow-soft transition hover:bg-sage">
-        <svg className="size-5" viewBox="0 0 24 24" fill="currentColor"><path d="M21.4 4.6 2.9 11.7c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.7.4.9.9.9.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8L22.9 6c.3-1.3-.5-1.9-1.5-1.4ZM9.6 14.2l8.6-5.4c.4-.3.8-.1.5.2l-7.1 6.4-.3 3.2-1.7-4.4Z" /></svg>
+        className="group mt-10 inline-flex items-center gap-3 rounded-full bg-ink px-8 py-4 text-sm text-white shadow-soft transition duration-300 hover:-translate-y-0.5 hover:bg-sage hover:shadow-raised active:scale-95">
+        <svg className="size-5 transition duration-500 ease-spring group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:-rotate-12" viewBox="0 0 24 24" fill="currentColor"><path d="M21.4 4.6 2.9 11.7c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.7.4.9.9.9.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8L22.9 6c.3-1.3-.5-1.9-1.5-1.4ZM9.6 14.2l8.6-5.4c.4-.3.8-.1.5.2l-7.1 6.4-.3 3.2-1.7-4.4Z" /></svg>
         {t.cta}
       </a>
+      </div>
     </section>
   );
 }

@@ -13,7 +13,7 @@ R.c("server/chunks/ssr/node_modules_next_dist_client_components_builtin_forbidde
 R.c("server/chunks/ssr/node_modules_next_dist_client_components_builtin_unauthorized_0l_sp0xky89qu.js")
 R.c("server/chunks/ssr/node_modules_next_dist_client_components_builtin_global-error_0q-w892nagajq.js")
 R.c("server/chunks/ssr/node_modules_0ztnz1bmnglqy._.js")
-R.c("server/chunks/ssr/[root-of-the-server]__1uli00-yxyfc9._.js")
+R.c("server/chunks/ssr/[root-of-the-server]__0lonx9m7im561._.js")
 R.c("server/chunks/ssr/node_modules_next_12mumuam83xfv._.js")
 R.c("server/chunks/ssr/node_modules_@supabase_auth-js_dist_module_0-c70-dw9schf._.js")
 R.c("server/chunks/ssr/node_modules_0yg2cc033jmwk._.js")
