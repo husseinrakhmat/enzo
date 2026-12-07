@@ -141,12 +141,38 @@ const uz = {
         tagline: "Kiyimlar do'koni — AI tavsiyalari bilan"
     },
     nav: {
+        men: "Erkaklar",
+        women: "Ayollar",
+        kids: "Bolalar",
+        accessories: "Aksessuarlar",
+        search: "Qidiruv",
+        wishlist: "Sevimlilar",
         catalog: "Katalog",
         cart: "Savat",
         login: "Kirish",
         logout: "Chiqish",
         profile: "Profil",
         orders: "Buyurtmalar"
+    },
+    home: {
+        tagline: [
+            "Siz bilan",
+            "harakatlanuvchi",
+            "uslub."
+        ],
+        shopNow: "Xarid qilish",
+        exploreNew: "Yangiliklarni ko'rish",
+        newCollection: [
+            "Yangi",
+            "kolleksiya",
+            "2026"
+        ],
+        topbar: {
+            delivery: "500 000 so'mdan yuqori buyurtmaga yetkazish bepul",
+            app: "Ilovani yuklash",
+            track: "Buyurtmani kuzatish",
+            help: "Yordam"
+        }
     },
     stylist: {
         title: "AI stilist",
@@ -270,12 +296,38 @@ const uzCyrl = {
         tagline: "Кийимлар дўкони — AI тавсиялари билан"
     },
     nav: {
+        men: "Эркаклар",
+        women: "Аёллар",
+        kids: "Болалар",
+        accessories: "Аксессуарлар",
+        search: "Қидирув",
+        wishlist: "Севимлилар",
         catalog: "Каталог",
         cart: "Сават",
         login: "Кириш",
         logout: "Чиқиш",
         profile: "Профил",
         orders: "Буюртмалар"
+    },
+    home: {
+        tagline: [
+            "Сиз билан",
+            "ҳаракатланувчи",
+            "услуб."
+        ],
+        shopNow: "Харид қилиш",
+        exploreNew: "Янгиликларни кўриш",
+        newCollection: [
+            "Янги",
+            "коллекция",
+            "2026"
+        ],
+        topbar: {
+            delivery: "500 000 сўмдан юқори буюртмага етказиш бепул",
+            app: "Иловани юклаш",
+            track: "Буюртмани кузатиш",
+            help: "Ёрдам"
+        }
     },
     stylist: {
         title: "AI стилист",
@@ -399,12 +451,38 @@ const ru = {
         tagline: "Магазин одежды — с рекомендациями AI"
     },
     nav: {
+        men: "Мужчинам",
+        women: "Женщинам",
+        kids: "Детям",
+        accessories: "Аксессуары",
+        search: "Поиск",
+        wishlist: "Избранное",
         catalog: "Каталог",
         cart: "Корзина",
         login: "Войти",
         logout: "Выйти",
         profile: "Профиль",
         orders: "Заказы"
+    },
+    home: {
+        tagline: [
+            "Стиль,",
+            "который движется",
+            "вместе с вами."
+        ],
+        shopNow: "Купить",
+        exploreNew: "Смотреть новинки",
+        newCollection: [
+            "Новая",
+            "коллекция",
+            "2026"
+        ],
+        topbar: {
+            delivery: "Бесплатная доставка при заказе от 500 000 сум",
+            app: "Скачать приложение",
+            track: "Отследить заказ",
+            help: "Помощь"
+        }
     },
     stylist: {
         title: "AI стилист",
@@ -528,12 +606,38 @@ const en = {
         tagline: "Clothing store with AI recommendations"
     },
     nav: {
+        men: "Men",
+        women: "Women",
+        kids: "Kids",
+        accessories: "Accessories",
+        search: "Search",
+        wishlist: "Wishlist",
         catalog: "Catalog",
         cart: "Cart",
         login: "Sign in",
         logout: "Sign out",
         profile: "Profile",
         orders: "Orders"
+    },
+    home: {
+        tagline: [
+            "Fashion",
+            "that moves",
+            "with you."
+        ],
+        shopNow: "Shop now",
+        exploreNew: "Explore new in",
+        newCollection: [
+            "New",
+            "collection",
+            "2026"
+        ],
+        topbar: {
+            delivery: "Free delivery on orders over 500,000 UZS",
+            app: "Download app",
+            track: "Track order",
+            help: "Help"
+        }
     },
     stylist: {
         title: "AI stylist",

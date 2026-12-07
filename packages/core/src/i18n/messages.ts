@@ -1,7 +1,8 @@
 // Barcha kanallar (web, bot, mobil) uchun umumiy tarjimalar. Kalitlar uz asosida tiplanadi.
 const uz = {
   brand: { tagline: "Kiyimlar do'koni — AI tavsiyalari bilan" },
-  nav: { catalog: "Katalog", cart: "Savat", login: "Kirish", logout: "Chiqish", profile: "Profil", orders: "Buyurtmalar" },
+  nav: { men: "Erkaklar", women: "Ayollar", kids: "Bolalar", accessories: "Aksessuarlar", search: "Qidiruv", wishlist: "Sevimlilar", catalog: "Katalog", cart: "Savat", login: "Kirish", logout: "Chiqish", profile: "Profil", orders: "Buyurtmalar" },
+  home: { tagline: ["Siz bilan", "harakatlanuvchi", "uslub."], shopNow: "Xarid qilish", exploreNew: "Yangiliklarni ko'rish", newCollection: ["Yangi", "kolleksiya", "2026"], topbar: { delivery: "500 000 so'mdan yuqori buyurtmaga yetkazish bepul", app: "Ilovani yuklash", track: "Buyurtmani kuzatish", help: "Yordam" } },
   stylist: { title: "AI stilist", placeholder: "Masalan: ofisga qishki kiyim", submit: "Tavsiya", error: "Xato yuz berdi, qayta urinib ko'ring." },
   auth: {
     title: "Kirish",
@@ -27,7 +28,8 @@ export type Messages = typeof uz;
 
 const uzCyrl: Messages = {
   brand: { tagline: "Кийимлар дўкони — AI тавсиялари билан" },
-  nav: { catalog: "Каталог", cart: "Сават", login: "Кириш", logout: "Чиқиш", profile: "Профил", orders: "Буюртмалар" },
+  nav: { men: "Эркаклар", women: "Аёллар", kids: "Болалар", accessories: "Аксессуарлар", search: "Қидирув", wishlist: "Севимлилар", catalog: "Каталог", cart: "Сават", login: "Кириш", logout: "Чиқиш", profile: "Профил", orders: "Буюртмалар" },
+  home: { tagline: ["Сиз билан", "ҳаракатланувчи", "услуб."], shopNow: "Харид қилиш", exploreNew: "Янгиликларни кўриш", newCollection: ["Янги", "коллекция", "2026"], topbar: { delivery: "500 000 сўмдан юқори буюртмага етказиш бепул", app: "Иловани юклаш", track: "Буюртмани кузатиш", help: "Ёрдам" } },
   stylist: { title: "AI стилист", placeholder: "Масалан: офисга қишки кийим", submit: "Тавсия", error: "Хато юз берди, қайта уриниб кўринг." },
   auth: {
     title: "Кириш", phone: "Телефон рақам", sendCode: "Код юбориш", code: "SMS код", verify: "Тасдиқлаш",
@@ -45,7 +47,8 @@ const uzCyrl: Messages = {
 
 const ru: Messages = {
   brand: { tagline: "Магазин одежды — с рекомендациями AI" },
-  nav: { catalog: "Каталог", cart: "Корзина", login: "Войти", logout: "Выйти", profile: "Профиль", orders: "Заказы" },
+  nav: { men: "Мужчинам", women: "Женщинам", kids: "Детям", accessories: "Аксессуары", search: "Поиск", wishlist: "Избранное", catalog: "Каталог", cart: "Корзина", login: "Войти", logout: "Выйти", profile: "Профиль", orders: "Заказы" },
+  home: { tagline: ["Стиль,", "который движется", "вместе с вами."], shopNow: "Купить", exploreNew: "Смотреть новинки", newCollection: ["Новая", "коллекция", "2026"], topbar: { delivery: "Бесплатная доставка при заказе от 500 000 сум", app: "Скачать приложение", track: "Отследить заказ", help: "Помощь" } },
   stylist: { title: "AI стилист", placeholder: "Например: зимняя одежда в офис", submit: "Подобрать", error: "Произошла ошибка, попробуйте снова." },
   auth: {
     title: "Вход", phone: "Номер телефона", sendCode: "Отправить код", code: "Код из SMS", verify: "Подтвердить",
@@ -63,7 +66,8 @@ const ru: Messages = {
 
 const en: Messages = {
   brand: { tagline: "Clothing store with AI recommendations" },
-  nav: { catalog: "Catalog", cart: "Cart", login: "Sign in", logout: "Sign out", profile: "Profile", orders: "Orders" },
+  nav: { men: "Men", women: "Women", kids: "Kids", accessories: "Accessories", search: "Search", wishlist: "Wishlist", catalog: "Catalog", cart: "Cart", login: "Sign in", logout: "Sign out", profile: "Profile", orders: "Orders" },
+  home: { tagline: ["Fashion", "that moves", "with you."], shopNow: "Shop now", exploreNew: "Explore new in", newCollection: ["New", "collection", "2026"], topbar: { delivery: "Free delivery on orders over 500,000 UZS", app: "Download app", track: "Track order", help: "Help" } },
   stylist: { title: "AI stylist", placeholder: "e.g. winter outfit for the office", submit: "Recommend", error: "Something went wrong, please try again." },
   auth: {
     title: "Sign in", phone: "Phone number", sendCode: "Send code", code: "SMS code", verify: "Verify",

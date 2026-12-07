@@ -18,21 +18,61 @@ function CartBadge({ href, label }) {
     const count = (0, __TURBOPACK__imported__module__$5b$project$5d2f$apps$2f$web$2f$src$2f$features$2f$cart$2f$store$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useCart"])().reduce((n, l)=>n + l.quantity, 0);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
         href: href,
+        className: "eyebrow flex items-center gap-2 text-[11px] tracking-[0.18em] hover:text-sage",
         children: [
-            label,
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
+                className: "size-[18px]",
+                viewBox: "0 0 24 24",
+                fill: "none",
+                stroke: "currentColor",
+                strokeWidth: "1.6",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
+                        d: "M6 8h12l-1 12H7L6 8Z"
+                    }, void 0, false, {
+                        fileName: "[project]/apps/web/src/features/cart/CartBadge.tsx",
+                        lineNumber: 9,
+                        columnNumber: 108
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
+                        d: "M9 8V6a3 3 0 0 1 6 0v2"
+                    }, void 0, false, {
+                        fileName: "[project]/apps/web/src/features/cart/CartBadge.tsx",
+                        lineNumber: 9,
+                        columnNumber: 141
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "[project]/apps/web/src/features/cart/CartBadge.tsx",
+                lineNumber: 9,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                className: "hidden lg:inline",
+                children: [
+                    label,
+                    " (",
+                    count,
+                    ")"
+                ]
+            }, void 0, true, {
+                fileName: "[project]/apps/web/src/features/cart/CartBadge.tsx",
+                lineNumber: 10,
+                columnNumber: 7
+            }, this),
             count > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                className: "ml-1 rounded-full bg-black px-1.5 text-xs text-white",
+                className: "grid size-5 place-items-center rounded-full bg-sage text-[10px] text-white lg:hidden",
                 children: count
             }, void 0, false, {
                 fileName: "[project]/apps/web/src/features/cart/CartBadge.tsx",
-                lineNumber: 7,
-                columnNumber: 49
+                lineNumber: 11,
+                columnNumber: 21
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/apps/web/src/features/cart/CartBadge.tsx",
-        lineNumber: 7,
-        columnNumber: 10
+        lineNumber: 8,
+        columnNumber: 5
     }, this);
 }
 _s(CartBadge, "R2nJtOhg2yPjJYtrs0LfYKoxyZE=", false, function() {

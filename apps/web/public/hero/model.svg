@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 900">
+  <!-- Vaqtinchalik siluet: o'z brend fotongiz bilan almashtiring (public/hero/model.png, shaffof fon) -->
+  <g fill="#2a352d">
+    <ellipse cx="205" cy="92" rx="38" ry="44"/>
+    <path d="M168 70c8-30 70-34 82 2l24 6-30 6c-20-6-50-6-76-14z"/>
+    <path d="M180 140c-30 8-52 30-60 70l-30 230c-6 50 0 120 10 160h66l20-160 14 160h92c10-60 14-150 6-230l-20-150c-8-44-36-66-70-80z"/>
+    <path d="M150 600l-20 230c-2 18 10 26 26 26h40c14 0 16-14 10-24l-6-232z"/>
+    <path d="M230 600l30 220c4 22 18 30 36 30h44c14 0 14-16 4-22l-50-30-14-198z"/>
+  </g>
+  <g fill="#6b7f6e" opacity=".35"><path d="M180 140c-30 8-52 30-60 70l-30 230c-6 50 0 120 10 160h66l20-160 14 160h92c10-60 14-150 6-230l-20-150c-8-44-36-66-70-80z"/></g>
+  <g fill="#f4efe8"><rect x="128" y="836" width="78" height="18" rx="9"/><rect x="262" y="832" width="86" height="18" rx="9"/></g>
+</svg>
