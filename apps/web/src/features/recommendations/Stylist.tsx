@@ -33,7 +33,7 @@ export function Stylist({ products, t, locale }: { products: Product[]; t: Messa
       {state === "error" && <p className="mt-2 text-sm text-red-600">{t.error}</p>}
       {items.length > 0 && (
         <div className="mt-4 grid grid-cols-2 gap-4 md:grid-cols-5">
-          {items.map((i) => byId.get(i.id) && <ProductCard key={i.id} product={byId.get(i.id)!} locale={locale} note={i.reason} />)}
+          {items.map((i) => { const p = byId.get(i.id); return p && <ProductCard key={i.id} product={{ id: p.id, slug: p.slug, title: p.name, price: p.price, compare_at_price: null, image: p.image }} locale={locale} note={i.reason} />; })}
         </div>
       )}
     </section>

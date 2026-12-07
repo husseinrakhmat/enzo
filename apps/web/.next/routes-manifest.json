@@ -40,6 +40,57 @@
       ]
     },
     {
+      "page": "/[lang]/cart",
+      "regex": "^/([^/]+?)/cart(?:/)?$",
+      "routeKeys": {
+        "nxtPlang": "nxtPlang"
+      },
+      "namedRegex": "^/(?<nxtPlang>[^/]+?)/cart(?:/)?$",
+      "prefetchSegmentDataRoutes": [
+        {
+          "destination": "/[lang]/cart.segments/$d$lang/cart$segment",
+          "source": "^/(?<nxtPlang>[^/]+?)/cart\\.segments/\\$d\\$lang/cart(?<segment>/__PAGE__\\.segment\\.rsc|\\.segment\\.rsc)(?:/)?$",
+          "routeKeys": {
+            "nxtPlang": "nxtPlang"
+          }
+        }
+      ]
+    },
+    {
+      "page": "/[lang]/catalog",
+      "regex": "^/([^/]+?)/catalog(?:/)?$",
+      "routeKeys": {
+        "nxtPlang": "nxtPlang"
+      },
+      "namedRegex": "^/(?<nxtPlang>[^/]+?)/catalog(?:/)?$",
+      "prefetchSegmentDataRoutes": [
+        {
+          "destination": "/[lang]/catalog.segments/$d$lang/catalog$segment",
+          "source": "^/(?<nxtPlang>[^/]+?)/catalog\\.segments/\\$d\\$lang/catalog(?<segment>/__PAGE__\\.segment\\.rsc|\\.segment\\.rsc)(?:/)?$",
+          "routeKeys": {
+            "nxtPlang": "nxtPlang"
+          }
+        }
+      ]
+    },
+    {
+      "page": "/[lang]/checkout",
+      "regex": "^/([^/]+?)/checkout(?:/)?$",
+      "routeKeys": {
+        "nxtPlang": "nxtPlang"
+      },
+      "namedRegex": "^/(?<nxtPlang>[^/]+?)/checkout(?:/)?$",
+      "prefetchSegmentDataRoutes": [
+        {
+          "destination": "/[lang]/checkout.segments/$d$lang/checkout$segment",
+          "source": "^/(?<nxtPlang>[^/]+?)/checkout\\.segments/\\$d\\$lang/checkout(?<segment>/__PAGE__\\.segment\\.rsc|\\.segment\\.rsc)(?:/)?$",
+          "routeKeys": {
+            "nxtPlang": "nxtPlang"
+          }
+        }
+      ]
+    },
+    {
       "page": "/[lang]/login",
       "regex": "^/([^/]+?)/login(?:/)?$",
       "routeKeys": {
@@ -52,6 +103,118 @@
           "source": "^/(?<nxtPlang>[^/]+?)/login\\.segments/\\$d\\$lang/login(?<segment>/__PAGE__\\.segment\\.rsc|\\.segment\\.rsc)(?:/)?$",
           "routeKeys": {
             "nxtPlang": "nxtPlang"
+          }
+        }
+      ]
+    },
+    {
+      "page": "/[lang]/orders",
+      "regex": "^/([^/]+?)/orders(?:/)?$",
+      "routeKeys": {
+        "nxtPlang": "nxtPlang"
+      },
+      "namedRegex": "^/(?<nxtPlang>[^/]+?)/orders(?:/)?$",
+      "prefetchSegmentDataRoutes": [
+        {
+          "destination": "/[lang]/orders.segments/$d$lang/orders$segment",
+          "source": "^/(?<nxtPlang>[^/]+?)/orders\\.segments/\\$d\\$lang/orders(?<segment>/__PAGE__\\.segment\\.rsc|\\.segment\\.rsc)(?:/)?$",
+          "routeKeys": {
+            "nxtPlang": "nxtPlang"
+          }
+        }
+      ]
+    },
+    {
+      "sourcePage": "/[lang]/p/[slug]",
+      "page": "/en/p/[slug]",
+      "regex": "^/en/p/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPslug": "nxtPslug"
+      },
+      "namedRegex": "^/en/p/(?<nxtPslug>[^/]+?)(?:/)?$",
+      "skipInternalRouting": true,
+      "prefetchSegmentDataRoutes": [
+        {
+          "destination": "/en/p/[slug].segments/$d$lang/p/$d$slug$segment",
+          "source": "^/en/p/(?<nxtPslug>[^/]+?)\\.segments/\\$d\\$lang/p/\\$d\\$slug(?<segment>/__PAGE__\\.segment\\.rsc|\\.segment\\.rsc)(?:/)?$",
+          "routeKeys": {
+            "nxtPslug": "nxtPslug"
+          }
+        }
+      ]
+    },
+    {
+      "sourcePage": "/[lang]/p/[slug]",
+      "page": "/ru/p/[slug]",
+      "regex": "^/ru/p/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPslug": "nxtPslug"
+      },
+      "namedRegex": "^/ru/p/(?<nxtPslug>[^/]+?)(?:/)?$",
+      "skipInternalRouting": true,
+      "prefetchSegmentDataRoutes": [
+        {
+          "destination": "/ru/p/[slug].segments/$d$lang/p/$d$slug$segment",
+          "source": "^/ru/p/(?<nxtPslug>[^/]+?)\\.segments/\\$d\\$lang/p/\\$d\\$slug(?<segment>/__PAGE__\\.segment\\.rsc|\\.segment\\.rsc)(?:/)?$",
+          "routeKeys": {
+            "nxtPslug": "nxtPslug"
+          }
+        }
+      ]
+    },
+    {
+      "sourcePage": "/[lang]/p/[slug]",
+      "page": "/uz/p/[slug]",
+      "regex": "^/uz/p/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPslug": "nxtPslug"
+      },
+      "namedRegex": "^/uz/p/(?<nxtPslug>[^/]+?)(?:/)?$",
+      "skipInternalRouting": true,
+      "prefetchSegmentDataRoutes": [
+        {
+          "destination": "/uz/p/[slug].segments/$d$lang/p/$d$slug$segment",
+          "source": "^/uz/p/(?<nxtPslug>[^/]+?)\\.segments/\\$d\\$lang/p/\\$d\\$slug(?<segment>/__PAGE__\\.segment\\.rsc|\\.segment\\.rsc)(?:/)?$",
+          "routeKeys": {
+            "nxtPslug": "nxtPslug"
+          }
+        }
+      ]
+    },
+    {
+      "sourcePage": "/[lang]/p/[slug]",
+      "page": "/uz-Cyrl/p/[slug]",
+      "regex": "^/uz\\-Cyrl/p/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPslug": "nxtPslug"
+      },
+      "namedRegex": "^/uz\\-Cyrl/p/(?<nxtPslug>[^/]+?)(?:/)?$",
+      "skipInternalRouting": true,
+      "prefetchSegmentDataRoutes": [
+        {
+          "destination": "/uz-Cyrl/p/[slug].segments/$d$lang/p/$d$slug$segment",
+          "source": "^/uz\\-Cyrl/p/(?<nxtPslug>[^/]+?)\\.segments/\\$d\\$lang/p/\\$d\\$slug(?<segment>/__PAGE__\\.segment\\.rsc|\\.segment\\.rsc)(?:/)?$",
+          "routeKeys": {
+            "nxtPslug": "nxtPslug"
+          }
+        }
+      ]
+    },
+    {
+      "page": "/[lang]/p/[slug]",
+      "regex": "^/([^/]+?)/p/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPlang": "nxtPlang",
+        "nxtPslug": "nxtPslug"
+      },
+      "namedRegex": "^/(?<nxtPlang>[^/]+?)/p/(?<nxtPslug>[^/]+?)(?:/)?$",
+      "prefetchSegmentDataRoutes": [
+        {
+          "destination": "/[lang]/p/[slug].segments/$d$lang/p/$d$slug$segment",
+          "source": "^/(?<nxtPlang>[^/]+?)/p/(?<nxtPslug>[^/]+?)\\.segments/\\$d\\$lang/p/\\$d\\$slug(?<segment>/__PAGE__\\.segment\\.rsc|\\.segment\\.rsc)(?:/)?$",
+          "routeKeys": {
+            "nxtPlang": "nxtPlang",
+            "nxtPslug": "nxtPslug"
           }
         }
       ]

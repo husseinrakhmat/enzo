@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { localeNames, locales } from "@enzo/core/i18n";
+import { CartBadge } from "@/features/cart/CartBadge";
 import { getDictionary, getLocale } from "@/i18n";
 
 export async function Header() {
@@ -14,6 +15,9 @@ export async function Header() {
               <Link key={l} href={`/${l}`} className={l === locale ? "font-semibold" : "text-zinc-500"}>{localeNames[l]}</Link>
             ))}
           </div>
+          <Link href={`/${locale}/catalog`}>{t.nav.catalog}</Link>
+          <Link href={`/${locale}/orders`}>{t.nav.orders}</Link>
+          <CartBadge href={`/${locale}/cart`} label={t.nav.cart} />
           <Link href={`/${locale}/login`}>{t.nav.login}</Link>
         </nav>
       </div>

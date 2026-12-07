@@ -11,7 +11,7 @@ export type Recommendation = z.infer<typeof schema>["items"][number];
 export async function recommend(query: string, products: Product[]): Promise<Recommendation[]> {
   if (!process.env.AI_GATEWAY_API_KEY && !process.env.VERCEL_OIDC_TOKEN) return fallback(query, products);
 
-  const catalog = products.map(({ id, name, price, category, tags }) => ({ id, name, price, category, tags }));
+  const catalog = products.map(({ id, name, price, tags }) => ({ id, name, price, tags }));
   const { output } = await generateText({
     model: process.env.AI_MODEL ?? "anthropic/claude-sonnet-5-5",
     output: Output.object({ schema }),

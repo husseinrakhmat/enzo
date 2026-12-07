@@ -1,0 +1,133 @@
+{
+  "node": {
+    "800d5fc60bad426553e8e2a37e1729cd6879c3cb9b": {
+      "workers": {
+        "app/[lang]/catalog/page": {
+          "moduleId": 3580,
+          "async": false,
+          "durability": "0f428372eab40350ea6a2d0f90c33995"
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_3",
+      "filename": "apps/web/src/features/catalog/repository.ts",
+      "durability": {
+        "0f428372eab40350ea6a2d0f90c33995": {
+          "codeHash": "c99593b7bae32da8e2adfdb48fa9f575",
+          "runtimeEnvVarsRead": [
+            "NEXT_OTEL_FETCH_DISABLED",
+            "NEXT_OTEL_PERFORMANCE_PREFIX",
+            "NEXT_OTEL_VERBOSE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_MAX_SIZE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_TTL",
+            "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+            "NEXT_PUBLIC_SUPABASE_URL",
+            "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY"
+          ],
+          "runtimeEnvVarsExistence": [
+            "NEXT_PRIVATE_DEBUG_CACHE",
+            "NEXT_PRIVATE_DEBUG_RUNTIME_DATA",
+            "NEXT_PRIVATE_DEBUG_VALIDATION",
+            "__NEXT_DEV_SERVER"
+          ]
+        }
+      }
+    },
+    "c07675c0b6b117b9a5853bcae0aeb5c425756b966a": {
+      "workers": {
+        "app/[lang]/catalog/page": {
+          "moduleId": 3580,
+          "async": false,
+          "durability": "0f428372eab40350ea6a2d0f90c33995"
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_2",
+      "filename": "apps/web/src/features/catalog/repository.ts",
+      "durability": {
+        "0f428372eab40350ea6a2d0f90c33995": {
+          "codeHash": "c99593b7bae32da8e2adfdb48fa9f575",
+          "runtimeEnvVarsRead": [
+            "NEXT_OTEL_FETCH_DISABLED",
+            "NEXT_OTEL_PERFORMANCE_PREFIX",
+            "NEXT_OTEL_VERBOSE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_MAX_SIZE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_TTL",
+            "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+            "NEXT_PUBLIC_SUPABASE_URL",
+            "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY"
+          ],
+          "runtimeEnvVarsExistence": [
+            "NEXT_PRIVATE_DEBUG_CACHE",
+            "NEXT_PRIVATE_DEBUG_RUNTIME_DATA",
+            "NEXT_PRIVATE_DEBUG_VALIDATION",
+            "__NEXT_DEV_SERVER"
+          ]
+        }
+      }
+    },
+    "e0828e3e2716e25089969b8dea8d6fb43c772cccc5": {
+      "workers": {
+        "app/[lang]/catalog/page": {
+          "moduleId": 3580,
+          "async": false,
+          "durability": "0f428372eab40350ea6a2d0f90c33995"
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_0",
+      "filename": "apps/web/src/features/catalog/repository.ts",
+      "durability": {
+        "0f428372eab40350ea6a2d0f90c33995": {
+          "codeHash": "c99593b7bae32da8e2adfdb48fa9f575",
+          "runtimeEnvVarsRead": [
+            "NEXT_OTEL_FETCH_DISABLED",
+            "NEXT_OTEL_PERFORMANCE_PREFIX",
+            "NEXT_OTEL_VERBOSE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_MAX_SIZE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_TTL",
+            "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+            "NEXT_PUBLIC_SUPABASE_URL",
+            "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY"
+          ],
+          "runtimeEnvVarsExistence": [
+            "NEXT_PRIVATE_DEBUG_CACHE",
+            "NEXT_PRIVATE_DEBUG_RUNTIME_DATA",
+            "NEXT_PRIVATE_DEBUG_VALIDATION",
+            "__NEXT_DEV_SERVER"
+          ]
+        }
+      }
+    },
+    "e0a6402c64f1547e5ba0159bd4c27c94316a317a1a": {
+      "workers": {
+        "app/[lang]/catalog/page": {
+          "moduleId": 3580,
+          "async": false,
+          "durability": "0f428372eab40350ea6a2d0f90c33995"
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_1",
+      "filename": "apps/web/src/features/catalog/repository.ts",
+      "durability": {
+        "0f428372eab40350ea6a2d0f90c33995": {
+          "codeHash": "c99593b7bae32da8e2adfdb48fa9f575",
+          "runtimeEnvVarsRead": [
+            "NEXT_OTEL_FETCH_DISABLED",
+            "NEXT_OTEL_PERFORMANCE_PREFIX",
+            "NEXT_OTEL_VERBOSE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_MAX_SIZE",
+            "NEXT_PRIVATE_RESPONSE_CACHE_TTL",
+            "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+            "NEXT_PUBLIC_SUPABASE_URL",
+            "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY"
+          ],
+          "runtimeEnvVarsExistence": [
+            "NEXT_PRIVATE_DEBUG_CACHE",
+            "NEXT_PRIVATE_DEBUG_RUNTIME_DATA",
+            "NEXT_PRIVATE_DEBUG_VALIDATION",
+            "__NEXT_DEV_SERVER"
+          ]
+        }
+      }
+    }
+  },
+  "edge": {}
+}

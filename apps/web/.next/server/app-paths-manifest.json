@@ -1,5 +1,10 @@
 {
+  "/[lang]/cart/page": "app/[lang]/cart/page.js",
+  "/[lang]/catalog/page": "app/[lang]/catalog/page.js",
+  "/[lang]/checkout/page": "app/[lang]/checkout/page.js",
   "/[lang]/login/page": "app/[lang]/login/page.js",
+  "/[lang]/orders/page": "app/[lang]/orders/page.js",
+  "/[lang]/p/[slug]/page": "app/[lang]/p/[slug]/page.js",
   "/[lang]/page": "app/[lang]/page.js",
   "/_global-error/page": "app/_global-error/page.js",
   "/_not-found/page": "app/_not-found/page.js",
