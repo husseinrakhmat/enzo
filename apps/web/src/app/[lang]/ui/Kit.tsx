@@ -27,11 +27,11 @@ export function Kit() {
         <SearchInput className="mt-6" placeholder="Kiyim qidirish..." action={<span className="text-ink-soft">⚙︎</span>} />
       </Card>
       <Card><Eyebrow index="05">Tanlash</Eyebrow>
-        <div className="mt-6 grid grid-cols-2 gap-4"><Toggle checked={on} onChange={setOn} label="Yoqilgan" /><Checkbox defaultChecked label="Belgilangan" /><Toggle checked={off} onChange={setOff} label="O'chirilgan" /><Checkbox label="Belgilanmagan" /></div>
+        <div className="mt-6 grid grid-cols-2 gap-4"><Toggle checked={on} onChange={setOn} label="Yoqilgan" /><Checkbox defaultChecked label="Belgilangan" /><Toggle checked={off} onChange={setOff} label={"O'chirilgan"} /><Checkbox label="Belgilanmagan" /></div>
       </Card>
       <Card><Eyebrow index="06">Progress</Eyebrow><div className="mt-8"><Progress value={72} /></div></Card>
       <Card><Eyebrow index="07">Xabarnoma</Eyebrow>
-        <div className="mt-6">{toast ? <Toast title="Tayyor!" text="O'zgarishlar saqlandi." onClose={() => setToast(false)} /> : <Button variant="secondary" onClick={() => setToast(true)}>Qayta ko'rsatish</Button>}</div>
+        <div className="mt-6">{toast ? <Toast title="Tayyor!" text="O'zgarishlar saqlandi." onClose={() => setToast(false)} /> : <Button variant="secondary" onClick={() => setToast(true)}>{"Qayta ko'rsatish"}</Button>}</div>
       </Card>
       <Card><Eyebrow index="08">Tablar</Eyebrow>
         <div className="mt-6"><Segmented value={tab} onChange={setTab} items={[{ value: "home", label: "Bosh" }, { value: "catalog", label: "Katalog" }, { value: "profile", label: "Profil" }]} /></div>
