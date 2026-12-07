@@ -1,5 +1,8 @@
-{"timestamp":"00:00:00.568","source":"Server","level":"LOG","message":"- Cache Components enabled"}
-{"timestamp":"00:00:00.568","source":"Server","level":"LOG","message":"- Partial Prefetching enabled"}
-{"timestamp":"00:00:00.568","source":"Server","level":"LOG","message":""}
-{"timestamp":"00:00:03.361","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
-{"timestamp":"00:00:14.354","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:00:00.807","source":"Server","level":"LOG","message":"- Cache Components enabled"}
+{"timestamp":"00:00:00.808","source":"Server","level":"LOG","message":"- Partial Prefetching enabled"}
+{"timestamp":"00:00:00.808","source":"Server","level":"LOG","message":""}
+{"timestamp":"00:00:03.577","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:00:23.214","source":"Server","level":"LOG","message":"✓ Compiled in 10ms"}
+{"timestamp":"00:00:23.771","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:00:36.830","source":"Server","level":"LOG","message":"✓ Compiled in 8ms"}
+{"timestamp":"00:00:37.374","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}

@@ -28,7 +28,7 @@ export async function Header() {
         </div>
       </div>
       {/* Asosiy menyu */}
-      <div className="grid grid-cols-[1fr_auto_1fr] items-center px-6 py-5 md:px-12">
+      <div className="grid grid-cols-[1fr_auto_1fr] items-center bg-[#d4dae2] px-6 py-5 md:px-12">
         <nav className="hidden gap-8 md:flex">
           <Link href={L("/catalog?gender=men")} className={navLink}>{t.nav.men}</Link>
           <Link href={L("/catalog?gender=women")} className={navLink}>{t.nav.women}</Link>
