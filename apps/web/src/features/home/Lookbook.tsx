@@ -32,7 +32,7 @@ export function Lookbook({ items, t, s, addToCart, added, locale }: Props) {
   const looks = items.filter((p) => p.body).slice(0, N);
   const stage = useRef<HTMLDivElement>(null);
   const cards = useRef<(HTMLButtonElement | null)[]>([]);
-  const st = useRef({ pos: 0, target: 0, vel: 0, drag: false, x0: 0, p0: 0, moved: 0, hover: false, w: 300 });
+  const st = useRef({ pos: 0, target: 0, vel: 0, drag: false, x0: 0, p0: 0, moved: 0, hover: false, w: 300, lx: 0, lt: 0, dv: 0, acc: 0 });
   const [active, setActive] = useState(0);
   const [open, setOpen] = useState<number | null>(null);
   const openRef = useRef<number | null>(null);
@@ -55,10 +55,13 @@ export function Lookbook({ items, t, s, addToCart, added, locale }: Props) {
         idle += dt;
         if (idle > 3200) { idle = 0; q.target += 1; }
       } else idle = 0;
+      // Kritik so'ndirilgan prujina: tez, lekin sakramasdan joyiga tushadi
       if (!q.drag) {
-        const f = (q.target - q.pos) * 0.0009 * dt * 16;
-        q.vel = (q.vel + f) * Math.pow(0.78, dt / 16);
-        q.pos += q.vel * dt / 16;
+        const k = dt / 16;
+        q.vel += (q.target - q.pos) * 0.045 * k;
+        q.vel *= Math.pow(0.72, k);
+        q.pos += q.vel * k;
+        if (Math.abs(q.target - q.pos) < 0.0005 && Math.abs(q.vel) < 0.0005) { q.pos = q.target; q.vel = 0; }
       }
       for (let i = 0; i < cards.current.length; i++) {
         const el = cards.current[i]; if (!el) continue;
@@ -66,7 +69,11 @@ export function Lookbook({ items, t, s, addToCart, added, locale }: Props) {
         el.style.transform = L.transform;
         el.style.zIndex = String(L.zIndex);
         el.style.setProperty("--a", (1 - Math.min(L.a, 1)).toFixed(3));
-        el.style.setProperty("--dim", (Math.min(L.a, 3) * 0.12).toFixed(3));
+        el.style.setProperty("--dim", (Math.min(L.a, 3) * 0.14).toFixed(3));
+        // Halqaning orqa tomoni (|d|≈3.5) chap-o'ngga sakraydi — u yerda karta ko'rinmas bo'ladi
+        const o = Math.max(0, Math.min(1, (3.45 - L.a) / 0.6));
+        el.style.opacity = o.toFixed(3);
+        el.style.visibility = o < 0.01 ? "hidden" : "visible";
       }
       const c = ((Math.round(q.pos) % N) + N) % N;
       if (c !== last) { last = c; setActive(c); }
@@ -80,24 +87,36 @@ export function Lookbook({ items, t, s, addToCart, added, locale }: Props) {
 
   const down = (e: React.PointerEvent) => {
     const q = st.current; q.drag = true; q.x0 = e.clientX; q.p0 = q.pos; q.moved = 0; q.vel = 0;
+    q.lx = e.clientX; q.lt = performance.now(); q.dv = 0;
   };
   const move = (e: React.PointerEvent) => {
     const q = st.current; if (!q.drag) return;
     const dx = e.clientX - q.x0; q.moved = Math.max(q.moved, Math.abs(dx));
     if (q.moved > 4 && !(e.currentTarget as HTMLElement).hasPointerCapture(e.pointerId)) (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
     q.pos = q.p0 - dx / (q.w * 0.55);
+    const now = performance.now(), ddt = Math.max(1, now - q.lt);
+    q.dv = q.dv * 0.6 + (-(e.clientX - q.lx) / (q.w * 0.55) / ddt) * 0.4; q.lx = e.clientX; q.lt = now;
   };
+  // Qo'yib yuborilganda inersiya: tez silkitilsa bir nechta karta o'tadi
   const up = () => {
     const q = st.current; if (!q.drag) return;
-    q.drag = false; q.target = Math.round(q.pos);
+    q.drag = false;
+    const fresh = performance.now() - q.lt < 80 ? q.dv : 0;
+    const proj = q.pos + Math.max(-3, Math.min(3, fresh * 260));
+    q.target = Math.round(proj); q.vel = fresh * 16 * 0.5;
   };
   const click = (i: number) => {
     if (st.current.moved > 6) return;
     if (i !== active) to(i); else setOpen(i);
   };
   const wheel = (e: React.WheelEvent) => {
-    if (Math.abs(e.deltaX) < Math.abs(e.deltaY) || Math.abs(e.deltaX) < 8) return;
-    const q = st.current; q.target = Math.round(q.pos + Math.sign(e.deltaX));
+    if (Math.abs(e.deltaX) < Math.abs(e.deltaY)) return;
+    // Trackpad: deltaX yig'iladi, har ~80px bitta karta; maqsad joriy holatdan 2 tadan uzoqlashmaydi
+    const q = st.current; q.acc += e.deltaX;
+    while (Math.abs(q.acc) >= 80) {
+      const d = Math.sign(q.acc); q.acc -= d * 80;
+      if (Math.abs(q.target + d - q.pos) <= 2) q.target = Math.round(q.target) + d;
+    }
   };
 
   if (looks.length < N) return null;
@@ -227,12 +246,12 @@ function Expanded({ items, at, from, t, s, addToCart, added, locale, onStep, onJ
         <span className="look-veil" />
       </div>
 
-      <div className="relative mx-auto grid min-h-full max-w-[1440px] grid-cols-[minmax(0,1fr)] gap-6 p-3 md:h-full md:grid-cols-[minmax(0,46%)_minmax(0,1fr)] md:gap-14 md:p-6">
-        <div ref={panel} className="look-panel relative h-[64svh] overflow-hidden rounded-[2rem] bg-[#d9d4cc] shadow-[0_40px_80px_-30px_rgb(0_0_0/0.45)] md:h-full"
+      <div className="relative mx-auto grid min-h-full max-w-[1440px] grid-cols-[minmax(0,1fr)] gap-6 p-3 md:h-full md:grid-cols-[auto_minmax(0,1fr)] md:gap-14 md:p-6">
+        <div ref={panel} className="look-panel relative h-[64svh] overflow-hidden rounded-[2rem] bg-[#d9d4cc] shadow-[0_40px_80px_-30px_rgb(0_0_0/0.45)] md:aspect-[2/3] md:h-full md:max-h-[calc(100svh-3rem)] md:w-auto"
           onPointerDown={(e) => { swipe.current = e.clientX; }}
           onPointerUp={(e) => { if (swipe.current === null) return; const dx = e.clientX - swipe.current; swipe.current = null; if (Math.abs(dx) > 50) onStep(dx < 0 ? 1 : -1); }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img key={p.slug} src={p.body!} alt={p.title} draggable={false} className="look-x-img absolute inset-0 size-full object-cover select-none" />
+          <img key={p.slug} src={p.body!} alt={p.title} draggable={false} className="look-x-img absolute inset-0 size-full object-cover object-[50%_8%] select-none" />
           <span className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/35 to-transparent" aria-hidden />
           <span key={`n${at}`} className="look-num absolute bottom-4 left-6 flex items-end gap-2 font-display font-light text-ivory">
             <span className="text-7xl leading-none md:text-[8rem]">{pad(at + 1)}</span>

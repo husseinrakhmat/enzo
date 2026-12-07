@@ -3,8 +3,10 @@ import { Drop } from "@/features/drop/Drop";
 import { Latest } from "@/features/home/Latest";
 import { Lookbook } from "@/features/home/Lookbook";
 import { Offers } from "@/features/home/Offers";
+import { Sale } from "@/features/home/Sale";
 import { Hero } from "@/features/home/Hero";
-import { AiStylist, ProductRail, TelegramCta } from "@/features/home/Sections";
+import { AiStylist } from "@/features/home/AiStylist";
+import { TelegramCta } from "@/features/home/Sections";
 import { listShowcase } from "@/features/showcase/repository";
 import { Showcase } from "@/features/showcase/Showcase";
 import { getWardrobe } from "@/features/wardrobe/data";
@@ -27,8 +29,8 @@ export default async function Home() {
       <Lookbook items={showcase.filter((p) => p.kind === "clothing")} t={t.looks} s={t.showcase} addToCart={t.product.addToCart} added={t.product.added} locale={locale} />
       <AiStylist t={h.ai} stylist={t.stylist} products={products} locale={locale} />
       <Offers t={t.offers} locale={locale} />
-      <ProductRail eyebrow={h.sale.eyebrow} title={h.sale.title} more={h.sale.all} href={`/${locale}/catalog`}
-        items={items.filter((p) => p.compare_at_price && p.compare_at_price > p.price).slice(0, 4)} locale={locale} saleLabel={t.product.sale} tone="mist" />
+      <Sale items={items} locale={locale}
+        t={{ ...h.sale, sale: t.product.sale, view: t.showcase.details, prev: t.showcase.prev, next: t.showcase.next }} />
       <TelegramCta t={h.telegram} />
     </main>
   );

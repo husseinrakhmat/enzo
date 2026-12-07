@@ -5,7 +5,7 @@ import type { Product } from "@/features/catalog/types";
 import type { Locale, Messages } from "@enzo/core/i18n";
 import type { Recommendation } from "./service";
 
-export function Stylist({ products, t, locale }: { products: Product[]; t: Messages["stylist"]; locale: Locale }) {
+export function Stylist({ products, t, locale, suggestions = [], compact = false }: { products: Product[]; t: Messages["stylist"]; locale: Locale; suggestions?: string[]; compact?: boolean }) {
   const [query, setQuery] = useState("");
   const [items, setItems] = useState<Recommendation[]>([]);
   const [state, setState] = useState<"idle" | "loading" | "error">("idle");
@@ -45,17 +45,17 @@ export function Stylist({ products, t, locale }: { products: Product[]; t: Messa
   return (
     <div>
       {from && (
-        <div key={from.images.join()} className="stylist-from mb-4 flex items-center justify-between gap-3 rounded-full bg-white/15 py-1.5 pr-2 pl-1.5 text-white ring-1 ring-white/25 backdrop-blur">
+        <div key={from.images.join()} className="stylist-from mb-4 flex items-center justify-between gap-3 rounded-full bg-ink/5 py-1.5 pr-2 pl-1.5 text-ink ring-1 ring-ink/10">
           <span className="flex items-center gap-3">
             <span className="flex -space-x-2">
               {from.images.map((src, k) => (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img key={src} src={src} alt="" style={{ ["--i" as string]: k }} className="stylist-thumb size-9 rounded-full bg-ivory object-contain p-0.5 ring-2 ring-sage" />
+                <img key={src} src={src} alt="" style={{ ["--i" as string]: k }} className="stylist-thumb size-9 rounded-full bg-ivory object-contain p-0.5 ring-2 ring-white" />
               ))}
             </span>
             <span className="text-[10px] tracking-[0.22em] uppercase">{t.fromMix}</span>
           </span>
-          <a href="#mix" className="rounded-full px-3 py-1.5 text-[10px] tracking-[0.2em] uppercase hover:bg-white/15">← {t.backMix}</a>
+          <a href="#mix" className="rounded-full px-3 py-1.5 text-[10px] tracking-[0.2em] uppercase hover:bg-ink/10">← {t.backMix}</a>
         </div>
       )}
       <form onSubmit={submit} className="flex gap-2 rounded-full bg-surface p-1.5 shadow-soft ring-sage/30 transition focus-within:ring-4">
@@ -66,9 +66,17 @@ export function Stylist({ products, t, locale }: { products: Product[]; t: Messa
           {state === "loading" ? <span className="inline-block size-4 animate-[spin_0.8s_linear_infinite] rounded-full border-2 border-white/40 border-t-white align-middle" aria-label="…" /> : t.submit}
         </button>
       </form>
+      {suggestions.length > 0 && (
+        <div className="mt-4 flex flex-wrap gap-2">
+          {suggestions.map((q, k) => (
+            <button key={q} type="button" disabled={state === "loading"} onClick={() => { setFrom(null); setQuery(q); run(q); }}
+              style={{ ["--i" as string]: k }} className="stylist-chip rounded-full px-3.5 py-1.5 text-[11px] tracking-wide transition disabled:opacity-50">{q}</button>
+          ))}
+        </div>
+      )}
       {state === "error" && <p className="mt-3 text-sm text-danger">{t.error}</p>}
       {items.length > 0 && (
-        <div className="mt-8 grid grid-cols-2 gap-5 md:grid-cols-5">
+        <div className={`mt-8 grid grid-cols-2 gap-5 ${compact ? "sm:grid-cols-3" : "md:grid-cols-5"}`}>
           {items.map((i, n) => { const p = byId.get(i.id); return p && <div key={i.id} data-reveal="scale" style={{ "--d": n * 90 } as React.CSSProperties}><ProductCard product={{ id: p.id, slug: p.slug, title: p.name, price: p.price, compare_at_price: null, image: p.image }} locale={locale} note={i.reason || undefined} /></div>; })}
         </div>
       )}

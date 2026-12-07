@@ -2,8 +2,7 @@ import Link from "next/link";
 import { Fragment } from "react";
 import type { Locale, Messages } from "@enzo/core/i18n";
 import { ProductCard } from "@/features/catalog/ProductCard";
-import type { Product, ProductCardData } from "@/features/catalog/types";
-import { Stylist } from "@/features/recommendations/Stylist";
+import type { ProductCardData } from "@/features/catalog/types";
 
 const Arrow = ({ className = "size-4" }: { className?: string }) => (
   <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M5 12h14m-5-5 5 5-5 5" /></svg>
@@ -88,26 +87,6 @@ export function ProductRail({ eyebrow, title, more, href, items, locale, saleLab
               <ProductCard product={p} locale={locale} saleLabel={saleLabel} delay={(i % 4) * 120} />
             </div>
           ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function AiStylist({ t, stylist, products, locale }: { t: Messages["home"]["ai"]; stylist: Messages["stylist"]; products: Product[]; locale: Locale }) {
-  return (
-    <section id="stylist" className={`${wrap} scroll-mt-20 py-24`}>
-      <div data-reveal="scale" className="group/ai relative overflow-hidden rounded-[2.5rem] bg-sage px-6 py-16 text-white shadow-raised md:px-16 md:py-20">
-        <div className="pointer-events-none absolute -right-24 -top-24 size-96 animate-[float_9s_ease-in-out_infinite] rounded-full bg-moss/40 blur-3xl" aria-hidden />
-        <div className="pointer-events-none absolute -bottom-32 left-1/3 size-80 animate-[float_12s_ease-in-out_infinite_reverse] rounded-full bg-mist/20 blur-3xl" aria-hidden />
-        <div className="relative grid gap-10 md:grid-cols-[1fr_1.1fr] md:items-center">
-          <div>
-            <p className="eyebrow text-white/70">{t.eyebrow}</p>
-            <p data-reveal="fade" style={{ "--d": 300 } as React.CSSProperties} className="mt-4 font-script text-5xl text-mist md:text-6xl">{t.accent}</p>
-            <h2 data-reveal="words" className="font-display text-4xl leading-tight md:text-5xl"><Words text={t.title} d={350} /></h2>
-            <p data-reveal style={{ "--d": 600 } as React.CSSProperties} className="mt-5 max-w-md text-white/80">{t.text}</p>
-          </div>
-          <div data-reveal style={{ "--d": 700 } as React.CSSProperties} className="text-ink"><Stylist products={products} t={stylist} locale={locale} /></div>
         </div>
       </div>
     </section>
