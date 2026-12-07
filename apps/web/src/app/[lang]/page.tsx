@@ -1,9 +1,10 @@
 import { listProducts, searchProducts } from "@/features/catalog/repository";
 import { Drop } from "@/features/drop/Drop";
 import { Latest } from "@/features/home/Latest";
+import { Lookbook } from "@/features/home/Lookbook";
 import { Offers } from "@/features/home/Offers";
 import { Hero } from "@/features/home/Hero";
-import { AiStylist, Categories, ProductRail, TelegramCta } from "@/features/home/Sections";
+import { AiStylist, ProductRail, TelegramCta } from "@/features/home/Sections";
 import { listShowcase } from "@/features/showcase/repository";
 import { Showcase } from "@/features/showcase/Showcase";
 import { getWardrobe } from "@/features/wardrobe/data";
@@ -23,7 +24,7 @@ export default async function Home() {
       <Drop t={t.drop} locale={locale} telegram={process.env.NEXT_PUBLIC_TELEGRAM_CHANNEL ?? "https://t.me"} />
       <Latest items={items} t={t.latest} locale={locale} />
       <Wardrobe pieces={wardrobe.pieces} capsules={wardrobe.capsules} tc={t.capsules} tm={t.mix} locale={locale} />
-      <Categories t={h.categories} nav={t.nav} locale={locale} />
+      <Lookbook items={showcase.filter((p) => p.kind === "clothing")} t={t.looks} s={t.showcase} addToCart={t.product.addToCart} added={t.product.added} locale={locale} />
       <AiStylist t={h.ai} stylist={t.stylist} products={products} locale={locale} />
       <Offers t={t.offers} locale={locale} />
       <ProductRail eyebrow={h.sale.eyebrow} title={h.sale.title} more={h.sale.all} href={`/${locale}/catalog`}
