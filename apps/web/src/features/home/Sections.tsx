@@ -8,18 +8,25 @@ const Arrow = ({ className = "size-4" }: { className?: string }) => (
   <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M5 12h14m-5-5 5 5-5 5" /></svg>
 );
 
+// Sarlavhani so'zlarga bo'lib, har birini niqob ichidan ko'taradi
+export function Words({ text, d = 0 }: { text: string; d?: number }) {
+  return text.split(" ").map((w, i) => (
+    <span key={i} className="w" style={{ "--i": i, "--d": d } as React.CSSProperties}><span>{w}</span>{" "}</span>
+  ));
+}
+
 // Bo'lim sarlavhasi: eyebrow + display sarlavha + ixtiyoriy "hammasi" havolasi
 function Heading({ eyebrow, title, accent, href, more }: { eyebrow: string; title: string; accent?: string; href?: string; more?: string }) {
   return (
-    <div data-reveal className="mb-10 flex flex-wrap items-end justify-between gap-4">
+    <div className="mb-12 flex flex-wrap items-end justify-between gap-4">
       <div>
-        <p className="eyebrow text-ink-soft">{eyebrow}</p>
-        <h2 className="mt-3 font-display text-4xl leading-tight md:text-5xl">
-          {title}{accent && <span className="ml-3 font-script text-5xl font-normal text-sage md:text-6xl">{accent}</span>}
+        <p data-reveal="fade" className="eyebrow flex items-center gap-3 text-ink-soft"><span className="inline-block h-px w-8 bg-sage" />{eyebrow}</p>
+        <h2 data-reveal="words" className="mt-4 font-display text-4xl leading-tight md:text-6xl">
+          <Words text={title} />{accent && <span className="ml-3 font-script text-5xl font-normal text-sage md:text-6xl">{accent}</span>}
         </h2>
       </div>
       {href && more && (
-        <Link href={href} className="group link-underline flex items-center gap-2 pb-1 text-sm">
+        <Link data-reveal="fade" href={href} className="group link-underline flex items-center gap-2 pb-1 text-sm">
           {more}<Arrow className="size-4 transition group-hover:translate-x-1" />
         </Link>
       )}
@@ -42,8 +49,9 @@ export function Categories({ t, nav, locale }: { t: Messages["home"]["categories
       <div className="grid grid-cols-2 gap-5 md:grid-cols-4">
         {items.map((c, i) => (
           <div key={c.href} data-reveal className={i % 2 ? "md:mt-10" : ""} style={{ "--d": i * 110 } as React.CSSProperties}>
-          <Link href={`/${locale}${c.href}`}
-            className={`group relative flex aspect-[3/4] flex-col justify-between overflow-hidden rounded-card bg-gradient-to-br ${c.bg} p-6 shadow-soft transition duration-500 ease-out-soft hover:-translate-y-2 hover:shadow-raised`}>
+          <Link href={`/${locale}${c.href}`} data-tilt
+            className={`group relative flex aspect-[3/4] flex-col justify-between overflow-hidden rounded-card bg-gradient-to-br ${c.bg} p-6 shadow-soft`}>
+            <span className="spotlight pointer-events-none absolute inset-0" aria-hidden />
             <span className="pointer-events-none absolute -right-10 -top-10 size-48 rounded-full bg-white/30 blur-2xl transition duration-700 group-hover:scale-150" aria-hidden />
             <span className="relative font-display text-7xl text-white/50 transition duration-700 ease-out-soft group-hover:translate-x-2 group-hover:text-white/70 md:text-8xl">0{i + 1}</span>
             <div className="relative">
@@ -71,8 +79,8 @@ export function ProductRail({ eyebrow, title, more, href, items, locale, saleLab
         <Heading eyebrow={eyebrow} title={title} href={href} more={more} />
         <div className="-mx-6 flex snap-x gap-5 overflow-x-auto px-6 pb-4 md:mx-0 md:grid md:grid-cols-4 md:overflow-visible md:px-0">
           {items.map((p, i) => (
-            <div key={p.id} data-reveal="scale" style={{ "--d": (i % 4) * 100 } as React.CSSProperties} className="w-[70vw] shrink-0 snap-start sm:w-[42vw] md:w-auto">
-              <ProductCard product={p} locale={locale} saleLabel={saleLabel} />
+            <div key={p.id} className="w-[70vw] shrink-0 snap-start sm:w-[42vw] md:w-auto">
+              <ProductCard product={p} locale={locale} saleLabel={saleLabel} delay={(i % 4) * 120} />
             </div>
           ))}
         </div>
@@ -90,11 +98,11 @@ export function AiStylist({ t, stylist, products, locale }: { t: Messages["home"
         <div className="relative grid gap-10 md:grid-cols-[1fr_1.1fr] md:items-center">
           <div>
             <p className="eyebrow text-white/70">{t.eyebrow}</p>
-            <p className="mt-4 font-script text-5xl text-mist md:text-6xl">{t.accent}</p>
-            <h2 className="font-display text-4xl leading-tight md:text-5xl">{t.title}</h2>
-            <p className="mt-5 max-w-md text-white/80">{t.text}</p>
+            <p data-reveal="fade" style={{ "--d": 300 } as React.CSSProperties} className="mt-4 font-script text-5xl text-mist md:text-6xl">{t.accent}</p>
+            <h2 data-reveal="words" className="font-display text-4xl leading-tight md:text-5xl"><Words text={t.title} d={350} /></h2>
+            <p data-reveal style={{ "--d": 600 } as React.CSSProperties} className="mt-5 max-w-md text-white/80">{t.text}</p>
           </div>
-          <div className="text-ink"><Stylist products={products} t={stylist} locale={locale} /></div>
+          <div data-reveal style={{ "--d": 700 } as React.CSSProperties} className="text-ink"><Stylist products={products} t={stylist} locale={locale} /></div>
         </div>
       </div>
     </section>
@@ -114,7 +122,7 @@ export function Benefits({ t }: { t: Messages["home"]["benefits"] }) {
         {t.map((b, i) => (
           <div key={b.title} data-reveal className="group flex gap-4" style={{ "--d": i * 100 } as React.CSSProperties}>
             <span className="grid size-12 shrink-0 place-items-center rounded-full bg-mist text-sage transition duration-500 ease-spring group-hover:scale-110 group-hover:bg-sage group-hover:text-white">
-              <svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"><path d={benefitIcons[i]} /></svg>
+              <svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"><path className="draw" pathLength={1} d={benefitIcons[i]} /></svg>
             </span>
             <div>
               <h3 className="font-serif text-xl">{b.title}</h3>
@@ -132,14 +140,29 @@ export function TelegramCta({ t }: { t: Messages["home"]["telegram"] }) {
   return (
     <section className={`${wrap} py-24 text-center`}>
       <p data-reveal className="font-script text-5xl text-sage md:text-6xl">{t.accent}</p>
-      <h2 data-reveal style={{ "--d": 120 } as React.CSSProperties} className="mx-auto mt-2 max-w-3xl font-display text-3xl leading-snug md:text-4xl">{t.title}</h2>
-      <div data-reveal style={{ "--d": 240 } as React.CSSProperties}>
+      <h2 data-reveal="words" className="mx-auto mt-2 max-w-3xl font-display text-3xl leading-snug md:text-5xl"><Words text={t.title} d={150} /></h2>
+      <div data-reveal style={{ "--d": 500 } as React.CSSProperties}>
+      <span data-magnetic>
       <a href={href} target="_blank" rel="noopener noreferrer"
         className="group mt-10 inline-flex items-center gap-3 rounded-full bg-ink px-8 py-4 text-sm text-white shadow-soft transition duration-300 hover:-translate-y-0.5 hover:bg-sage hover:shadow-raised active:scale-95">
         <svg className="size-5 transition duration-500 ease-spring group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:-rotate-12" viewBox="0 0 24 24" fill="currentColor"><path d="M21.4 4.6 2.9 11.7c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.7.4.9.9.9.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8L22.9 6c.3-1.3-.5-1.9-1.5-1.4ZM9.6 14.2l8.6-5.4c.4-.3.8-.1.5.2l-7.1 6.4-.3 3.2-1.7-4.4Z" /></svg>
         {t.cta}
       </a>
+      </span>
       </div>
     </section>
+  );
+}
+
+// Cheksiz yuguruvchi lenta (kursor ustida to'xtaydi)
+export function Marquee({ items }: { items: string[] }) {
+  const row = items.flatMap((t, i) => [
+    <span key={`t${i}`} className="font-display text-3xl uppercase tracking-[0.08em] md:text-5xl">{t}</span>,
+    <span key={`s${i}`} className="font-script text-4xl text-sage md:text-6xl">✦</span>,
+  ]);
+  return (
+    <div className="marquee overflow-hidden border-b border-line bg-ivory py-7" aria-hidden>
+      <div className="marquee-track flex w-max items-center gap-10 whitespace-nowrap pr-10">{row}{row.map((el, i) => <span key={`b${i}`} className="contents">{el}</span>)}</div>
+    </div>
   );
 }

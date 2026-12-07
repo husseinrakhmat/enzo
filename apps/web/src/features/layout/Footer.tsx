@@ -28,6 +28,12 @@ export async function Footer() {
           </nav>
         ))}
       </div>
+      {/* Ulkan logotip — harflar navbat bilan ko'tariladi */}
+      <div data-reveal="words" className="mx-auto max-w-[1400px] overflow-hidden px-6 md:px-12" aria-hidden>
+        <p className="font-logo text-[24vw] leading-[0.8] tracking-[0.12em] text-white/[0.06] md:text-[19vw]">
+          {"ENZO".split("").map((c, i) => <span key={i} className="w" style={{ "--i": i * 1.5 } as React.CSSProperties}><span>{c}</span></span>)}
+        </p>
+      </div>
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-[1400px] flex-col gap-4 px-6 py-6 text-xs text-white/50 md:flex-row md:items-center md:justify-between md:px-12">
           <p>© 2026 ENZO. {f.rights}.</p>

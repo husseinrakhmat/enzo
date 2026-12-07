@@ -1,6 +1,6 @@
 import { listProducts, searchProducts } from "@/features/catalog/repository";
 import { Hero } from "@/features/home/Hero";
-import { AiStylist, Benefits, Categories, ProductRail, TelegramCta } from "@/features/home/Sections";
+import { AiStylist, Benefits, Categories, Marquee, ProductRail, TelegramCta } from "@/features/home/Sections";
 import { getDictionary, getLocale } from "@/i18n";
 
 export default async function Home() {
@@ -10,6 +10,7 @@ export default async function Home() {
   return (
     <main className="flex flex-1 flex-col">
       <Hero t={h} locale={locale} />
+      <Marquee items={[h.newCollection.join(" "), h.slogan, ...h.benefits.map((b) => b.title)]} />
       <Benefits t={h.benefits} />
       <Categories t={h.categories} nav={t.nav} locale={locale} />
       <ProductRail eyebrow={h.newIn.eyebrow} title={h.newIn.title} more={h.newIn.all} href={`/${locale}/catalog?sort=new`}
