@@ -1,13 +1,17 @@
 import "server-only";
 import { hasSupabase } from "@/lib/supabase/env";
-import { createClient } from "@/lib/supabase/server";
+import { cacheLife, cacheTag } from "next/cache";
+import { createPublicClient } from "@/lib/supabase/public";
 import { seedProducts } from "./seed";
 import type { Product } from "./types";
 
 // Yagona kirish nuqtasi: manba (Supabase/demo) almashsa, UI o'zgarmaydi.
 export async function listProducts(): Promise<Product[]> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("products"); // admin o'zgartirganda revalidateTag("products")
   if (!hasSupabase) return seedProducts;
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const { data, error } = await supabase
     .from("products")
     .select("id, title, base_price, tags, category:categories(slug), images:product_images(url, sort)")
