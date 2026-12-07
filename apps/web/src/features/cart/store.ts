@@ -35,6 +35,12 @@ export const cart = {
   setQuantity(variantId: string, quantity: number) {
     write(quantity <= 0 ? read().filter((l) => l.variantId !== variantId) : read().map((l) => (l.variantId === variantId ? { ...l, quantity: Math.min(99, quantity) } : l)));
   },
+  // O'lchamni almashtirish: qator joyida qoladi, bir xil variant bo'lsa qo'shiladi
+  replace(oldId: string, line: CartLine) {
+    const lines = read().filter((l) => l.variantId !== line.variantId || l.variantId === oldId);
+    const dup = read().find((l) => l.variantId === line.variantId && l.variantId !== oldId);
+    write(lines.map((l) => (l.variantId === oldId ? { ...line, quantity: Math.min(99, line.quantity + (dup?.quantity ?? 0)) } : l)));
+  },
   clear: () => write([]),
 };
 
