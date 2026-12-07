@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Fragment } from "react";
 import type { Locale, Messages } from "@enzo/core/i18n";
 import { ProductCard } from "@/features/catalog/ProductCard";
 import type { Product, ProductCardData } from "@/features/catalog/types";
@@ -10,8 +11,12 @@ const Arrow = ({ className = "size-4" }: { className?: string }) => (
 
 // Sarlavhani so'zlarga bo'lib, har birini niqob ichidan ko'taradi
 export function Words({ text, d = 0 }: { text: string; d?: number }) {
+  // Bo'shliq .w dan tashqarida: inline-block ichidagi oxirgi bo'shliq yo'qolib, so'zlar yopishib qolardi
   return text.split(" ").map((w, i) => (
-    <span key={i} className="w" style={{ "--i": i, "--d": d } as React.CSSProperties}><span>{w}</span>{" "}</span>
+    <Fragment key={i}>
+      {i > 0 && " "}
+      <span className="w" style={{ "--i": i, "--d": d } as React.CSSProperties}><span>{w}</span></span>
+    </Fragment>
   ));
 }
 
@@ -109,32 +114,6 @@ export function AiStylist({ t, stylist, products, locale }: { t: Messages["home"
   );
 }
 
-const benefitIcons = [
-  "M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm10 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z",
-  "M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4",
-  "M12 3 5 6v6c0 4 3 7 7 9 4-2 7-5 7-9V6l-7-3Zm-3 9 2 2 4-4",
-  "M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9L12 3Z",
-];
-export function Benefits({ t }: { t: Messages["home"]["benefits"] }) {
-  return (
-    <section className="border-y border-line bg-surface">
-      <div className={`${wrap} grid grid-cols-2 gap-x-6 gap-y-10 py-14 md:grid-cols-4`}>
-        {t.map((b, i) => (
-          <div key={b.title} data-reveal className="group flex gap-4" style={{ "--d": i * 100 } as React.CSSProperties}>
-            <span className="grid size-12 shrink-0 place-items-center rounded-full bg-mist text-sage transition duration-500 ease-spring group-hover:scale-110 group-hover:bg-sage group-hover:text-white">
-              <svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"><path className="draw" pathLength={1} d={benefitIcons[i]} /></svg>
-            </span>
-            <div>
-              <h3 className="font-serif text-xl">{b.title}</h3>
-              <p className="mt-1 text-sm text-ink-soft">{b.text}</p>
-            </div>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 export function TelegramCta({ t }: { t: Messages["home"]["telegram"] }) {
   const href = process.env.NEXT_PUBLIC_TELEGRAM_CHANNEL ?? "https://t.me";
   return (
@@ -151,18 +130,5 @@ export function TelegramCta({ t }: { t: Messages["home"]["telegram"] }) {
       </span>
       </div>
     </section>
-  );
-}
-
-// Cheksiz yuguruvchi lenta (kursor ustida to'xtaydi)
-export function Marquee({ items }: { items: string[] }) {
-  const row = items.flatMap((t, i) => [
-    <span key={`t${i}`} className="font-display text-3xl uppercase tracking-[0.08em] md:text-5xl">{t}</span>,
-    <span key={`s${i}`} className="font-script text-4xl text-sage md:text-6xl">✦</span>,
-  ]);
-  return (
-    <div className="marquee overflow-hidden border-b border-line bg-ivory py-7" aria-hidden>
-      <div className="marquee-track flex w-max items-center gap-10 whitespace-nowrap pr-10">{row}{row.map((el, i) => <span key={`b${i}`} className="contents">{el}</span>)}</div>
-    </div>
   );
 }

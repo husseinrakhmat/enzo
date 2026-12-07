@@ -20,6 +20,6 @@ export function matchLocale(header: string | null): Locale {
   return defaultLocale;
 }
 
-const intlTag: Record<Locale, string> = { uz: "uz-Latn-UZ", "uz-Cyrl": "uz-Cyrl-UZ", ru: "ru-RU", en: "en-US" };
+// Intl o'rniga qo'lda guruhlash: Node va brauzer ICU'si "uz" uchun turlicha natija berib, gidratsiyani buzardi
 export const formatMoney = (amount: number, locale: Locale) =>
-  `${new Intl.NumberFormat(intlTag[locale]).format(amount)} ${messages[locale].currency}`;
+  `${Math.round(amount).toString().replace(/\B(?=(\d{3})+(?!\d))/g, locale === "en" ? "," : "\u00a0")} ${messages[locale].currency}`;
