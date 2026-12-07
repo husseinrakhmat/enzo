@@ -162,6 +162,7 @@ export function Lookbook({ items, t, s, addToCart, added, locale }: Props) {
       {open !== null && (
         <Expanded key="x" items={looks} at={open} from={() => cards.current[open] ?? null} t={t} s={s} addToCart={addToCart} added={added} locale={locale}
           onStep={(d) => { const n = (((open + d) % N) + N) % N; setOpen(n); to(n); }}
+          onJump={(n) => { setOpen(n); to(n); }}
           onClose={() => setOpen(null)} />
       )}
     </section>
@@ -169,23 +170,24 @@ export function Lookbook({ items, t, s, addToCart, added, locale }: Props) {
 }
 
 // Ochilgan karta: tanlangan kartadan butun ekranga kattalashadi (FLIP), fon — shaffof shisha blur
-function Expanded({ items, at, from, t, s, addToCart, added, locale, onStep, onClose }: {
+function Expanded({ items, at, from, t, s, addToCart, added, locale, onStep, onJump, onClose }: {
   items: ShowcaseItem[]; at: number; from: () => HTMLElement | null; t: T; s: S; addToCart: string; added: string; locale: Locale;
-  onStep: (d: number) => void; onClose: () => void;
+  onStep: (d: number) => void; onJump: (i: number) => void; onClose: () => void;
 }) {
   const p = items[at];
   const panel = useRef<HTMLDivElement>(null);
   const [closing, setClosing] = useState(false);
-  const [size, setSize] = useState<string | null>(null);
-  const [ok, setOk] = useState(false);
+  const [pick, setPick] = useState<{ slug: string; size: string | null; ok: boolean; warn: number }>({ slug: p.slug, size: null, ok: false, warn: 0 });
+  const cur = pick.slug === p.slug ? pick : { slug: p.slug, size: null, ok: false, warn: 0 };
   const first = useRef(true);
+  const swipe = useRef<number | null>(null);
 
   const flip = useCallback((reverse: boolean) => {
     const el = panel.current, src = from(); if (!el || !src) return null;
     const a = src.getBoundingClientRect(), b = el.getBoundingClientRect();
     const k = `translate(${a.left - b.left}px,${a.top - b.top}px) scale(${a.width / b.width},${a.height / b.height})`;
-    const frames = [{ transform: k, borderRadius: "1.4rem" }, { transform: "none", borderRadius: "1.6rem" }];
-    return el.animate(reverse ? frames.reverse() : frames, { duration: reverse ? 480 : 720, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", fill: "both" });
+    const frames = [{ transform: k, borderRadius: "1.4rem" }, { transform: "none", borderRadius: "2rem" }];
+    return el.animate(reverse ? frames.reverse() : frames, { duration: reverse ? 520 : 820, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "both" });
   }, [from]);
 
   useEffect(() => {
@@ -208,53 +210,100 @@ function Expanded({ items, at, from, t, s, addToCart, added, locale, onStep, onC
   }, [close, onStep]);
 
   const sizes = p.variants.filter((v) => v.size);
-  const v = sizes.length ? p.variants.find((x) => x.size === size) : p.variants[0];
+  const v = sizes.length ? p.variants.find((x) => x.size === cur.size) : p.variants[0];
+  const si = sizes.findIndex((x) => x.size === cur.size);
+  const buy = () => {
+    if (!v) { setPick({ ...cur, warn: cur.warn + 1 }); return; }
+    cart.add({ variantId: v.id, slug: p.slug, title: p.title, size: v.size, price: p.price, image: p.image });
+    setPick({ ...cur, ok: true });
+  };
 
   return (
-    <div className={`look-x fixed inset-0 z-[90] ${closing ? "is-closing" : ""}`} role="dialog" aria-modal="true" aria-label={p.title} data-lenis-prevent="">
-      <button type="button" className="look-glass absolute inset-0 cursor-default" onClick={close} aria-label={t.close} />
-      <div className="pointer-events-none relative mx-auto grid h-full max-w-[1300px] items-center gap-6 overflow-y-auto p-4 md:grid-cols-[1fr_1fr] md:gap-12 md:p-10">
-        <div ref={panel} className="look-panel pointer-events-auto relative mx-auto aspect-[2/3] h-auto w-full max-w-[460px] overflow-hidden rounded-[1.6rem] bg-[#d9d4cc] shadow-2xl md:h-[min(86svh,760px)] md:w-auto md:max-w-none">
+    <div className={`look-x fixed inset-0 z-[90] overflow-y-auto ${closing ? "is-closing" : ""}`} role="dialog" aria-modal="true" aria-label={p.title} data-lenis-prevent="">
+      {/* Ambient fon: mahsulot suratining o'zi, kuchli blur va shisha parda */}
+      <div className="look-amb fixed inset-0" aria-hidden onClick={close}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img key={p.slug} src={p.body!} alt="" className="look-amb-img" />
+        <span className="look-veil" />
+      </div>
+
+      <div className="relative mx-auto grid min-h-full max-w-[1440px] grid-cols-[minmax(0,1fr)] gap-6 p-3 md:h-full md:grid-cols-[minmax(0,46%)_minmax(0,1fr)] md:gap-14 md:p-6">
+        <div ref={panel} className="look-panel relative h-[64svh] overflow-hidden rounded-[2rem] bg-[#d9d4cc] shadow-[0_40px_80px_-30px_rgb(0_0_0/0.45)] md:h-full"
+          onPointerDown={(e) => { swipe.current = e.clientX; }}
+          onPointerUp={(e) => { if (swipe.current === null) return; const dx = e.clientX - swipe.current; swipe.current = null; if (Math.abs(dx) > 50) onStep(dx < 0 ? 1 : -1); }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img key={p.slug} src={p.body!} alt={p.title} className="look-x-img absolute inset-0 size-full object-cover" />
-          <span className="absolute top-4 left-4 rounded-full bg-white/85 px-3 py-1 text-[9px] tracking-[0.2em] uppercase">{pad(at + 1)} / {pad(N)}</span>
+          <img key={p.slug} src={p.body!} alt={p.title} draggable={false} className="look-x-img absolute inset-0 size-full object-cover select-none" />
+          <span className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/35 to-transparent" aria-hidden />
+          <span key={`n${at}`} className="look-num absolute bottom-4 left-6 flex items-end gap-2 font-display font-light text-ivory">
+            <span className="text-7xl leading-none md:text-[8rem]">{pad(at + 1)}</span>
+            <span className="mb-3 text-sm tracking-[0.3em] opacity-80">/ {pad(N)}</span>
+          </span>
+          <span className="absolute top-5 left-5 rounded-full bg-white/80 px-3 py-1 text-[9px] tracking-[0.25em] uppercase backdrop-blur">{t.new}</span>
         </div>
 
-        <div key={p.slug} className="look-info pointer-events-auto rounded-[1.6rem] bg-white/45 p-6 ring-1 ring-white/60 backdrop-blur-xl md:p-10">
-          <p className="text-[10px] tracking-[0.3em] text-ink-soft uppercase" style={{ ["--i" as string]: 0 }}>{t.collection}</p>
-          <h3 className="mt-3 font-display text-4xl font-light md:text-5xl" style={{ ["--i" as string]: 1 }}>{p.title}</h3>
-          <p className="mt-3 text-xl tabular-nums" style={{ ["--i" as string]: 2 }}>{formatMoney(p.price, locale)}</p>
-          <p className="mt-5 text-sm leading-relaxed text-ink-soft" style={{ ["--i" as string]: 3 }}>{p.description}</p>
-          <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-ink/10 pt-5 text-xs" style={{ ["--i" as string]: 4 }}>
-            <div><dt className="text-[9px] tracking-[0.25em] text-ink-soft uppercase">{s.material}</dt><dd className="mt-1">{p.material}</dd></div>
-            <div><dt className="text-[9px] tracking-[0.25em] text-ink-soft uppercase">{s.color}</dt><dd className="mt-1">{p.color}</dd></div>
-          </dl>
-          {sizes.length > 0 && (
-            <div className="mt-6" style={{ ["--i" as string]: 5 }}>
-              <p className="text-[9px] tracking-[0.25em] text-ink-soft uppercase">{s.size}</p>
-              <div className="mt-2 flex gap-2">
-                {sizes.map((x) => (
-                  <button key={x.id} type="button" onClick={() => { setSize(x.size); setOk(false); }} aria-pressed={size === x.size}
-                    className={`grid h-10 min-w-10 place-items-center rounded-full px-3 text-xs ring-1 transition ${size === x.size ? "bg-ink text-ivory ring-ink" : "ring-ink/25 hover:ring-ink"}`}>{x.size}</button>
+        <div className="look-side relative flex min-w-0 flex-col md:py-6 md:pr-16">
+          <div key={p.slug} className="look-info flex-1">
+            <p className="flex items-center gap-3 text-[10px] tracking-[0.35em] text-ink-soft uppercase" style={{ ["--i" as string]: 0 }}>
+              <span className="h-px w-8 bg-ink/30" />{t.collection}
+            </p>
+            <h3 className="look-title mt-5 font-display text-5xl leading-[1.02] font-light md:text-7xl" aria-label={p.title}>
+              {p.title.split(" ").map((w, k) => (
+                <span key={k} className="look-word"><span style={{ ["--i" as string]: k + 1 }}>{w}</span></span>
+              ))}
+            </h3>
+            <p className="mt-5 text-2xl tabular-nums" style={{ ["--i" as string]: 3 }}>{formatMoney(p.price, locale)}</p>
+            <p className="mt-5 max-w-md text-sm leading-relaxed text-ink-soft" style={{ ["--i" as string]: 4 }}>{p.description}</p>
+
+            <dl className="mt-8 grid max-w-md grid-cols-2 divide-x divide-ink/10 border-y border-ink/10 text-xs" style={{ ["--i" as string]: 5 }}>
+              <div className="py-4 pr-4"><dt className="text-[9px] tracking-[0.25em] text-ink-soft uppercase">{s.material}</dt><dd className="mt-1.5">{p.material}</dd></div>
+              <div className="py-4 pl-4"><dt className="text-[9px] tracking-[0.25em] text-ink-soft uppercase">{s.color}</dt><dd className="mt-1.5">{p.color}</dd></div>
+            </dl>
+
+            {sizes.length > 0 && (
+              <div className="mt-7" style={{ ["--i" as string]: 6 }}>
+                <p className={`text-[9px] tracking-[0.25em] uppercase transition-colors ${cur.warn && !v ? "text-danger" : "text-ink-soft"}`}>{cur.warn && !v ? t.pick : s.size}</p>
+                <div key={cur.warn} className={`look-seg relative mt-3 inline-grid rounded-full bg-white/50 p-1 ring-1 ring-ink/10 backdrop-blur ${cur.warn && !v ? "look-shake" : ""}`}
+                  style={{ gridTemplateColumns: `repeat(${sizes.length}, 3.25rem)` }}>
+                  <span className="look-seg-pill absolute top-1 bottom-1 left-1 w-[3.25rem] rounded-full bg-ink"
+                    style={{ translate: `${Math.max(si, 0) * 3.25}rem 0`, opacity: si < 0 ? 0 : 1 }} aria-hidden />
+                  {sizes.map((x) => (
+                    <button key={x.id} type="button" onClick={() => setPick({ ...cur, size: x.size, ok: false })} aria-pressed={cur.size === x.size}
+                      className={`relative h-10 text-xs transition-colors ${cur.size === x.size ? "text-ivory" : "hover:text-ink"}`}>{x.size}</button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <div className="mt-7 flex max-w-md flex-col gap-4" style={{ ["--i" as string]: 7 }}>
+              <button type="button" onClick={buy}
+                className={`look-buy group relative flex items-center justify-between overflow-hidden rounded-full px-7 py-4 text-[11px] tracking-[0.22em] uppercase transition ${cur.ok ? "bg-sage text-ink" : "bg-ink text-ivory"}`}>
+                <span className="relative flex items-center gap-3">{cur.ok ? <>✓ {added}</> : <><Bag />{addToCart}</>}</span>
+                <span className="relative tabular-nums opacity-80">{formatMoney(p.price, locale)}</span>
+              </button>
+              <Link href={`/${locale}/p/${p.slug}`} className="self-start border-b border-ink/40 pb-1 text-[11px] tracking-[0.22em] uppercase hover:border-ink">{s.product} ↗</Link>
+            </div>
+          </div>
+
+          {/* Plyonka: 7 obraz, faol ramkada; progress chizig'i */}
+          <div className="look-strip mt-10 pb-4 md:pb-0">
+            <div className="mb-3 h-px bg-ink/10"><span className="block h-px bg-ink transition-[width] duration-700" style={{ width: `${((at + 1) / N) * 100}%` }} /></div>
+            <div className="flex items-center gap-2">
+              <button type="button" onClick={() => onStep(-1)} aria-label={s.prev} className="grid size-10 shrink-0 place-items-center rounded-full ring-1 ring-ink/20 transition hover:bg-ink hover:text-ivory">←</button>
+              <div className="flex flex-1 gap-1.5 overflow-x-auto py-1">
+                {items.map((x, k) => (
+                  <button key={x.slug} type="button" onClick={() => onJump(k)} aria-label={x.title} aria-current={k === at}
+                    className={`relative aspect-[2/3] w-11 shrink-0 overflow-hidden rounded-lg transition duration-500 md:w-12 ${k === at ? "-translate-y-1 ring-2 ring-ink" : "opacity-50 grayscale hover:opacity-100 hover:grayscale-0"}`}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={x.body!} alt="" className="size-full object-cover" />
+                  </button>
                 ))}
               </div>
+              <button type="button" onClick={() => onStep(1)} aria-label={s.next} className="grid size-10 shrink-0 place-items-center rounded-full ring-1 ring-ink/20 transition hover:bg-ink hover:text-ivory">→</button>
             </div>
-          )}
-          <div className="mt-7 flex flex-wrap items-center gap-4" style={{ ["--i" as string]: 6 }}>
-            <button type="button" disabled={!v}
-              onClick={() => { if (!v) return; cart.add({ variantId: v.id, slug: p.slug, title: p.title, size: v.size, price: p.price, image: p.image }); setOk(true); }}
-              className="rounded-full bg-ink px-7 py-3.5 text-[11px] tracking-[0.22em] text-ivory uppercase transition disabled:opacity-40">
-              {ok ? added : v ? addToCart : s.size}
-            </button>
-            <Link href={`/${locale}/p/${p.slug}`} className="border-b border-ink/40 pb-1 text-[11px] tracking-[0.22em] uppercase hover:border-ink">{s.product} ↗</Link>
-          </div>
-          <div className="mt-8 flex items-center gap-3" style={{ ["--i" as string]: 7 }}>
-            <button type="button" onClick={() => onStep(-1)} aria-label={s.prev} className="grid size-10 place-items-center rounded-full ring-1 ring-ink/20 hover:bg-ink hover:text-ivory">←</button>
-            <button type="button" onClick={() => onStep(1)} aria-label={s.next} className="grid size-10 place-items-center rounded-full ring-1 ring-ink/20 hover:bg-ink hover:text-ivory">→</button>
           </div>
         </div>
       </div>
-      <button type="button" onClick={close} aria-label={t.close} className="look-close fixed top-5 right-5 z-10 grid size-12 place-items-center rounded-full bg-white/70 text-xl backdrop-blur-md hover:bg-white">×</button>
+      <button type="button" onClick={close} aria-label={t.close} className="look-close fixed top-5 right-5 z-10 grid size-12 place-items-center rounded-full bg-ink text-xl text-ivory shadow-lg transition hover:rotate-90">×</button>
     </div>
   );
 }

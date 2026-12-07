@@ -230,9 +230,21 @@ function MixMatch({ ref, pieces, capsules, cap, setCap, t, names, locale }: {
             </button>
             <span className="text-[10px] tracking-[0.25em] text-ivory/60 uppercase tabular-nums">{combos} {t.combos}</span>
           </div>
-          <a href="#stylist" className="mt-8 inline-flex items-center gap-2 border-b border-ivory/40 pb-1 text-[11px] tracking-[0.22em] text-ivory/80 uppercase hover:border-ivory">
-            ✦ {t.ai}
-          </a>
+          {/* Ko'prik: joriy obraz AI stilistga yuboriladi va u shu obrazga mos tavsiya beradi */}
+          <button type="button" onClick={() => {
+            const q = t.ask.replace("{items}", look.map((p) => p.title).join(", "));
+            const lenis = (window as unknown as { __lenis?: { scrollTo: (t: string, o?: object) => void } }).__lenis;
+            if (lenis) lenis.scrollTo("#stylist", { offset: -40, duration: 1.4 }); else document.getElementById("stylist")?.scrollIntoView({ behavior: "smooth" });
+            dispatchEvent(new CustomEvent("enzo:stylist", { detail: { query: q, images: look.map((p) => p.image) } }));
+          }} className="mix-ai group mt-8 flex items-center whitespace-nowrap gap-3 rounded-full border border-ivory/30 py-2 pr-5 pl-2 text-[11px] tracking-[0.22em] text-ivory uppercase transition hover:border-ivory hover:bg-ivory/10">
+            <span className="flex -space-x-2">
+              {look.map((p) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img key={p.slug} src={p.image} alt="" className="size-8 rounded-full bg-ivory object-contain p-0.5 ring-2 ring-[#2f3b2a] transition group-hover:translate-x-0.5" />
+              ))}
+            </span>
+            <span className="mix-ai-star" aria-hidden>✦</span>{t.ai}<span className="transition group-hover:translate-y-0.5" aria-hidden>↓</span>
+          </button>
         </div>
 
         <div className="grid items-center gap-5 md:grid-cols-[1fr_auto_1fr]">
