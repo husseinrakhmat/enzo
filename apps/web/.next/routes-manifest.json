@@ -251,6 +251,23 @@
           }
         }
       ]
+    },
+    {
+      "page": "/[lang]/ui",
+      "regex": "^/([^/]+?)/ui(?:/)?$",
+      "routeKeys": {
+        "nxtPlang": "nxtPlang"
+      },
+      "namedRegex": "^/(?<nxtPlang>[^/]+?)/ui(?:/)?$",
+      "prefetchSegmentDataRoutes": [
+        {
+          "destination": "/[lang]/ui.segments/$d$lang/ui$segment",
+          "source": "^/(?<nxtPlang>[^/]+?)/ui\\.segments/\\$d\\$lang/ui(?<segment>/__PAGE__\\.segment\\.rsc|\\.segment\\.rsc)(?:/)?$",
+          "routeKeys": {
+            "nxtPlang": "nxtPlang"
+          }
+        }
+      ]
     }
   ],
   "staticRoutes": [

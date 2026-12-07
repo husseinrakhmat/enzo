@@ -26,10 +26,10 @@
     "hints": 114752,
     "slots": {
       "children": {
-        "hints": 114784,
+        "hints": 114720,
         "slots": {
           "children": {
-            "hints": 114784,
+            "hints": 114752,
             "slots": {
               "children": {
                 "hints": 114848,
@@ -45,10 +45,10 @@
     "hints": 16448,
     "slots": {
       "children": {
-        "hints": 16480,
+        "hints": 16416,
         "slots": {
           "children": {
-            "hints": 16480,
+            "hints": 16448,
             "slots": {
               "children": {
                 "hints": 16544,
@@ -64,10 +64,10 @@
     "hints": 114752,
     "slots": {
       "children": {
-        "hints": 114784,
+        "hints": 114720,
         "slots": {
           "children": {
-            "hints": 114784,
+            "hints": 114752,
             "slots": {
               "children": {
                 "hints": 114848,
@@ -83,10 +83,10 @@
     "hints": 64,
     "slots": {
       "children": {
-        "hints": 96,
+        "hints": 32,
         "slots": {
           "children": {
-            "hints": 96,
+            "hints": 64,
             "slots": {
               "children": {
                 "hints": 160,
@@ -102,10 +102,10 @@
     "hints": 114752,
     "slots": {
       "children": {
-        "hints": 114784,
+        "hints": 114720,
         "slots": {
           "children": {
-            "hints": 114784,
+            "hints": 114752,
             "slots": {
               "children": {
                 "hints": 114848,
@@ -121,10 +121,10 @@
     "hints": 16448,
     "slots": {
       "children": {
-        "hints": 16480,
+        "hints": 16416,
         "slots": {
           "children": {
-            "hints": 16480,
+            "hints": 16448,
             "slots": {
               "children": {
                 "hints": 16544,
@@ -140,10 +140,10 @@
     "hints": 16448,
     "slots": {
       "children": {
-        "hints": 16480,
+        "hints": 16416,
         "slots": {
           "children": {
-            "hints": 16480,
+            "hints": 16448,
             "slots": {
               "children": {
                 "hints": 16480,
@@ -164,11 +164,30 @@
     "hints": 114752,
     "slots": {
       "children": {
-        "hints": 114784,
+        "hints": 114720,
         "slots": {
           "children": {
-            "hints": 114848,
+            "hints": 114816,
             "slots": null
+          }
+        }
+      }
+    }
+  },
+  "/[lang]/ui": {
+    "hints": 114752,
+    "slots": {
+      "children": {
+        "hints": 114720,
+        "slots": {
+          "children": {
+            "hints": 114752,
+            "slots": {
+              "children": {
+                "hints": 114848,
+                "slots": null
+              }
+            }
           }
         }
       }

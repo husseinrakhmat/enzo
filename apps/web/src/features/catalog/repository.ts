@@ -3,7 +3,7 @@ import { cacheLife, cacheTag } from "next/cache";
 import type { Locale } from "@enzo/core/i18n";
 import { hasSupabase } from "@/lib/supabase/env";
 import { createPublicClient } from "@/lib/supabase/public";
-import { seedProducts } from "./seed";
+import { seedCards, seedProducts } from "./seed";
 import type { Product, ProductCardData, ProductDetail, SearchFilters } from "./types";
 
 export const PAGE_SIZE = 24;
@@ -14,7 +14,7 @@ export async function searchProducts(locale: Locale, f: SearchFilters): Promise<
   cacheLife("minutes");
   cacheTag("products");
   if (!hasSupabase) {
-    const items = seedProducts.map((p) => ({ id: p.id, slug: p.slug, title: p.name, price: p.price, compare_at_price: null, image: p.image }));
+    const items = seedCards(locale).filter((p) => !f.q || p.title.toLowerCase().includes(f.q.toLowerCase()));
     return { total: items.length, items };
   }
   const { data, error } = await createPublicClient().rpc("search_products", {
@@ -85,21 +85,21 @@ export async function listCategories(locale: Locale): Promise<{ slug: string; na
 }
 
 // AI stilist uchun katalogning ixcham ro'yxati
-export async function listProducts(): Promise<Product[]> {
+export async function listProducts(locale: Locale): Promise<Product[]> {
   "use cache";
   cacheLife("minutes");
   cacheTag("products");
-  if (!hasSupabase) return seedProducts;
+  if (!hasSupabase) return seedProducts(locale);
   const { data, error } = await createPublicClient()
     .from("products")
-    .select("id, slug, title, base_price, tags, images:product_images(url, sort)")
+    .select("id, slug, title, base_price, tags, images:product_images(url, sort), tr:product_translations(locale, title)")
     .eq("status", "active")
     .limit(200);
   if (error) throw error;
   return data.map((p) => ({
     id: p.id,
     slug: p.slug,
-    name: p.title,
+    name: (p.tr as { locale: string; title: string }[]).find((t) => t.locale === locale)?.title ?? p.title,
     price: p.base_price,
     tags: p.tags,
     image: [...(p.images as { url: string; sort: number }[])].sort((a, b) => a.sort - b.sort)[0]?.url ?? "",

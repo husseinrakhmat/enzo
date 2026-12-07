@@ -15,6 +15,9 @@
   --color-danger: #b5655a;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Blarkhory", var(--font-playfair), Georgia, serif; /* sarlavha, logo */
+  --font-serif: "Joucal", var(--font-cormorant), Georgia, serif;     /* kichik sarlavha, mahsulot nomi */
+  --font-script: var(--font-allura), var(--font-vibes), cursive; /* bezak urg'u */
 
   --radius-card: 1.75rem;
   --radius-field: 1.25rem;

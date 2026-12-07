@@ -7,6 +7,7 @@
   "/[lang]/orders/page": "/[lang]/orders",
   "/[lang]/p/[slug]/page": "/[lang]/p/[slug]",
   "/[lang]/page": "/[lang]",
+  "/[lang]/ui/page": "/[lang]/ui",
   "/_global-error/page": "/_global-error",
   "/_not-found/page": "/_not-found",
   "/api/auth/telegram/route": "/api/auth/telegram",

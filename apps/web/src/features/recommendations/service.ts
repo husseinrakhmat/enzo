@@ -1,28 +1,31 @@
 import "server-only";
 import { generateText, Output } from "ai";
 import { z } from "zod";
+import type { Locale } from "@enzo/core/i18n";
 import type { Product } from "@/features/catalog/types";
+
+const language: Record<Locale, string> = { uz: "Uzbek (Latin script)", "uz-Cyrl": "Uzbek (Cyrillic script)", ru: "Russian", en: "English" };
 
 const schema = z.object({
   items: z.array(z.object({ id: z.string(), reason: z.string() })).max(5),
 });
 export type Recommendation = z.infer<typeof schema>["items"][number];
 
-export async function recommend(query: string, products: Product[]): Promise<Recommendation[]> {
+export async function recommend(query: string, products: Product[], locale: Locale): Promise<Recommendation[]> {
   if (!process.env.AI_GATEWAY_API_KEY && !process.env.VERCEL_OIDC_TOKEN) return fallback(query, products);
 
   const catalog = products.map(({ id, name, price, tags }) => ({ id, name, price, tags }));
   const { output } = await generateText({
     model: process.env.AI_MODEL ?? "anthropic/claude-sonnet-5-5",
     output: Output.object({ schema }),
-    system: "Sen kiyim do'koni stilistisan. Faqat katalogdagi id'lardan foydalan. Sababni o'zbek tilida qisqa yoz.",
-    prompt: `Mijoz so'rovi: ${query}\nKatalog: ${JSON.stringify(catalog)}`,
+    system: `You are a stylist for the ENZO clothing store. Use only ids from the catalog. Write each reason briefly in ${language[locale]}.`,
+    prompt: `Customer request: ${query}\nCatalog: ${JSON.stringify(catalog)}`,
   });
   const ids = new Set(products.map((p) => p.id));
   return output.items.filter((i) => ids.has(i.id));
 }
 
-// Kalit bo'lmasa: so'zlar va teglar mosligi bo'yicha oddiy tavsiya.
+// Kalit bo'lmasa: so'zlar va teglar mosligi bo'yicha oddiy tavsiya (sabab matnisiz — tilga bog'liq emas).
 function fallback(query: string, products: Product[]): Recommendation[] {
   const words = query.toLowerCase().split(/\W+/).filter(Boolean);
   return products
@@ -30,5 +33,5 @@ function fallback(query: string, products: Product[]): Recommendation[] {
     .filter((x) => x.score > 0)
     .sort((a, b) => b.score - a.score)
     .slice(0, 5)
-    .map(({ p }) => ({ id: p.id, reason: `Mos teglar: ${p.tags.join(", ")}` }));
+    .map(({ p }) => ({ id: p.id, reason: "" }));
 }

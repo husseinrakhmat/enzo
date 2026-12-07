@@ -1,0 +1,36 @@
+3:"$Sreact.fragment"
+4:"/_next/static/chunks/3-tnfsmfboyis.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+b:"/_next/static/chunks/1rll2ey98zl3q.js"
+c:"/_next/static/chunks/30xha2scekfm9.js"
+d:"/_next/static/chunks/24axe1zv-ur2h.js"
+e:I[24004,["$b","$c","$d"],"Kit"]
+f:I[97367,["$4"],"OutletBoundary"]
+10:"$Sreact.suspense"
+14:"ViewportBoundary"
+15:I[97367,["$4"],"$14"]
+16:"MetadataBoundary"
+17:I[97367,["$4"],"$16"]
+18:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+9:300
+9:C
+13:X
+13:C
+a:[["children",{"s":"__PAGE__","h":114850,"d":{"r":["$","$3","c",{"children":[["$","main",null,{"className":"mx-auto w-full max-w-5xl px-4 py-14","children":[["$","h1",null,{"className":"display text-center text-5xl","children":"ENZO / KIT"}],["$","p",null,{"className":"eyebrow mt-4 mb-12 text-center tracking-[0.5em] text-ink-soft","children":"Interface study"}],["$","$Le",null,{}]]}],[["$","script","script-0",{"src":"/_next/static/chunks/24axe1zv-ur2h.js","async":true}]],["$","$Lf",null,{"children":["$","$10",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":"$@12","v":"$13","s":"$9"}}]]
+2:[["children",{"s":"ui","h":114754,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":null,"s":["api","auth"]},"h":114738,"c":"$Q2"}]]
+1a:X
+1a:T4,lang1a:C
+1d:X
+1d:T4,lang1d:C
+0:{"t":{"t":{"s":"","h":114770,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L15",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L17",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$10",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"ENZO UI kit"}],["$","meta","1",{"name":"description","content":"Clothing store with AI recommendations"}],["$","meta","2",{"name":"robots","content":"noindex"}],["$","link","3",{"rel":"icon","href":"/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L18","4",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@19","v":"$1a","s":"$9"}},"u":"$@1b","a":"$@1c","b":"sdc3RSebLYMuIqy9yTR3E","r":"$1d"}
+11:null
+1b:false
+1c:[]
+7:"$undefined"
+19:"$undefined"
+12:"$undefined"

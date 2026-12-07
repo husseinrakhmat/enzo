@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { localeNames, locales } from "@enzo/core/i18n";
+import { Suspense } from "react";
 import { CartBadge } from "@/features/cart/CartBadge";
 import { getDictionary, getLocale } from "@/i18n";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 
 const icon = "size-[18px] shrink-0";
 const Search = () => <svg className={icon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>;
@@ -10,20 +11,18 @@ const Heart = () => <svg className={icon} viewBox="0 0 24 24" fill="none" stroke
 
 export async function Header() {
   const [t, locale] = await Promise.all([getDictionary(), getLocale()]);
-  const h = t.home.topbar;
   const L = (p: string) => `/${locale}${p}`;
   const navLink = "eyebrow text-[11px] tracking-[0.18em] hover:text-sage";
   return (
     <header>
-      {/* Yuqori lenta */}
+      {/* Yuqori lenta: shior + kuzatish/yordam + til */}
       <div className="bg-sage text-white">
-        <div className="flex items-center justify-between px-6 py-2 text-[10px] uppercase tracking-[0.18em] md:px-12">
-          <p className="truncate">{h.delivery}</p>
-          <div className="hidden items-center gap-3 md:flex">
-            <span>{h.app}</span><span className="opacity-50">|</span>
-            <Link href={L("/orders")}>{h.track}</Link><span className="opacity-50">|</span>
-            <span>{h.help}</span><span className="opacity-50">|</span>
-            {locales.map((l) => <Link key={l} href={`/${l}`} className={l === locale ? "font-semibold" : "opacity-70 hover:opacity-100"}>{localeNames[l]}</Link>)}
+        <div className="flex items-center justify-between px-6 py-1.5 text-[10px] uppercase tracking-[0.18em] md:px-12">
+          <p className="font-script text-xl normal-case tracking-normal">{t.home.slogan}</p>
+          <div className="flex items-center gap-4">
+            <Link href={L("/orders")} className="hidden opacity-90 hover:opacity-100 sm:inline">{t.nav.track}</Link>
+            <Link href={L("/help")} className="hidden opacity-90 hover:opacity-100 sm:inline">{t.nav.help}</Link>
+            <Suspense fallback={<span className="px-2.5">{locale.slice(0, 2).toUpperCase()}</span>}><LanguageSwitcher locale={locale} label={t.nav.language} /></Suspense>
           </div>
         </div>
       </div>
@@ -35,7 +34,7 @@ export async function Header() {
           <Link href={L("/catalog?gender=kids")} className={navLink}>{t.nav.kids}</Link>
           <Link href={L("/catalog?category=accessories")} className={navLink}>{t.nav.accessories}</Link>
         </nav>
-        <Link href={L("")} className="col-start-2 text-3xl font-semibold tracking-[0.12em]">ENZO</Link>
+        <Link href={L("")} className="col-start-2 font-display text-[2rem] leading-none tracking-[0.18em]">ENZO</Link>
         <nav className="col-start-3 flex items-center justify-end gap-6">
           <Link href={L("/catalog")} className={`${navLink} flex items-center gap-2`}><Search /><span className="hidden lg:inline">{t.nav.search}</span></Link>
           <Link href={L("/login")} className={`${navLink} flex items-center gap-2`}><User /><span className="hidden lg:inline">{t.nav.login}</span></Link>

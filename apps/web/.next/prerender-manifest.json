@@ -79,7 +79,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 15305,
+      "htmlSize": 87163,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -116,7 +116,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 10388,
+      "htmlSize": 24964,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -152,7 +152,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 2221,
+      "htmlSize": 7495,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -187,7 +187,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 11088,
+      "htmlSize": 26071,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -224,7 +224,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 2361,
+      "htmlSize": 7635,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -259,7 +259,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 11052,
+      "htmlSize": 25628,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -295,7 +295,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 2363,
+      "htmlSize": 7637,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -316,6 +316,42 @@
       "initialRevalidateSeconds": false,
       "srcRoute": "/[lang]/orders",
       "dataRoute": "/en/orders.rsc",
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
+    "/en/ui": {
+      "renderingMode": "PARTIALLY_STATIC",
+      "routeType": "page",
+      "response": "complete",
+      "compute": "static",
+      "htmlSize": 32854,
+      "experimentalPPR": true,
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "next-action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(?:[\\w-]-Google|Google-[\\w-]|Chrome-Lighthouse|Slurp|DuckDuckBot|baiduspider|yandex|sogou|bitlybot|tumblr|vkShare|quora link preview|redditbot|ia_archiver|Bingbot|BingPreview|applebot|facebookexternalhit|facebookcatalog|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|SkypeUriPreview|Yeti|googleweblight).*"
+        }
+      ],
+      "initialRevalidateSeconds": false,
+      "srcRoute": "/[lang]/ui",
+      "dataRoute": "/en/ui.rsc",
+      "prefetchDataRoute": "/en/ui.rsc",
       "allowHeader": [
         "host",
         "x-matched-path",
@@ -363,7 +399,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 15605,
+      "htmlSize": 90743,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -400,7 +436,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 10608,
+      "htmlSize": 25830,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -436,7 +472,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 2282,
+      "htmlSize": 7864,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -471,7 +507,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 11573,
+      "htmlSize": 27364,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -508,7 +544,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 2420,
+      "htmlSize": 8002,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -543,7 +579,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 11320,
+      "htmlSize": 26542,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -579,7 +615,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 2427,
+      "htmlSize": 8009,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -609,12 +645,48 @@
         "x-next-revalidate-tag-token"
       ]
     },
+    "/ru/ui": {
+      "renderingMode": "PARTIALLY_STATIC",
+      "routeType": "page",
+      "response": "complete",
+      "compute": "static",
+      "htmlSize": 33608,
+      "experimentalPPR": true,
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "next-action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(?:[\\w-]-Google|Google-[\\w-]|Chrome-Lighthouse|Slurp|DuckDuckBot|baiduspider|yandex|sogou|bitlybot|tumblr|vkShare|quora link preview|redditbot|ia_archiver|Bingbot|BingPreview|applebot|facebookexternalhit|facebookcatalog|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|SkypeUriPreview|Yeti|googleweblight).*"
+        }
+      ],
+      "initialRevalidateSeconds": false,
+      "srcRoute": "/[lang]/ui",
+      "dataRoute": "/ru/ui.rsc",
+      "prefetchDataRoute": "/ru/ui.rsc",
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
     "/uz": {
       "renderingMode": "PARTIALLY_STATIC",
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 15359,
+      "htmlSize": 87921,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -651,7 +723,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 10423,
+      "htmlSize": 25177,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -687,7 +759,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 2234,
+      "htmlSize": 7608,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -722,7 +794,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 11195,
+      "htmlSize": 26403,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -759,7 +831,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 2373,
+      "htmlSize": 7747,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -794,7 +866,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 11092,
+      "htmlSize": 25846,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -830,7 +902,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 2380,
+      "htmlSize": 7754,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -860,12 +932,48 @@
         "x-next-revalidate-tag-token"
       ]
     },
+    "/uz/ui": {
+      "renderingMode": "PARTIALLY_STATIC",
+      "routeType": "page",
+      "response": "complete",
+      "compute": "static",
+      "htmlSize": 33053,
+      "experimentalPPR": true,
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "next-action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(?:[\\w-]-Google|Google-[\\w-]|Chrome-Lighthouse|Slurp|DuckDuckBot|baiduspider|yandex|sogou|bitlybot|tumblr|vkShare|quora link preview|redditbot|ia_archiver|Bingbot|BingPreview|applebot|facebookexternalhit|facebookcatalog|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|SkypeUriPreview|Yeti|googleweblight).*"
+        }
+      ],
+      "initialRevalidateSeconds": false,
+      "srcRoute": "/[lang]/ui",
+      "dataRoute": "/uz/ui.rsc",
+      "prefetchDataRoute": "/uz/ui.rsc",
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
     "/uz-Cyrl": {
       "renderingMode": "PARTIALLY_STATIC",
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 15712,
+      "htmlSize": 90945,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -902,7 +1010,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 10679,
+      "htmlSize": 26174,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -938,7 +1046,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 2318,
+      "htmlSize": 8034,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -973,7 +1081,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 11688,
+      "htmlSize": 27749,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -1010,7 +1118,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 2456,
+      "htmlSize": 8172,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -1045,7 +1153,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 11397,
+      "htmlSize": 26892,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -1081,7 +1189,7 @@
       "routeType": "page",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 2468,
+      "htmlSize": 8184,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
@@ -1110,6 +1218,42 @@
         "x-next-revalidated-tags",
         "x-next-revalidate-tag-token"
       ]
+    },
+    "/uz-Cyrl/ui": {
+      "renderingMode": "PARTIALLY_STATIC",
+      "routeType": "page",
+      "response": "complete",
+      "compute": "static",
+      "htmlSize": 33963,
+      "experimentalPPR": true,
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "next-action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(?:[\\w-]-Google|Google-[\\w-]|Chrome-Lighthouse|Slurp|DuckDuckBot|baiduspider|yandex|sogou|bitlybot|tumblr|vkShare|quora link preview|redditbot|ia_archiver|Bingbot|BingPreview|applebot|facebookexternalhit|facebookcatalog|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|SkypeUriPreview|Yeti|googleweblight).*"
+        }
+      ],
+      "initialRevalidateSeconds": false,
+      "srcRoute": "/[lang]/ui",
+      "dataRoute": "/uz-Cyrl/ui.rsc",
+      "prefetchDataRoute": "/uz-Cyrl/ui.rsc",
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
     }
   },
   "dynamicRoutes": {
@@ -1120,7 +1264,7 @@
       "routeType": "shell",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 2241,
+      "htmlSize": 6999,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1167,7 +1311,7 @@
       "routeType": "shell",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 2295,
+      "htmlSize": 7361,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1214,7 +1358,7 @@
       "routeType": "shell",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 2254,
+      "htmlSize": 7117,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1261,7 +1405,7 @@
       "routeType": "shell",
       "response": "initial",
       "compute": "resuming",
-      "htmlSize": 2331,
+      "htmlSize": 7531,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1719,6 +1863,59 @@
         }
       ],
       "dataRouteRegex": "^/([^/]+?)/p/([^/]+?)\\.rsc$",
+      "prefetchDataRoute": null,
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
+    "/[lang]/ui": {
+      "experimentalPPR": true,
+      "remainingPrerenderableParams": [
+        {
+          "paramName": "lang",
+          "paramType": "dynamic"
+        }
+      ],
+      "throwOnEmptyStaticShell": false,
+      "renderingMode": "PARTIALLY_STATIC",
+      "routeType": "page",
+      "response": "empty",
+      "compute": "dynamic",
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "next-action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(?:[\\w-]-Google|Google-[\\w-]|Chrome-Lighthouse|Slurp|DuckDuckBot|baiduspider|yandex|sogou|bitlybot|tumblr|vkShare|quora link preview|redditbot|ia_archiver|Bingbot|BingPreview|applebot|facebookexternalhit|facebookcatalog|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|SkypeUriPreview|Yeti|googleweblight).*"
+        }
+      ],
+      "routeRegex": "^/([^/]+?)/ui(?:/)?$",
+      "dataRoute": "/[lang]/ui.rsc",
+      "fallback": null,
+      "fallbackRootParams": [
+        "lang"
+      ],
+      "fallbackSourceRoute": "/[lang]/ui",
+      "fallbackRouteParams": [
+        {
+          "paramName": "lang",
+          "paramType": "dynamic"
+        }
+      ],
+      "dataRouteRegex": "^/([^/]+?)/ui\\.rsc$",
       "prefetchDataRoute": null,
       "allowHeader": [
         "host",

@@ -141,6 +141,9 @@ const uz = {
         tagline: "Kiyimlar do'koni — AI tavsiyalari bilan"
     },
     nav: {
+        language: "Til",
+        track: "Buyurtmani kuzatish",
+        help: "Yordam",
         men: "Erkaklar",
         women: "Ayollar",
         kids: "Bolalar",
@@ -155,6 +158,52 @@ const uz = {
         orders: "Buyurtmalar"
     },
     home: {
+        slogan: "O'zingizni kashf eting",
+        categories: {
+            eyebrow: "Kategoriyalar",
+            title: "Kimga xarid qilamiz?",
+            accent: "kolleksiya",
+            cta: "Ko'rish"
+        },
+        newIn: {
+            eyebrow: "Yangi kelganlar",
+            title: "Mavsum yangiliklari",
+            all: "Hammasini ko'rish"
+        },
+        sale: {
+            eyebrow: "Aksiya",
+            title: "Chegirmadagi tanlov",
+            all: "Barcha aksiyalar"
+        },
+        ai: {
+            eyebrow: "AI stilist",
+            accent: "ilhom",
+            title: "Nima kiyishni bilmayapsizmi?",
+            text: "Vaziyatni yozing — stilistimiz katalogdan sizga mos kiyimlarni tanlab beradi."
+        },
+        benefits: [
+            {
+                title: "Tez yetkazish",
+                text: "O'z kuryerlarimiz orqali, butun O'zbekiston bo'ylab"
+            },
+            {
+                title: "14 kun ichida qaytarish",
+                text: "Mos kelmasa — muammosiz almashtiramiz"
+            },
+            {
+                title: "Xavfsiz to'lov",
+                text: "Click, Payme, Uzum, karta yoki naqd"
+            },
+            {
+                title: "O'z brendimiz",
+                text: "Har bir tikuv sifat nazoratidan o'tadi"
+            }
+        ],
+        telegram: {
+            accent: "Birga bo'ling",
+            title: "Yangi kolleksiya va chegirmalardan birinchi bo'lib xabardor bo'ling",
+            cta: "Telegram kanalga qo'shilish"
+        },
         tagline: [
             "Siz bilan",
             "harakatlanuvchi",
@@ -166,13 +215,7 @@ const uz = {
             "Yangi",
             "kolleksiya",
             "2026"
-        ],
-        topbar: {
-            delivery: "500 000 so'mdan yuqori buyurtmaga yetkazish bepul",
-            app: "Ilovani yuklash",
-            track: "Buyurtmani kuzatish",
-            help: "Yordam"
-        }
+        ]
     },
     stylist: {
         title: "AI stilist",
@@ -214,6 +257,7 @@ const uz = {
         more: "Yana"
     },
     product: {
+        sale: "Chegirma",
         size: "O'lcham",
         addToCart: "Savatga qo'shish",
         added: "Savatga qo'shildi",
@@ -289,6 +333,35 @@ const uz = {
             failed: "Yetkaza olmadim"
         }
     },
+    footer: {
+        shop: "Do'kon",
+        help: "Yordam",
+        about: "Biz haqimizda",
+        delivery: "Yetkazish va to'lov",
+        returns: "Qaytarish",
+        contacts: "Aloqa",
+        privacy: "Maxfiylik siyosati",
+        offer: "Ommaviy oferta",
+        rights: "Barcha huquqlar himoyalangan",
+        payments: "To'lov usullari",
+        cash: "Naqd"
+    },
+    regions: {
+        tashkent_city: "Toshkent shahri",
+        tashkent: "Toshkent viloyati",
+        andijan: "Andijon",
+        bukhara: "Buxoro",
+        fergana: "Farg'ona",
+        jizzakh: "Jizzax",
+        kashkadarya: "Qashqadaryo",
+        khorezm: "Xorazm",
+        namangan: "Namangan",
+        navoi: "Navoiy",
+        samarkand: "Samarqand",
+        surkhandarya: "Surxondaryo",
+        syrdarya: "Sirdaryo",
+        karakalpakstan: "Qoraqalpog'iston"
+    },
     currency: "so'm"
 };
 const uzCyrl = {
@@ -296,6 +369,9 @@ const uzCyrl = {
         tagline: "Кийимлар дўкони — AI тавсиялари билан"
     },
     nav: {
+        language: "Тил",
+        track: "Буюртмани кузатиш",
+        help: "Ёрдам",
         men: "Эркаклар",
         women: "Аёллар",
         kids: "Болалар",
@@ -310,6 +386,52 @@ const uzCyrl = {
         orders: "Буюртмалар"
     },
     home: {
+        slogan: "Ўзингизни кашф этинг",
+        categories: {
+            eyebrow: "Категориялар",
+            title: "Кимга харид қиламиз?",
+            accent: "коллекция",
+            cta: "Кўриш"
+        },
+        newIn: {
+            eyebrow: "Янги келганлар",
+            title: "Мавсум янгиликлари",
+            all: "Ҳаммасини кўриш"
+        },
+        sale: {
+            eyebrow: "Акция",
+            title: "Чегирмадаги танлов",
+            all: "Барча акциялар"
+        },
+        ai: {
+            eyebrow: "AI стилист",
+            accent: "илҳом",
+            title: "Нима кийишни билмаяпсизми?",
+            text: "Вазиятни ёзинг — стилистимиз каталогдан сизга мос кийимларни танлаб беради."
+        },
+        benefits: [
+            {
+                title: "Тез етказиш",
+                text: "Ўз курьерларимиз орқали, бутун Ўзбекистон бўйлаб"
+            },
+            {
+                title: "14 кун ичида қайтариш",
+                text: "Мос келмаса — муаммосиз алмаштирамиз"
+            },
+            {
+                title: "Хавфсиз тўлов",
+                text: "Click, Payme, Uzum, карта ёки нақд"
+            },
+            {
+                title: "Ўз брендимиз",
+                text: "Ҳар бир тикув сифат назоратидан ўтади"
+            }
+        ],
+        telegram: {
+            accent: "Бирга бўлинг",
+            title: "Янги коллекция ва чегирмалардан биринчи бўлиб хабардор бўлинг",
+            cta: "Telegram каналга қўшилиш"
+        },
         tagline: [
             "Сиз билан",
             "ҳаракатланувчи",
@@ -321,13 +443,7 @@ const uzCyrl = {
             "Янги",
             "коллекция",
             "2026"
-        ],
-        topbar: {
-            delivery: "500 000 сўмдан юқори буюртмага етказиш бепул",
-            app: "Иловани юклаш",
-            track: "Буюртмани кузатиш",
-            help: "Ёрдам"
-        }
+        ]
     },
     stylist: {
         title: "AI стилист",
@@ -369,6 +485,7 @@ const uzCyrl = {
         more: "Яна"
     },
     product: {
+        sale: "Чегирма",
         size: "Ўлчам",
         addToCart: "Саватга қўшиш",
         added: "Саватга қўшилди",
@@ -444,6 +561,35 @@ const uzCyrl = {
             failed: "Етказа олмадим"
         }
     },
+    footer: {
+        shop: "Дўкон",
+        help: "Ёрдам",
+        about: "Биз ҳақимизда",
+        delivery: "Етказиш ва тўлов",
+        returns: "Қайтариш",
+        contacts: "Алоқа",
+        privacy: "Махфийлик сиёсати",
+        offer: "Оммавий оферта",
+        rights: "Барча ҳуқуқлар ҳимояланган",
+        payments: "Тўлов усуллари",
+        cash: "Нақд"
+    },
+    regions: {
+        tashkent_city: "Тошкент шаҳри",
+        tashkent: "Тошкент вилояти",
+        andijan: "Андижон",
+        bukhara: "Бухоро",
+        fergana: "Фарғона",
+        jizzakh: "Жиззах",
+        kashkadarya: "Қашқадарё",
+        khorezm: "Хоразм",
+        namangan: "Наманган",
+        navoi: "Навоий",
+        samarkand: "Самарқанд",
+        surkhandarya: "Сурхондарё",
+        syrdarya: "Сирдарё",
+        karakalpakstan: "Қорақалпоғистон"
+    },
     currency: "сўм"
 };
 const ru = {
@@ -451,6 +597,9 @@ const ru = {
         tagline: "Магазин одежды — с рекомендациями AI"
     },
     nav: {
+        language: "Язык",
+        track: "Отследить заказ",
+        help: "Помощь",
         men: "Мужчинам",
         women: "Женщинам",
         kids: "Детям",
@@ -465,6 +614,52 @@ const ru = {
         orders: "Заказы"
     },
     home: {
+        slogan: "Откройте себя",
+        categories: {
+            eyebrow: "Категории",
+            title: "Для кого выбираем?",
+            accent: "коллекция",
+            cta: "Смотреть"
+        },
+        newIn: {
+            eyebrow: "Новинки",
+            title: "Новое в этом сезоне",
+            all: "Смотреть все"
+        },
+        sale: {
+            eyebrow: "Акция",
+            title: "Подборка со скидкой",
+            all: "Все акции"
+        },
+        ai: {
+            eyebrow: "AI стилист",
+            accent: "вдохновение",
+            title: "Не знаете, что надеть?",
+            text: "Опишите ситуацию — наш стилист подберёт подходящие вещи из каталога."
+        },
+        benefits: [
+            {
+                title: "Быстрая доставка",
+                text: "Собственные курьеры по всему Узбекистану"
+            },
+            {
+                title: "Возврат за 14 дней",
+                text: "Не подошло — обменяем без проблем"
+            },
+            {
+                title: "Безопасная оплата",
+                text: "Click, Payme, Uzum, карта или наличные"
+            },
+            {
+                title: "Собственный бренд",
+                text: "Каждый шов проходит контроль качества"
+            }
+        ],
+        telegram: {
+            accent: "Будьте с нами",
+            title: "Узнавайте о новых коллекциях и скидках первыми",
+            cta: "Подписаться в Telegram"
+        },
         tagline: [
             "Стиль,",
             "который движется",
@@ -476,13 +671,7 @@ const ru = {
             "Новая",
             "коллекция",
             "2026"
-        ],
-        topbar: {
-            delivery: "Бесплатная доставка при заказе от 500 000 сум",
-            app: "Скачать приложение",
-            track: "Отследить заказ",
-            help: "Помощь"
-        }
+        ]
     },
     stylist: {
         title: "AI стилист",
@@ -524,6 +713,7 @@ const ru = {
         more: "Ещё"
     },
     product: {
+        sale: "Скидка",
         size: "Размер",
         addToCart: "В корзину",
         added: "Добавлено в корзину",
@@ -599,6 +789,35 @@ const ru = {
             failed: "Не удалось доставить"
         }
     },
+    footer: {
+        shop: "Магазин",
+        help: "Помощь",
+        about: "О нас",
+        delivery: "Доставка и оплата",
+        returns: "Возврат",
+        contacts: "Контакты",
+        privacy: "Политика конфиденциальности",
+        offer: "Публичная оферта",
+        rights: "Все права защищены",
+        payments: "Способы оплаты",
+        cash: "Наличные"
+    },
+    regions: {
+        tashkent_city: "г. Ташкент",
+        tashkent: "Ташкентская область",
+        andijan: "Андижан",
+        bukhara: "Бухара",
+        fergana: "Фергана",
+        jizzakh: "Джизак",
+        kashkadarya: "Кашкадарья",
+        khorezm: "Хорезм",
+        namangan: "Наманган",
+        navoi: "Навои",
+        samarkand: "Самарканд",
+        surkhandarya: "Сурхандарья",
+        syrdarya: "Сырдарья",
+        karakalpakstan: "Каракалпакстан"
+    },
     currency: "сум"
 };
 const en = {
@@ -606,6 +825,9 @@ const en = {
         tagline: "Clothing store with AI recommendations"
     },
     nav: {
+        language: "Language",
+        track: "Track order",
+        help: "Help",
         men: "Men",
         women: "Women",
         kids: "Kids",
@@ -620,6 +842,52 @@ const en = {
         orders: "Orders"
     },
     home: {
+        slogan: "Discover yourself",
+        categories: {
+            eyebrow: "Categories",
+            title: "Who are we shopping for?",
+            accent: "collection",
+            cta: "Explore"
+        },
+        newIn: {
+            eyebrow: "New in",
+            title: "New this season",
+            all: "View all"
+        },
+        sale: {
+            eyebrow: "Sale",
+            title: "Picks on sale",
+            all: "All offers"
+        },
+        ai: {
+            eyebrow: "AI stylist",
+            accent: "inspire",
+            title: "Not sure what to wear?",
+            text: "Describe the occasion — our stylist will pick matching pieces from the catalog."
+        },
+        benefits: [
+            {
+                title: "Fast delivery",
+                text: "Our own couriers, all across Uzbekistan"
+            },
+            {
+                title: "14-day returns",
+                text: "Not a fit? We exchange it, no hassle"
+            },
+            {
+                title: "Secure payment",
+                text: "Click, Payme, Uzum, card or cash"
+            },
+            {
+                title: "Our own brand",
+                text: "Every seam passes quality control"
+            }
+        ],
+        telegram: {
+            accent: "Stay close",
+            title: "Be the first to hear about new collections and offers",
+            cta: "Join our Telegram channel"
+        },
         tagline: [
             "Fashion",
             "that moves",
@@ -631,13 +899,7 @@ const en = {
             "New",
             "collection",
             "2026"
-        ],
-        topbar: {
-            delivery: "Free delivery on orders over 500,000 UZS",
-            app: "Download app",
-            track: "Track order",
-            help: "Help"
-        }
+        ]
     },
     stylist: {
         title: "AI stylist",
@@ -679,6 +941,7 @@ const en = {
         more: "Load more"
     },
     product: {
+        sale: "Sale",
         size: "Size",
         addToCart: "Add to cart",
         added: "Added to cart",
@@ -753,6 +1016,35 @@ const en = {
             delivered: "Delivered",
             failed: "Could not deliver"
         }
+    },
+    footer: {
+        shop: "Shop",
+        help: "Help",
+        about: "About us",
+        delivery: "Delivery & payment",
+        returns: "Returns",
+        contacts: "Contacts",
+        privacy: "Privacy policy",
+        offer: "Terms of sale",
+        rights: "All rights reserved",
+        payments: "Payment methods",
+        cash: "Cash"
+    },
+    regions: {
+        tashkent_city: "Tashkent city",
+        tashkent: "Tashkent region",
+        andijan: "Andijan",
+        bukhara: "Bukhara",
+        fergana: "Fergana",
+        jizzakh: "Jizzakh",
+        kashkadarya: "Kashkadarya",
+        khorezm: "Khorezm",
+        namangan: "Namangan",
+        navoi: "Navoi",
+        samarkand: "Samarkand",
+        surkhandarya: "Surkhandarya",
+        syrdarya: "Syrdarya",
+        karakalpakstan: "Karakalpakstan"
     },
     currency: "UZS"
 };

@@ -10,12 +10,12 @@ const methods = ["cash", "card_terminal", "click", "payme", "uzum"] as const;
 
 export type Zone = { region: string; fee: number; free_from: number | null };
 
-export function CheckoutForm({ t, tCart, tLogin, locale, zones }: { t: Messages["checkout"]; tCart: Messages["cart"]; tLogin: string; locale: Locale; zones: Zone[] }) {
+export function CheckoutForm({ t, tCart, tLogin, regions, locale, zones }: { t: Messages["checkout"]; tCart: Messages["cart"]; tLogin: string; regions: Messages["regions"]; locale: Locale; zones: Zone[] }) {
   const lines = useCart();
   const router = useRouter();
   const [pending, start] = useTransition();
   const [error, setError] = useState<string | null>(null);
-  const [region, setRegion] = useState("Toshkent");
+  const [region, setRegion] = useState<string>("tashkent_city");
   const [payment, setPayment] = useState<PlaceOrderInput["payment"]>("cash");
 
   if (!lines.length) return <p className="text-zinc-500">{tCart.empty}</p>;
@@ -42,8 +42,10 @@ export function CheckoutForm({ t, tCart, tLogin, locale, zones }: { t: Messages[
   return (
     <form action={submit} className="grid gap-8 md:grid-cols-2">
       <div className="flex flex-col gap-3">
-        <input name="region" list="regions" placeholder={t.region} className={input} value={region} onChange={(e) => setRegion(e.target.value)} required />
-        <datalist id="regions">{zones.filter((z) => z.region !== "*").map((z) => <option key={z.region} value={z.region} />)}</datalist>
+        {/* Viloyat kaliti bazaga, nomi esa tanlangan tilda */}
+        <select name="region" aria-label={t.region} className={input} value={region} onChange={(e) => setRegion(e.target.value)} required>
+          {Object.entries(regions).map(([key, name]) => <option key={key} value={key}>{name}</option>)}
+        </select>
         <input name="city" placeholder={t.city} className={input} required />
         <input name="line1" placeholder={t.address} className={input} required minLength={3} />
         <input name="phone" placeholder={t.phone} className={input} defaultValue="+998" required inputMode="tel" />

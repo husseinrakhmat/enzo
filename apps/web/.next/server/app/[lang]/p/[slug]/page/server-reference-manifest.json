@@ -1,18 +1,18 @@
 {
   "node": {
-    "800d5fc60bad426553e8e2a37e1729cd6879c3cb9b": {
+    "c00d5fc60bad426553e8e2a37e1729cd6879c3cb9b": {
       "workers": {
         "app/[lang]/p/[slug]/page": {
           "moduleId": 38851,
           "async": false,
-          "durability": "0f428372eab40350ea6a2d0f90c33995"
+          "durability": "8f82e950014be3ddfa159edffc664d75"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_3",
       "filename": "apps/web/src/features/catalog/repository.ts",
       "durability": {
-        "0f428372eab40350ea6a2d0f90c33995": {
-          "codeHash": "c99593b7bae32da8e2adfdb48fa9f575",
+        "8f82e950014be3ddfa159edffc664d75": {
+          "codeHash": "993be1517401afd74a26de336cf0e516",
           "runtimeEnvVarsRead": [
             "NEXT_OTEL_FETCH_DISABLED",
             "NEXT_OTEL_PERFORMANCE_PREFIX",
@@ -37,14 +37,14 @@
         "app/[lang]/p/[slug]/page": {
           "moduleId": 38851,
           "async": false,
-          "durability": "0f428372eab40350ea6a2d0f90c33995"
+          "durability": "8f82e950014be3ddfa159edffc664d75"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_2",
       "filename": "apps/web/src/features/catalog/repository.ts",
       "durability": {
-        "0f428372eab40350ea6a2d0f90c33995": {
-          "codeHash": "c99593b7bae32da8e2adfdb48fa9f575",
+        "8f82e950014be3ddfa159edffc664d75": {
+          "codeHash": "993be1517401afd74a26de336cf0e516",
           "runtimeEnvVarsRead": [
             "NEXT_OTEL_FETCH_DISABLED",
             "NEXT_OTEL_PERFORMANCE_PREFIX",
@@ -69,14 +69,14 @@
         "app/[lang]/p/[slug]/page": {
           "moduleId": 38851,
           "async": false,
-          "durability": "0f428372eab40350ea6a2d0f90c33995"
+          "durability": "8f82e950014be3ddfa159edffc664d75"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_0",
       "filename": "apps/web/src/features/catalog/repository.ts",
       "durability": {
-        "0f428372eab40350ea6a2d0f90c33995": {
-          "codeHash": "c99593b7bae32da8e2adfdb48fa9f575",
+        "8f82e950014be3ddfa159edffc664d75": {
+          "codeHash": "993be1517401afd74a26de336cf0e516",
           "runtimeEnvVarsRead": [
             "NEXT_OTEL_FETCH_DISABLED",
             "NEXT_OTEL_PERFORMANCE_PREFIX",
@@ -101,14 +101,14 @@
         "app/[lang]/p/[slug]/page": {
           "moduleId": 38851,
           "async": false,
-          "durability": "0f428372eab40350ea6a2d0f90c33995"
+          "durability": "8f82e950014be3ddfa159edffc664d75"
         }
       },
       "exportedName": "$$RSC_SERVER_CACHE_1",
       "filename": "apps/web/src/features/catalog/repository.ts",
       "durability": {
-        "0f428372eab40350ea6a2d0f90c33995": {
-          "codeHash": "c99593b7bae32da8e2adfdb48fa9f575",
+        "8f82e950014be3ddfa159edffc664d75": {
+          "codeHash": "993be1517401afd74a26de336cf0e516",
           "runtimeEnvVarsRead": [
             "NEXT_OTEL_FETCH_DISABLED",
             "NEXT_OTEL_PERFORMANCE_PREFIX",

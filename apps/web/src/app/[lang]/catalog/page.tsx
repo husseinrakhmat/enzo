@@ -50,7 +50,7 @@ async function Results({ searchParams }: { searchParams: Promise<SP> }) {
       <p className="text-sm text-zinc-500">{total} {c.found}</p>
       {items.length ? (
         <section className="grid grid-cols-2 gap-6 md:grid-cols-4">
-          {items.map((p) => <ProductCard key={p.id} product={p} locale={locale} />)}
+          {items.map((p) => <ProductCard key={p.id} product={p} locale={locale} saleLabel={t.product.sale} />)}
         </section>
       ) : <p className="text-zinc-500">{c.empty}</p>}
       {(f.page ?? 1) * PAGE_SIZE < total && (
