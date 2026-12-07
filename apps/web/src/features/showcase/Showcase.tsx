@@ -153,7 +153,7 @@ export function Showcase({ items, t, locale }: { items: ShowcaseItem[]; t: T; lo
               const z = -tk * s.sz;
               return (
                 <button key={it.slug} type="button" tabIndex={-1}
-                  onClick={() => (k === 0 ? setOpen(it) : k > 0 && go(k))}
+                  onClick={() => { if (k < 0) return; setIndex(i); setOpen(it); }}
                   aria-label={it.title}
                   className="sc-item absolute left-0 top-0"
                   style={{
@@ -221,7 +221,12 @@ export function Showcase({ items, t, locale }: { items: ShowcaseItem[]; t: T; lo
         </div>
 
         {/* ——— Batafsil ko'rinish ——— */}
-        {open && <Detail key={open.slug} item={open} t={t} locale={locale} onBack={() => setOpen(null)} />}
+        {open && (() => {
+          const list = open.kind === "clothing" ? clothes : accessories;
+          const at = list.findIndex((x) => x.slug === open.slug);
+          const step = (d: number) => { const n = list[at + d]; if (!n) return; setOpen(n); if (n.kind === "clothing") setIndex(at + d); };
+          return <Detail key={open.slug} item={open} t={t} locale={locale} at={at} count={list.length} onStep={step} onBack={() => setOpen(null)} />;
+        })()}
       </div>
     </section>
   );
@@ -240,40 +245,32 @@ function Specs({ item, t, locale }: { item: ShowcaseItem; t: T; locale: Locale }
   );
 }
 
-function Detail({ item, t, locale, onBack }: { item: ShowcaseItem; t: T; locale: Locale; onBack: () => void }) {
+function Detail({ item, t, locale, at, count, onStep, onBack }: { item: ShowcaseItem; t: T; locale: Locale; at: number; count: number; onStep: (d: number) => void; onBack: () => void }) {
   const views = [item.body, item.image].filter(Boolean) as string[];
   const [view, setView] = useState(0);
   const [variant, setVariant] = useState(item.variants.length === 1 ? item.variants[0].id : null);
   const [added, setAdded] = useState(false);
   const v = item.variants.find((x) => x.id === variant);
+  const hanging = item.kind === "clothing";
 
   return (
-    <div className="sc-detail absolute inset-0 z-50 grid gap-8 px-6 pt-20 pb-10 max-md:static md:grid-cols-[1.3fr_1fr] md:px-12">
-      <div className="relative flex min-h-0 gap-4 max-md:flex-col-reverse">
-        <div className="flex shrink-0 gap-3 md:flex-col md:justify-center">
-          {views.map((src, i) => (
-            <button key={src} onClick={() => setView(i)} aria-label={i === 0 && item.body ? t.onBody : t.item}
-              className={`w-14 overflow-hidden border transition md:w-16 ${i === view ? "border-ink" : "border-transparent opacity-50 hover:opacity-100"}`}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={src} alt="" className="aspect-[2/3] w-full object-cover" />
-            </button>
-          ))}
-        </div>
-        <div className="relative min-h-0 flex-1 overflow-hidden max-md:aspect-[2/3]">
-          {views.map((src, i) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img key={src} src={src} alt={item.title}
-              className={`absolute inset-0 size-full object-contain transition duration-700 ease-expo ${i === view ? "scale-100 opacity-100" : "scale-[1.03] opacity-0"}`} />
-          ))}
-          {item.body && view === 0 && <span className="absolute top-4 left-4 text-[10px] tracking-[0.3em] text-ink-soft uppercase">{t.onBody}</span>}
-        </div>
+    <div className="sc-detail absolute inset-0 z-50 grid gap-8 px-6 pt-20 pb-24 max-md:static max-md:pb-10 md:grid-cols-[1.25fr_1fr_0.9fr] md:gap-10 md:px-12">
+      {/* Chap: tanlangan kiyim ilgichda */}
+      <div className="relative min-h-0 max-md:aspect-[4/5]">
+        {hanging && (
+          <svg className="pointer-events-none absolute inset-0 size-full overflow-visible max-md:hidden" aria-hidden>
+            <line x1="12%" y1="-12%" x2="100%" y2="18%" stroke="#6d6a65" strokeWidth="3" strokeLinecap="round" />
+          </svg>
+        )}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={item.image} alt={item.title} className={`sc-front absolute inset-0 size-full object-contain ${hanging ? "object-top" : ""}`}
+          style={{ filter: "drop-shadow(-14px 22px 22px rgb(40 32 24 / 0.13))" }} />
       </div>
 
-      <div className="flex flex-col justify-center">
-        <button onClick={onBack} className="group flex w-fit items-center gap-3 text-[11px] tracking-[0.25em] text-ink-soft uppercase hover:text-ink">
-          <span className="transition group-hover:-translate-x-1"><Arrow dir="l" className="w-6" /></span>{t.back}
-        </button>
-        <h3 className="mt-8 font-display text-3xl font-light tracking-[0.14em] uppercase md:text-[2.6rem] md:leading-tight">{item.title}</h3>
+      {/* O'rta: tavsif */}
+      <div className="sc-info flex flex-col justify-center">
+        <p className="text-[11px] tracking-[0.2em] text-ink-soft tabular-nums">{pad(at + 1)} / {pad(count)}</p>
+        <h3 className="mt-5 font-display text-3xl font-light tracking-[0.14em] uppercase md:text-[2.2rem] md:leading-tight">{item.title}</h3>
         <span className="mt-6 block h-px w-6 bg-ink/50" />
         <p className="mt-6 max-w-sm text-sm leading-relaxed text-ink-soft">{item.description}</p>
         <Specs item={item} t={t} locale={locale} />
@@ -290,13 +287,43 @@ function Detail({ item, t, locale, onBack }: { item: ShowcaseItem; t: T; locale:
         <div className="mt-6 flex flex-wrap items-center gap-6">
           <button disabled={!v || v.stock === 0}
             onClick={() => { if (!v) return; cart.add({ variantId: v.id, slug: item.slug, title: item.title, size: v.size, price: item.price, image: item.image }); setAdded(true); }}
-            className="bg-ink px-8 py-3.5 text-[11px] tracking-[0.25em] text-white uppercase transition hover:bg-sage disabled:opacity-40 disabled:hover:bg-ink">
+            className="bg-ink px-7 py-3.5 text-[11px] tracking-[0.25em] text-white uppercase transition hover:bg-sage disabled:opacity-40 disabled:hover:bg-ink">
             {!v ? t.chooseSize : added ? t.added : t.addToCart}
           </button>
           <Link href={`/${locale}/p/${item.slug}`} className="group flex items-center gap-2 border-b border-ink/40 pb-1 text-[11px] tracking-[0.25em] uppercase hover:border-ink">
             {t.product}<Arrow dir="ne" className="w-3" />
           </Link>
         </div>
+      </div>
+
+      {/* O'ng: kiyimda ko'rinishi */}
+      <div className="flex min-h-0 flex-col">
+        <button onClick={onBack} className="group mb-6 flex items-center gap-3 self-end text-[10px] tracking-[0.25em] text-ink-soft uppercase hover:text-ink">
+          {t.back}<span className="text-base leading-none transition group-hover:rotate-90">×</span>
+        </button>
+        <div className="flex items-center justify-between border-b border-ink/15 text-[10px] tracking-[0.25em] uppercase">
+          {views.map((src, i) => (
+            <button key={src} onClick={() => setView(i)}
+              className={`-mb-px border-b pb-2 transition ${i === view ? "border-ink text-ink" : "border-transparent text-ink-soft hover:text-ink"}`}>
+              {i === 0 && item.body ? t.onBody : t.item}
+            </button>
+          ))}
+          <span className="pb-2 text-ink-soft tabular-nums">{pad(view + 1)} / {pad(views.length)}</span>
+        </div>
+        <div className="relative mt-4 min-h-0 flex-1 overflow-hidden bg-[#e4e1dc] max-md:aspect-[2/3]">
+          {views.map((src, i) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img key={src} src={src} alt={item.title}
+              className={`absolute inset-0 size-full transition duration-700 ease-expo ${src === item.body ? "object-cover" : "object-contain p-6"} ${i === view ? "scale-100 opacity-100" : "scale-[1.03] opacity-0"}`} />
+          ))}
+        </div>
+      </div>
+
+      {/* Pastki strelkalar */}
+      <div className="flex items-center justify-between md:absolute md:right-12 md:bottom-8 md:left-[calc(48px+(100%-96px)*0.3)]">
+        <button aria-label={t.prev} onClick={() => onStep(-1)} disabled={at === 0} className="p-2 transition hover:-translate-x-1 disabled:opacity-25"><Arrow dir="l" /></button>
+        <span className="text-[11px] tracking-[0.2em] tabular-nums">{pad(at + 1)} / {pad(count)}</span>
+        <button aria-label={t.next} onClick={() => onStep(1)} disabled={at === count - 1} className="p-2 transition hover:translate-x-1 disabled:opacity-25"><Arrow dir="r" /></button>
       </div>
     </div>
   );
