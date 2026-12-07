@@ -165,13 +165,15 @@ html[data-scrolled] .site-header .main-row {
 @keyframes sc-in { from { opacity: 0; transform: translateX(8%); } }
 
 /* ——— "Qishki podium": parda ortidagi kolleksiya ——— */
-.drop { background: radial-gradient(90% 70% at 30% 40%, #2a2622 0%, #191714 60%, #11100e 100%); }
+.drop { background: radial-gradient(90% 80% at 30% 40%, #8c7d70 0%, #6f6156 55%, #5c5047 100%); }
 .drop-glow { background: radial-gradient(40% 50% at 28% 50%, rgb(255 244 228 / 0.08), transparent 70%); transition: opacity 1.2s; }
 .drop.is-held .drop-glow { opacity: 2; background: radial-gradient(45% 60% at 28% 50%, rgb(255 244 228 / 0.16), transparent 70%); }
 
-.drop-snow span { position: absolute; top: -10px; border-radius: 9999px; background: white; filter: blur(0.4px); animation: drop-fall linear infinite; }
+.drop-snow span { position: absolute; top: -12px; border-radius: 9999px; background: radial-gradient(circle, #fff 0%, rgb(255 255 255 / 0.85) 35%, rgb(255 255 255 / 0) 72%);
+  animation-name: drop-fall, drop-sway; animation-timing-function: linear, ease-in-out; animation-iteration-count: infinite; animation-direction: normal, alternate; }
 .drop.is-held .drop-snow span { animation-play-state: paused; }
-@keyframes drop-fall { to { transform: translate3d(var(--drift), 110vh, 0); } }
+@keyframes drop-fall { from { translate: 0 0; } to { translate: 0 920px; } }
+@keyframes drop-sway { from { transform: translateX(calc(var(--drift) * -1)); } to { transform: translateX(var(--drift)); } }
 
 .drop-stage { perspective: 1400px; }
 .drop-card { --rx: 0deg; --ry: 0deg; transform-style: preserve-3d; transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform 0.9s var(--ease-expo); -webkit-touch-callout: none; }
@@ -222,3 +224,39 @@ html[data-scrolled] .site-header .main-row {
 .drop-hint { transform: translateZ(40px); animation: drop-blink 2.8s ease-in-out infinite; transition: opacity 0.4s; }
 .drop.is-held .drop-hint { opacity: 0; animation: none; }
 @keyframes drop-blink { 50% { opacity: 0.45; } }
+
+/* ——— So'nggi qo'shilganlar: ipga osilgan 3D kiyimlar ——— */
+.latest { background: linear-gradient(180deg, #f6f1ea 0%, #efe8de 100%); }
+.latest-count { -webkit-text-stroke: 1px rgb(31 42 34 / 0.35); }
+.latest-stage { --shadow: 1; --bob: 1; background: radial-gradient(70% 60% at 50% 45%, rgb(255 255 255 / 0.7), transparent 70%); }
+.latest-thread { position: absolute; left: 50%; top: 0; height: 10%; width: 1px; background: linear-gradient(rgb(31 42 34 / 0), rgb(31 42 34 / 0.45)); transform-origin: top; animation: latest-thread 1.4s var(--ease-expo) both; }
+@keyframes latest-thread { from { transform: scaleY(0); } }
+.latest-body { transform-origin: 50% 0; will-change: transform; }
+.latest-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: top; pointer-events: none; }
+.latest-blend { mix-blend-mode: multiply; }
+.latest-layer { filter: brightness(0.72) saturate(0.85); }
+.latest-back { filter: brightness(0.86) saturate(0.9); }
+.latest-shadow { position: absolute; left: 22%; right: 22%; bottom: 6%; height: 18px; border-radius: 50%; background: radial-gradient(closest-side, rgb(60 45 30 / 0.28), transparent); transform: scaleX(calc(var(--shadow) * var(--bob))); opacity: var(--bob); }
+.latest-hint { opacity: 0; transform: translateY(6px); transition: opacity 0.5s, transform 0.6s var(--ease-expo); }
+.latest-stage:hover .latest-hint, .latest-stage:focus-visible .latest-hint { opacity: 1; transform: none; }
+.latest-rot { animation: latest-rot 3.2s var(--ease-expo) infinite; }
+@keyframes latest-rot { 60%, 100% { transform: rotate(360deg); } }
+
+/* ——— Maxsus takliflar ——— */
+.offers { background: #f3ede6; }
+.offers-dot { width: 7px; height: 7px; border-radius: 9999px; background: var(--color-danger); animation: drop-dot 1.8s infinite; box-shadow: 0 0 0 0 rgb(181 101 90 / 0.5); }
+.offers-frame { box-shadow: 0 40px 80px -40px rgb(60 45 30 / 0.45); }
+.offers-img { animation: offers-kb 18s ease-in-out infinite alternate; transform-origin: 70% 60%; }
+@keyframes offers-kb { from { transform: scale(1.02); } to { transform: scale(1.14) translate(-2%, -1%); } }
+.offers-light { position: absolute; inset: -20%; background: linear-gradient(105deg, transparent 35%, rgb(255 246 230 / 0.28) 50%, transparent 65%); animation: offers-light 7s ease-in-out infinite; mix-blend-mode: soft-light; }
+@keyframes offers-light { from { transform: translateX(-60%); } to { transform: translateX(60%); } }
+.offers-seal { box-shadow: 0 20px 40px -20px rgb(0 0 0 / 0.5); animation: offers-bob 5s ease-in-out infinite; }
+.offers-ring { animation: offers-spin 16s linear infinite; }
+@keyframes offers-spin { to { transform: rotate(360deg); } }
+@keyframes offers-bob { 50% { translate: 0 -8px; } }
+.offers-btn { display: inline-flex; align-items: center; gap: 0.75rem; border-radius: 9999px; border: 1px solid rgb(31 42 34 / 0.25); padding: 0.95rem 1.8rem; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; transition: background 0.4s, color 0.4s, border-color 0.4s, transform 0.4s var(--ease-expo); }
+.offers-btn:hover { border-color: var(--color-ink); transform: translateY(-2px); }
+.offers-btn-fill { background: #5b3b26; border-color: #5b3b26; color: #fff; }
+.offers-btn-fill:hover { background: var(--color-ink); border-color: var(--color-ink); }
+.offers-btn-fill span { transition: transform 0.4s var(--ease-expo); }
+.offers-btn-fill:hover span { transform: translateX(4px); }

@@ -10,14 +10,19 @@ const OPENS_AT = Date.parse("2027-02-03T00:00:00+05:00");
 const pad = (n: number) => String(n).padStart(2, "0");
 
 // Qor zarralari: deterministik qiymatlar (gidratatsiya mos kelishi uchun)
-const flakes = Array.from({ length: 34 }, (_, i) => ({
-  left: (i * 37.3) % 100,
-  size: 1.5 + ((i * 7) % 5) * 0.7,
-  dur: 9 + ((i * 13) % 11),
-  delay: -((i * 17) % 19),
-  drift: ((i % 7) - 3) * 14,
-  o: 0.25 + ((i * 11) % 6) / 10,
-}));
+const flakes = Array.from({ length: 46 }, (_, i) => {
+  const near = i % 5 === 0; // oldingi qatlam: kattaroq va xiraroq
+  return {
+    left: (i * 37.3) % 100,
+    size: near ? 7 + (i % 3) : 3 + ((i * 7) % 4),
+    dur: near ? 11 + (i % 4) : 16 + ((i * 13) % 12),
+    delay: -((i * 17) % 23),
+    sway: 3 + ((i * 5) % 4),
+    drift: 10 + ((i * 3) % 4) * 8,
+    o: near ? 0.55 : 0.5 + ((i * 11) % 5) / 10,
+    blur: near ? 1.6 : 0.3,
+  };
+});
 
 export function Drop({ t, locale, telegram }: { t: T; locale: Locale; telegram: string }) {
   const section = useRef<HTMLElement>(null);
@@ -127,16 +132,16 @@ export function Drop({ t, locale, telegram }: { t: T; locale: Locale; telegram: 
       {/* Qor */}
       <div className="drop-snow pointer-events-none absolute inset-0 -z-10" aria-hidden>
         {flakes.map((f, i) => (
-          <span key={i} style={{ left: `${f.left}%`, width: f.size, height: f.size, opacity: f.o, animationDuration: `${f.dur}s`, animationDelay: `${f.delay}s`, ["--drift" as string]: `${f.drift}px` }} />
+          <span key={i} style={{ left: `${f.left}%`, width: f.size, height: f.size, opacity: f.o, filter: `blur(${f.blur}px)`, animationDuration: `${f.dur}s, ${f.sway}s`, animationDelay: `${f.delay}s, ${f.delay}s`, ["--drift" as string]: `${f.drift}px` }} />
         ))}
       </div>
       <div className="drop-glow pointer-events-none absolute inset-0 -z-10" aria-hidden />
 
-      <div className="mx-auto grid max-w-[1400px] items-center gap-12 px-6 py-20 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-20 md:px-12 md:py-28">
+      <div className="mx-auto grid max-w-[1400px] items-center gap-12 px-6 py-14 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-16 md:px-12 md:py-16">
         {/* ——— 3D kadr: video parda ortida ——— */}
         <div className="drop-stage flex justify-center">
           <div ref={card} {...holdProps} onPointerLeave={onLeave} role="button" tabIndex={0} aria-pressed={held} aria-label={t.hold}
-            className="drop-card relative aspect-[9/16] h-[min(76svh,660px)] cursor-grab touch-none select-none active:cursor-grabbing max-md:h-auto max-md:w-full max-md:max-w-[340px]">
+            className="drop-card relative aspect-[9/16] h-[min(64svh,540px)] cursor-grab touch-none select-none active:cursor-grabbing max-md:h-auto max-md:w-full max-md:max-w-[250px]">
             <div className="drop-frame absolute inset-0 overflow-hidden">
               <video ref={video} src="/drop/winter-podium.mp4" poster="/drop/winter-podium.webp" muted loop playsInline preload="metadata"
                 className="drop-video absolute inset-0 size-full object-cover" />
@@ -171,7 +176,7 @@ export function Drop({ t, locale, telegram }: { t: T; locale: Locale; telegram: 
           <p className="drop-rise flex items-center gap-3 text-[11px] tracking-[0.35em] text-white/60 uppercase" style={{ ["--d" as string]: "0ms" }}>
             <span className="h-px w-10 bg-white/40" />{t.eyebrow} · {open ? t.open : t.locked}
           </p>
-          <h2 className="mt-6 font-display text-[clamp(3rem,8vw,7.5rem)] leading-[0.92] font-light tracking-[-0.01em]" aria-label={t.title}>
+          <h2 className="mt-6 font-display text-[clamp(3rem,7vw,6.2rem)] leading-[0.92] font-light tracking-[-0.01em]" aria-label={t.title}>
             {t.title.split(" ").map((w, wi) => (
               <span key={wi} className="-mb-[0.1em] block overflow-hidden pb-[0.16em]">
                 {[...w].map((ch, ci) => (
@@ -180,10 +185,10 @@ export function Drop({ t, locale, telegram }: { t: T; locale: Locale; telegram: 
               </span>
             ))}
           </h2>
-          <p className="drop-rise mt-8 max-w-md text-base leading-relaxed text-white/65" style={{ ["--d" as string]: "650ms" }}>{t.lead}</p>
+          <p className="drop-rise mt-6 max-w-md text-base leading-relaxed text-white/65" style={{ ["--d" as string]: "650ms" }}>{t.lead}</p>
 
           {/* Sanagich */}
-          <div className="drop-rise mt-10" style={{ ["--d" as string]: "800ms" }}>
+          <div className="drop-rise mt-8" style={{ ["--d" as string]: "800ms" }}>
             <p className="text-[11px] tracking-[0.3em] text-white/50 uppercase">{t.opens}</p>
             <div className="mt-4 flex gap-3 md:gap-5" aria-live="off">
               {(units ?? [[null, t.days], [null, t.hours], [null, t.minutes], [null, t.seconds]]).map(([v, label]) => (
@@ -198,7 +203,7 @@ export function Drop({ t, locale, telegram }: { t: T; locale: Locale; telegram: 
           </div>
 
           {/* Harakat */}
-          <div className="drop-rise mt-10 flex flex-wrap items-center gap-6" style={{ ["--d" as string]: "950ms" }}>
+          <div className="drop-rise mt-8 flex flex-wrap items-center gap-6" style={{ ["--d" as string]: "950ms" }}>
             {open ? (
               <Link href={`/${locale}/catalog?sort=new`} className="bg-white px-8 py-4 text-[11px] tracking-[0.25em] text-ink uppercase transition hover:bg-sage hover:text-white">
                 {t.shop}
