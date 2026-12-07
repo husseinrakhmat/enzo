@@ -1,4 +1,5 @@
 import { listProducts, searchProducts } from "@/features/catalog/repository";
+import { Drop } from "@/features/drop/Drop";
 import { Hero } from "@/features/home/Hero";
 import { AiStylist, Categories, ProductRail, TelegramCta } from "@/features/home/Sections";
 import { listShowcase } from "@/features/showcase/repository";
@@ -14,6 +15,7 @@ export default async function Home() {
       <Hero t={h} locale={locale} />
       <Showcase items={showcase} locale={locale}
         t={{ ...t.showcase, addToCart: t.product.addToCart, added: t.product.added, chooseSize: t.product.chooseSize }} />
+      <Drop t={t.drop} locale={locale} telegram={process.env.NEXT_PUBLIC_TELEGRAM_CHANNEL ?? "https://t.me"} />
       <ProductRail eyebrow={h.newIn.eyebrow} title={h.newIn.title} more={h.newIn.all} href={`/${locale}/catalog?sort=new`}
         items={items.slice(0, 8)} locale={locale} saleLabel={t.product.sale} />
       <Categories t={h.categories} nav={t.nav} locale={locale} />
