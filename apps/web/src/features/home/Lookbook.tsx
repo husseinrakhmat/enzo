@@ -299,7 +299,7 @@ function Expanded({ items, at, from, t, s, addToCart, added, locale, onStep, onJ
                 <span className="relative flex items-center gap-3">{cur.ok ? <>✓ {added}</> : <><Bag />{addToCart}</>}</span>
                 <span className="relative tabular-nums opacity-80">{formatMoney(p.price, locale)}</span>
               </button>
-              <Link href={`/${locale}/p/${p.slug}`} className="self-start border-b border-ink/40 pb-1 text-[11px] tracking-[0.22em] uppercase hover:border-ink">{s.product} ↗</Link>
+              <div className="flex flex-wrap gap-6"><Link href={`/${locale}/p/${p.slug}`} className="self-start border-b border-ink/40 pb-1 text-[11px] tracking-[0.22em] uppercase hover:border-ink">{s.product} ↗</Link><Link href={`/${locale}/looks`} className="self-start border-b border-ink/40 pb-1 text-[11px] tracking-[0.22em] uppercase hover:border-ink">Showroom ↗</Link></div>
             </div>
           </div>
 

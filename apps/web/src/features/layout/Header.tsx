@@ -30,6 +30,7 @@ export async function Header() {
           <Link href={L("/catalog?gender=women")} className={navLink}>{t.nav.women}</Link>
           <Link href={L("/catalog?gender=kids")} className={navLink}>{t.nav.kids}</Link>
           <Link href={L("/catalog?category=accessories")} className={navLink}>{t.nav.accessories}</Link>
+          <Link href={L("/looks")} className={navLink}>Showroom</Link>
         </nav>
         <Link href={L("")} className="col-start-2 font-logo text-[2.1rem] font-medium leading-none tracking-[0.28em] transition-[letter-spacing] duration-700 hover:tracking-[0.34em]">ENZO</Link>
         <AccountNav locale={locale} t={{ search: t.nav.search, login: t.nav.login, wishlist: t.nav.wishlist, cart: t.nav.cart, profile: t.nav.profile }} />
