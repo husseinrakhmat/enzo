@@ -5,6 +5,7 @@ import { toCyrl } from "./translit";
 export const COMPANY = {
   phone: "+998 93 242 34 40",
   telegram: "rakhmat_off",
+  telegram2: "UM_husseyn",
   instagram: "rahmatovhusein",
   email: "rahmatovhussein@gmail.com",
   hours: "09:00–21:00",
