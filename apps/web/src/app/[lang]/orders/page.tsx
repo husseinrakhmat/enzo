@@ -3,13 +3,27 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { formatMoney, type Locale, type Messages } from "@enzo/core/i18n";
 import { LiveRefresh } from "@/features/delivery/LiveRefresh";
+import { daysLeft } from "@/features/returns/window";
 import { OrderSuccess, type ServerOrder } from "@/features/orders/OrderSuccess";
 import { hasSupabase } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
 import { getDictionary, getLocale } from "@/i18n";
 
-type Order = { id: string; status: string; total: number; created_at: string; payment_method: string; deliveries: { status: string } | null; order_items: { title: string; size: string | null; quantity: number }[] };
+type Order = { id: string; status: string; total: number; created_at: string; updated_at: string; payment_method: string; deliveries: { status: string; updated_at: string } | null; returns: { status: string }[]; order_items: { title: string; size: string | null; quantity: number }[] };
 const STAGE: Record<string, number> = { shipped: 2, picked_up: 2, on_the_way: 2, delivered: 3 };
+
+function ReturnLink({ x, t, locale }: { x: Order; t: Messages; locale: Locale }) {
+  const cur = (x.returns ?? []).find((r) => r.status !== "rejected");
+  if (cur) return <Link href={`/${locale}/returns`} className={`ord-chip rt-chip is-${cur.status}`}>{t.ret.status[cur.status as keyof typeof t.ret.status]}</Link>;
+  const left = daysLeft(x);
+  if (!left) return null;
+  return (
+    <span className="flex flex-wrap items-center gap-3">
+      <Link href={`/${locale}/returns?order=${x.id}`} className="rt-link">{t.ret.cta}<i aria-hidden>→</i></Link>
+      <span className="text-xs text-ink-soft">{t.ret.left.replace("{n}", String(left))}</span>
+    </span>
+  );
+}
 
 function List({ orders, t, locale, title }: { orders: Order[]; t: Messages; locale: Locale; title: string }) {
   const o = t.orders;
@@ -42,7 +56,10 @@ function List({ orders, t, locale, title }: { orders: Order[]; t: Messages; loca
               <ul className="mt-4 flex flex-wrap gap-2 text-xs text-ink-soft">
                 {x.order_items.map((i, j) => <li key={j} className="bag-pay">{i.title}{i.size ? ` · ${i.size}` : ""} × {i.quantity}</li>)}
               </ul>
-              <p className="mt-4 text-right font-display text-2xl tabular-nums">{formatMoney(x.total, locale)}</p>
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                <ReturnLink x={x} t={t} locale={locale} />
+                <p className="ml-auto font-display text-2xl tabular-nums">{formatMoney(x.total, locale)}</p>
+              </div>
               {x.status === "pending" && x.payment_method === "uzum" && <p className="mt-1 text-xs text-ink-soft">{o.uzumHint} {x.id}</p>}
             </li>
           );
@@ -61,7 +78,7 @@ async function Orders({ searchParams }: { searchParams: Promise<Record<string, s
     const { data: claims } = await supabase.auth.getClaims();
     if (!claims) redirect(`/${locale}/login`);
     const { data } = await supabase.from("orders")
-      .select("id, status, total, created_at, payment_method, deliveries(status), order_items(title, size, quantity)")
+      .select("id, status, total, created_at, updated_at, payment_method, deliveries(status, updated_at), returns(status), order_items(title, size, quantity)")
       .order("created_at", { ascending: false }).limit(50);
     orders = (data ?? []) as unknown as Order[];
   }
@@ -70,7 +87,7 @@ async function Orders({ searchParams }: { searchParams: Promise<Record<string, s
   const rest = success ? orders.filter((x) => x.id !== success) : orders;
   return (
     <>
-      {hasSupabase && <LiveRefresh tables={["orders", "deliveries"]} />}
+      {hasSupabase && <LiveRefresh tables={["orders", "deliveries", "returns"]} />}
       {success && <OrderSuccess id={success} locale={locale} t={t.orders} tc={t.checkout} regions={t.regions} server={server} />}
       {(!success || rest.length > 0) && <List orders={rest} t={t} locale={locale} title={success ? t.orders.history : t.orders.title} />}
     </>

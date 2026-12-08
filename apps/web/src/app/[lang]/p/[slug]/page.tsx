@@ -7,6 +7,7 @@ import { getProduct } from "@/features/catalog/repository";
 import { CATS, reviewsFor } from "@/features/shop/data";
 import { ProductView } from "@/features/shop/ProductView";
 import { getShop } from "@/features/shop/repository";
+import { getReviews } from "@/features/reviews/repository";
 import { getDictionary, getLocale } from "@/i18n";
 
 async function Product({ params }: { params: Promise<{ slug: string }> }) {
@@ -18,8 +19,9 @@ async function Product({ params }: { params: Promise<{ slug: string }> }) {
     // O'xshashlar: avval shu kategoriya, keyin boshqa kategoriyalardan mos tushadiganlar
     const related = [...shop.filter((i) => i.slug !== slug && i.cat === item.cat), ...shop.filter((i) => i.cat !== item.cat && i.cat !== "acc")].slice(0, 8);
     const s = t.shop;
+    const real = await getReviews(slug);
     return (
-      <ProductView item={item} related={related} reviews={reviewsFor(locale)} t={s} tp={t.product} locale={locale}
+      <ProductView item={item} related={related} reviews={reviewsFor(locale)} real={real} rv={t.rv} t={s} tp={t.product} locale={locale}
         catName={s.cats.split("|")[CATS.indexOf(item.cat) + 1]} cardT={{ new: s.new, hit: s.hit, sale: t.product.sale, added: s.added, turn: s.turn, wish: s.wish }} />
     );
   }

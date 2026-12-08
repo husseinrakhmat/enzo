@@ -7,6 +7,8 @@ import { cart } from "@/features/cart/store";
 import type { ShopItem } from "./data";
 import { ShopCard, Stars, type CardT } from "./ShopCard";
 import { flyToCart, useWish, wish } from "./wish";
+import { ReviewForm } from "@/features/reviews/ReviewForm";
+import type { RealReview } from "@/features/reviews/repository";
 
 type T = Messages["shop"];
 type Review = { name: string; stars: number; months: number; title: string; text: string };
@@ -96,21 +98,51 @@ function SizeGuide({ t, onClose }: { t: T; onClose: () => void }) {
   );
 }
 
-function Reviews({ item, reviews, t }: { item: ShopItem; reviews: Review[]; t: T }) {
-  const [sort, setSort] = useState<"new" | "top">("new");
-  const [n, setN] = useState(2);
-  const r = item.rating;
-  // Taqsimot o'rtacha bahoga mos keladi
-  const dist = [Math.round((r - 4) * 100), Math.round((5 - r) * 70), 4, 2, 1].map((x) => Math.max(1, x));
-  const sum = dist.reduce((a, b) => a + b, 0);
-  const list = [...reviews].sort((a, b) => (sort === "new" ? a.months - b.months : b.stars - a.stars));
+type Row = { key: string; name: string; stars: number; ago: number; when: string; title: string; text: string; photos: string[]; verified: boolean; size: string | null; fit: number | null };
+
+/** Rasmni kattalashtirish: ←/→ va Esc, fon bosilsa yopiladi */
+function Lightbox({ list, at, onClose }: { list: string[]; at: number; onClose: () => void }) {
+  const [i, setI] = useState(at);
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); if (e.key === "ArrowRight") setI((x) => (x + 1) % list.length); if (e.key === "ArrowLeft") setI((x) => (x - 1 + list.length) % list.length); };
+    addEventListener("keydown", k);
+    return () => removeEventListener("keydown", k);
+  }, [list.length, onClose]);
+  return (
+    <div className="rv-lb" role="dialog" aria-modal onClick={onClose}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img key={list[i]} src={list[i]} alt="" onClick={(e) => e.stopPropagation()} />
+      {list.length > 1 && <p className="rv-lb-n tabular-nums">{i + 1} / {list.length}</p>}
+    </div>
+  );
+}
+
+function Reviews({ item, reviews, real, t, rv, locale }: { item: ShopItem; reviews: Review[]; real: RealReview[]; t: T; rv: Messages["rv"]; locale: Locale }) {
+  const [sort, setSort] = useState<"new" | "top" | "photo">("new");
+  const [n, setN] = useState(3);
+  const [lb, setLb] = useState<{ list: string[]; at: number } | null>(null);
+  const fits = rv.fits.split("|");
+  const rows: Row[] = [
+    ...real.map((r, i) => ({ key: r.id, name: r.name, stars: r.stars, ago: i / 1000, // bazadan yangisi birinchi keladi
+      when: new Date(r.date).toLocaleDateString(locale, { day: "numeric", month: "long" }), title: r.title, text: r.text, photos: r.photos, verified: r.verified, size: r.size, fit: r.fit })),
+    ...reviews.map((v) => ({ key: v.name, name: v.name, stars: v.stars, ago: v.months * 30, when: fill(t.ago, { n: v.months }), title: v.title, text: v.text, photos: [], verified: true, size: null, fit: null })),
+  ];
+  // Umumiy baho: namunaviy statistika + haqiqiy sharhlar
+  const count = item.reviews + real.length;
+  const r = count ? (item.rating * item.reviews + real.reduce((a, x) => a + x.stars, 0)) / count : 0;
+  const base = [Math.round((item.rating - 4) * 100), Math.round((5 - item.rating) * 70), 4, 2, 1].map((x) => Math.max(1, x));
+  const bs = base.reduce((a, b) => a + b, 0);
+  const dist = base.map((d, k) => (item.reviews ? (d / bs) * item.reviews : 0) + real.filter((x) => x.stars === 5 - k).length);
+  const sum = dist.reduce((a, b) => a + b, 0) || 1;
+  const pics = real.flatMap((x) => x.photos);
+  const list = rows.filter((x) => sort !== "photo" || x.photos.length).sort((a, b) => (sort === "top" ? b.stars - a.stars : a.ago - b.ago));
   return (
     <div>
       <div className="grid items-center gap-8 border-b border-line pb-10 md:grid-cols-[260px_1px_minmax(0,1fr)] md:gap-12">
         <div className="text-center">
           <p className="font-display text-6xl font-light">{r.toFixed(1)}<span className="ml-2 font-sans text-sm text-ink-soft">{t.outOf}</span></p>
           <Stars value={r} className="mt-3 text-xl" />
-          <p className="mt-2 text-xs text-ink-soft">{fill(t.reviewsN, { n: item.reviews })}</p>
+          <p className="mt-2 text-xs text-ink-soft">{fill(t.reviewsN, { n: count })}</p>
         </div>
         <span className="hidden h-full bg-line md:block" />
         <ul className="grid gap-2.5">
@@ -122,31 +154,64 @@ function Reviews({ item, reviews, t }: { item: ShopItem; reviews: Review[]; t: T
           ))}
         </ul>
       </div>
+      <div className="mt-8"><ReviewForm slug={item.slug} sizes={item.variants.map((v) => v.size).filter((x): x is string => !!x)} t={rv} locale={locale} /></div>
+      {pics.length > 0 && (
+        <div className="mt-10">
+          <p className="eyebrow text-ink-soft">{rv.gallery}</p>
+          <ul className="rv-strip mt-4">
+            {pics.map((u, k) => (
+              <li key={u} style={{ ["--k" as string]: k }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <button type="button" onClick={() => setLb({ list: pics, at: k })}><img src={u} alt="" loading="lazy" /></button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
-        <div><h3 className="font-display text-2xl">{t.list}</h3><p className="mt-1 text-xs text-ink-soft">{fill(t.showing, { n: item.reviews, k: Math.min(n, list.length) })}</p></div>
-        <div className="flex gap-2">{(["new", "top"] as const).map((s) => <button key={s} type="button" onClick={() => setSort(s)} className={`shop-chip ${sort === s ? "is-on" : ""}`}>{s === "new" ? t.newest : t.top}</button>)}</div>
+        <div><h3 className="font-display text-2xl">{t.list}</h3><p className="mt-1 text-xs text-ink-soft">{fill(t.showing, { n: count, k: Math.min(n, list.length) })}</p></div>
+        <div className="flex gap-2">
+          {(["new", "top", "photo"] as const).filter((s) => s !== "photo" || pics.length).map((s) => (
+            <button key={s} type="button" onClick={() => setSort(s)} className={`shop-chip ${sort === s ? "is-on" : ""}`}>{s === "new" ? t.newest : s === "top" ? t.top : rv.withPhotos}</button>
+          ))}
+        </div>
       </div>
       <ul className="mt-6 grid gap-4">
         {list.slice(0, n).map((v, k) => (
-          <li key={v.name} className="pdp-review" style={{ ["--k" as string]: k }}>
+          <li key={v.key} className="pdp-review" style={{ ["--k" as string]: k }}>
             <div className="flex items-center gap-4">
               <span className="pdp-avatar" style={{ ["--h" as string]: (v.name.charCodeAt(0) * 37) % 360 }}>{v.name.split(" ").map((x) => x[0]).join("")}</span>
-              <div><p className="text-sm font-medium">{v.name}</p><p className="text-[11px] text-sage">✓ {t.verified}</p></div>
-              <span className="ml-auto text-xs text-ink-soft">{fill(t.ago, { n: v.months })}</span>
+              <div><p className="text-sm font-medium">{v.name}</p>{v.verified && <p className="text-[11px] text-sage">✓ {t.verified}</p>}</div>
+              <span className="ml-auto text-xs text-ink-soft">{v.when}</span>
             </div>
-            <p className="mt-4 font-medium">{v.title}</p>
-            <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{v.text}</p>
-            <p className="mt-3 flex items-center gap-2 text-xs"><Stars value={v.stars} />{v.stars.toFixed(1)}</p>
+            {v.title && <p className="mt-4 font-medium">{v.title}</p>}
+            <p className="mt-1.5 text-sm leading-relaxed whitespace-pre-line text-ink-soft">{v.text}</p>
+            {v.photos.length > 0 && (
+              <ul className="rv-pics mt-4">
+                {v.photos.map((u, i) => (
+                  <li key={u} style={{ ["--i" as string]: i }}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <button type="button" onClick={() => setLb({ list: v.photos, at: i })}><img src={u} alt="" loading="lazy" /></button>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <p className="mt-3 flex flex-wrap items-center gap-2 text-xs"><Stars value={v.stars} />{v.stars.toFixed(1)}
+              {v.size && <span className="rv-tag">{fill(rv.took, { s: v.size })}</span>}
+              {v.fit != null && <span className="rv-tag">{fits[v.fit + 1]}</span>}
+            </p>
           </li>
         ))}
       </ul>
       {n < list.length && <button type="button" onClick={() => setN(list.length)} className="shop-btn mt-6">{t.more}</button>}
+      {lb && <Lightbox list={lb.list} at={lb.at} onClose={() => setLb(null)} />}
     </div>
   );
 }
 
-export function ProductView({ item, related, reviews, t, tp, cardT, locale, catName }: { item: ShopItem; related: ShopItem[]; reviews: Review[]; t: T; tp: Messages["product"]; cardT: CardT; locale: Locale; catName: string }) {
+export function ProductView({ item, related, reviews, real, rv, t, tp, cardT, locale, catName }: { item: ShopItem; related: ShopItem[]; reviews: Review[]; real: RealReview[]; rv: Messages["rv"]; t: T; tp: Messages["product"]; cardT: CardT; locale: Locale; catName: string }) {
   const router = useRouter();
+  const avg = item.reviews + real.length ? (item.rating * item.reviews + real.reduce((a, x) => a + x.stars, 0)) / (item.reviews + real.length) : 0;
   const liked = useWish().includes(item.slug);
   const [size, setSize] = useState<string | null>(item.variants.length === 1 ? item.variants[0].id : null);
   const [qty, setQty] = useState(1);
@@ -177,7 +242,7 @@ export function ProductView({ item, related, reviews, t, tp, cardT, locale, catN
     then?.();
   };
   const share = async () => { await navigator.clipboard?.writeText(location.href); setCopied(true); setTimeout(() => setCopied(false), 1600); };
-  const tabNames = [t.desc, t.info, `${t.reviews} (${item.reviews})`];
+  const tabNames = [t.desc, t.info, `${t.reviews} (${item.reviews + real.length})`];
 
   return (
     <main className="pdp mx-auto w-full max-w-[1360px] px-4 pt-6 pb-24 md:px-8">
@@ -197,7 +262,7 @@ export function ProductView({ item, related, reviews, t, tp, cardT, locale, catN
             {item.title.split(" ").map((w, k) => <span key={k} className="shop-mask"><span style={{ ["--d" as string]: 1 + k }}>{w}</span></span>)}
           </h1>
           <button type="button" onClick={() => { setTab(2); tabs.current?.scrollIntoView({ behavior: "smooth", block: "center" }); }} className="pdp-in mt-4 flex items-center gap-2 text-xs text-ink-soft hover:text-ink" style={{ ["--k" as string]: 2 }}>
-            <Stars value={item.rating} className="text-sm" />{item.rating} · {fill(t.reviewsN, { n: item.reviews })}
+            <Stars value={avg} className="text-sm" />{avg.toFixed(1)} · {fill(t.reviewsN, { n: item.reviews + real.length })}
           </button>
           <p className="pdp-in mt-6 flex items-baseline gap-3" style={{ ["--k" as string]: 3 }}>
             <span className={`whitespace-nowrap text-2xl tabular-nums md:text-3xl ${off ? "text-danger" : ""}`}>{formatMoney(item.price * qty, locale)}</span>
@@ -281,7 +346,7 @@ export function ProductView({ item, related, reviews, t, tp, cardT, locale, catN
               </tbody>
             </table>
           )}
-          {tab === 2 && <Reviews item={item} reviews={reviews} t={t} />}
+          {tab === 2 && <Reviews item={item} reviews={reviews} real={real} t={t} rv={rv} locale={locale} />}
         </div>
       </section>
 

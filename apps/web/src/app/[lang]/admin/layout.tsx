@@ -10,7 +10,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
   const locale = await getLocale();
   const t = adminT(locale);
   const base = `/${locale}/admin`;
-  const nav = [["", t.nav.home], ["/orders", t.nav.orders], ["/products", t.nav.products], ["/promotions", t.nav.promotions], ["/couriers", t.nav.couriers]] as const;
+  const nav = [["", t.nav.home], ["/orders", t.nav.orders], ["/products", t.nav.products], ["/promotions", t.nav.promotions], ["/couriers", t.nav.couriers], ["/returns", t.nav.returns]] as const;
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-8">
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
