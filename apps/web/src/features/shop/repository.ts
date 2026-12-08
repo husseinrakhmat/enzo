@@ -45,7 +45,7 @@ function fromDb(r: Row, locale: Locale, now: number): ShopItem | null {
     badge: now - Date.parse(r.created_at) < NEW_DAYS * 864e5 ? "new" : null,
     price: r.base_price, compare: r.compare_at_price,
     image: cat === "acc" ? pick(r, "cutout") ?? front : front,
-    back: pick(r, "back"), body: pick(r, "on_model"),
+    back: pick(r, "back"), body: pick(r, "on_model"), cutout: pick(r, "cutout"),
     variants: sortSizes(r.variants), rating: 0, reviews: 0, sku: r.variants[0]?.sku ?? r.slug,
   };
 }
@@ -76,6 +76,7 @@ export async function getShop(locale: Locale): Promise<ShopItem[]> {
     return {
       ...i, price: p.base_price, compare: p.compare_at_price, variants: variants.length ? variants : i.variants,
       image: front ?? i.image, back: uploaded(pick(p, "back")) ?? i.back, body: uploaded(pick(p, "on_model")) ?? i.body,
+      cutout: uploaded(pick(p, "cutout")) ?? i.cutout,
     };
   });
   return [...added, ...merged];

@@ -12,6 +12,7 @@ export type ShopItem = {
   cat: Cat; gender: "men" | "women" | null; badge: "new" | "hit" | null;
   price: number; compare: number | null;
   image: string; back: string | null; body: string | null;
+  cutout: string | null; // fonsiz surat — maneken uchun
   variants: { id: string; size: string | null; stock: number }[];
   rating: number; reviews: number; sku: string;
 };
@@ -85,13 +86,13 @@ export function buildShop(locale: Locale): ShopItem[] {
       return {
         slug: p.slug, title: p.title[li], description: p.description[li], material: p.material[li], color: p.color[li],
         price: p.price, image: acc ? p.image.replace(/\.webp$/, "-cut.webp") : p.image,
-        back: acc ? null : p.image.replace(/\.webp$/, "-back.webp"), body: p.body ?? null,
+        back: acc ? null : p.image.replace(/\.webp$/, "-back.webp"), body: p.body ?? null, cutout: p.image.replace(/\.webp$/, "-cut.webp"),
         variants: vars(p.slug, [...p.sizes]), ...base(p.slug, cat),
       } satisfies ShopItem;
     }),
     ...bottoms.map((p) => ({
       slug: p.slug, title: p.title[li], description: p.description[li], material: p.material[li], color: p.color[li],
-      price: p.price, image: p.image, back: null, body: null, variants: vars(p.slug, p.sizes), ...base(p.slug, "bottoms"),
+      price: p.price, image: p.image, back: null, body: null, cutout: p.image.replace(/\.webp$/, "-cut.webp"), variants: vars(p.slug, p.sizes), ...base(p.slug, "bottoms"),
     } satisfies ShopItem)),
   ];
 }

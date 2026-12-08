@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { formatMoney, type Locale, type Messages } from "@enzo/core/i18n";
+import { LookBuilder } from "@/features/looks/LookBuilder";
 import { CATS, SIZES, type Cat, type ShopItem } from "./data";
 import { ShopCard } from "./ShopCard";
 
@@ -64,7 +65,7 @@ function Group({ title, children, open: o = true }: { title: string; children: R
   );
 }
 
-export function Catalog({ items, t, saleLabel, locale, init }: { items: ShopItem[]; t: T; saleLabel: string; locale: Locale; init: { cat: Cat | null; gender: "men" | "women" | null; q?: string } }) {
+export function Catalog({ items, t, tl, tm, saleLabel, locale, init }: { items: ShopItem[]; t: T; tl: Messages["look"]; tm: Messages["mannequin"]; saleLabel: string; locale: Locale; init: { cat: Cat | null; gender: "men" | "women" | null; q?: string } }) {
   const top = Math.ceil(Math.max(...items.map((i) => i.price)) / 100000) * 100000;
   const [f, setF] = useState<F>({ cat: init.cat, gender: init.gender, sizes: [], colors: [], max: top, sort: 0 });
   const [sheet, setSheet] = useState(false);
@@ -84,6 +85,18 @@ export function Catalog({ items, t, saleLabel, locale, init }: { items: ShopItem
     if (f.sort === 3) return [...r].sort((a, b) => b.price - a.price);
     return [...r].sort((a, b) => b.reviews * b.rating - a.reviews * a.rating);
   }, [items, f, init.q]);
+
+  // AI obraz: tanlanganlar oldinda, qolganlari xiralashadi
+  const [look, setLook] = useState<string[] | null>(null);
+  const shown = useMemo(() => {
+    if (!look) return list;
+    const by = new Map(items.map((i) => [i.slug, i]));
+    return [...look.map((s) => by.get(s)).filter((x): x is ShopItem => !!x), ...items.filter((i) => !look.includes(i.slug))];
+  }, [look, list, items]);
+  const onLook = (slugs: string[] | null) => {
+    transition(() => setLook(slugs));
+    if (slugs) document.getElementById("shop-grid")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   const set = (p: Partial<F>) => transition(() => setF((x) => ({ ...x, ...p })));
   const toggle = (k: "sizes" | "colors", v: string) => set({ [k]: f[k].includes(v) ? f[k].filter((x) => x !== v) : [...f[k], v] });
@@ -201,11 +214,13 @@ export function Catalog({ items, t, saleLabel, locale, init }: { items: ShopItem
             </div>
           </div>
 
-          {list.length ? (
-            <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:gap-x-6 xl:grid-cols-3">
-              {list.map((p, k) => (
+          {shown.length ? (
+            <div id="shop-grid" className="grid scroll-mt-28 grid-cols-2 gap-x-4 gap-y-10 md:gap-x-6 xl:grid-cols-3">
+              {shown.map((p, k) => (
                 <div key={p.slug} data-reveal="card" style={{ viewTransitionName: `c-${p.slug}`, ["--d" as string]: (k % 3) * 90 }}>
-                  <ShopCard item={p} locale={locale} i={k} t={{ new: t.new, hit: t.hit, sale: saleLabel, added: t.added, turn: t.turn, wish: t.wish }} />
+                  <div className={`transition duration-500 ${look && !look.includes(p.slug) ? "opacity-25 grayscale" : ""}`}>
+                    <ShopCard item={p} locale={locale} i={k} t={{ new: t.new, hit: t.hit, sale: saleLabel, added: t.added, turn: t.turn, wish: t.wish }} />
+                  </div>
                 </div>
               ))}
             </div>
@@ -246,6 +261,7 @@ export function Catalog({ items, t, saleLabel, locale, init }: { items: ShopItem
           <button type="button" onClick={() => setSheet(false)} className="shop-btn is-fill mt-6 w-full justify-center">{t.show} · {list.length}</button>
         </div>
       </div>
+      <LookBuilder items={items} locale={locale} t={tl} tm={tm} gender={f.gender} onLook={onLook} />
     </main>
   );
 }
