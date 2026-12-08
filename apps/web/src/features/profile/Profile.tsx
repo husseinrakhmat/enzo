@@ -5,6 +5,7 @@ import { formatMoney, type Locale, type Messages } from "@enzo/core/i18n";
 import { Odometer } from "@/features/cart/Odometer";
 import { useWish } from "@/features/shop/wish";
 import { updateProfileAction } from "./actions";
+import { FIT_KEY, SIZES, sizeOf, type Fit } from "./fit";
 
 /*
   Profil — "shaxsiy atelye":
@@ -21,21 +22,14 @@ export type ProfileData = {
 };
 type T = Messages["profile"];
 type ShopLite = { slug: string; title: string; image: string; price: number };
-type Fit = { h: number; c: number; w: number; p: number; f: number };
 
-const FIT_KEY = "enzo:fit:v1", ME_KEY = "enzo:me:v1";
-const SIZES = ["XS", "S", "M", "L", "XL"];
+const ME_KEY = "enzo:me:v1";
 const TAPE = [50, 130];
 const STAGE: Record<string, number> = { shipped: 2, picked_up: 2, on_the_way: 2, delivered: 3 };
 const v = (o: Record<string, string | number>) => o as CSSProperties;
 // server va brauzer ICU farqi gidratatsiyani buzmasligi uchun sanani qo'lda formatlaymiz (Toshkent, UTC+5)
 const ymd = (iso: string) => { const d = new Date(new Date(iso).getTime() + 5 * 3600e3); return [d.getUTCDate(), d.getUTCMonth() + 1, d.getUTCFullYear()].map((n) => String(n).padStart(2, "0")); };
 
-function sizeOf(f: Fit) {
-  const at = (x: number, lim: number[]) => { const i = lim.findIndex((l) => x <= l); return i < 0 ? 4 : i; };
-  const base = Math.max(at(f.c, [84, 90, 96, 102]), at(f.w, [66, 72, 78, 84]), at(f.p, [88, 94, 100, 106]));
-  return SIZES[Math.min(4, Math.max(0, base + (f.f === 2 ? 1 : 0)))];
-}
 
 /** ekranga kirganini bir marta bildiradi */
 function useSeen<E extends Element>() {
