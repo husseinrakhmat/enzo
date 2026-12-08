@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getMessages, isLocale, locales } from "@enzo/core/i18n";
 import { Intro } from "@/components/motion/Intro";
 import { MotionRoot } from "@/components/motion/MotionRoot";
+import { RememberGuard } from "@/features/auth/remember";
 import { Footer } from "@/features/layout/Footer";
 import { Header } from "@/features/layout/Header";
 import "../globals.css";
@@ -43,6 +44,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         {children}
         <Footer />
         <MotionRoot />
+        <RememberGuard />
       </body>
     </html>
   );
