@@ -25,7 +25,7 @@ function Rail({ items, locale }: { items: ShopItem[]; locale: Locale }) {
     <div ref={rail} className="rail" onPointerMove={(e) => {
       const r = rail.current!.getBoundingClientRect();
       rail.current!.style.setProperty("--rx", ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
-    }} onPointerLeave={() => rail.current!.style.setProperty("--rx", "0")}>
+    }} onPointerLeave={() => rail.current?.style.setProperty("--rx", "0")}>
       <span className="rail-bar" aria-hidden />
       <div className="rail-row">
         {hang.map((g, k) => (

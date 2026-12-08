@@ -7,6 +7,7 @@ import { Odometer } from "@/features/cart/Odometer";
 import { Steps } from "@/features/cart/Steps";
 import { cart, useCart } from "@/features/cart/store";
 import { placeOrderAction, type PlaceOrderInput } from "./actions";
+import { saveLastOrder } from "./lastOrder";
 
 const methods = ["cash", "card_terminal", "click", "payme", "uzum"] as const;
 const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k]));
@@ -78,7 +79,9 @@ export function CheckoutForm({ t, tCart, tLogin, regions, locale, zones }: { t: 
         promo: String(fd.get("promo") ?? ""),
         locale,
       });
-      if (res.ok) { cart.clear(); if (res.payUrl) window.location.assign(res.payUrl); else router.push(`/${locale}/orders?success=${res.orderId}`); }
+      if (res.ok) {
+        saveLastOrder({ id: res.orderId, items: lines.map((l) => ({ title: l.title, size: l.size, quantity: l.quantity, price: l.price, image: l.image })), total: subtotal + fee, fee, payment, address: { region: String(fd.get("region")), city: String(fd.get("city")), line1: String(fd.get("line1")), phone: String(fd.get("phone")) }, at: Date.now() });
+        cart.clear(); if (res.payUrl) window.location.assign(res.payUrl); else router.push(`/${locale}/orders?success=${res.orderId}`); }
       else setError((x) => ({ e: res.error, n: (x?.n ?? 0) + 1 }));
     });
   }

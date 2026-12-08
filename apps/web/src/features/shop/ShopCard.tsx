@@ -40,7 +40,7 @@ export function ShopCard({ item, locale, t, i = 0 }: { item: ShopItem; locale: L
   return (
     <article className="shop-card" style={{ ["--i" as string]: i, ["--tone" as string]: item.hex }}>
       <div ref={card} className={`shop-tile ${item.back ? "can-turn" : ""}`} onPointerMove={tilt}
-        onPointerLeave={() => { card.current!.style.setProperty("--px", "0"); card.current!.style.setProperty("--py", "0"); }}>
+        onPointerLeave={() => { card.current?.style.setProperty("--px", "0"); card.current?.style.setProperty("--py", "0"); }}>
         <Link href={href} className="shop-turn" aria-label={item.title}>
           <span className="shop-side">
             {/* eslint-disable-next-line @next/next/no-img-element */}
