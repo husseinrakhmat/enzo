@@ -18,9 +18,10 @@ export const wish = {
 };
 export const useWish = () => useSyncExternalStore((cb) => { subs.add(cb); return () => subs.delete(cb); }, read, () => EMPTY);
 
-// Surat savat belgisiga "uchib" boradi
-export function flyToCart(from: Element | null) {
-  const to = document.querySelector('header a[href$="/cart"]');
+// Surat savat (yoki boshqa) belgisiga "uchib" boradi
+export const flyToCart = (from: Element | null) => flyTo(from, 'header a[href$="/cart"]');
+export function flyTo(from: Element | null, target: string) {
+  const to = document.querySelector(target);
   if (!from || !to || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
   const ghost = (from.cloneNode(true) as HTMLElement);
