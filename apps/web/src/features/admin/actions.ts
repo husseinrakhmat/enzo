@@ -20,7 +20,11 @@ export async function setOrderStatus(f: FormData) {
 export async function assignCourier(f: FormData) {
   const db = await requireAdmin();
   const courier = f.get("courier") ? id.parse(f.get("courier")) : null;
-  fail((await db.from("deliveries").upsert({ order_id: id.parse(f.get("id")), courier_id: courier }, { onConflict: "order_id" })).error);
+  const order = id.parse(f.get("id"));
+  // upsert order_id ni ham yangilaydi — bunga ruxsat yo'q; avval yangilaymiz, qator bo'lmasa qo'shamiz
+  const { data, error } = await db.from("deliveries").update({ courier_id: courier }).eq("order_id", order).select("id");
+  fail(error);
+  if (!data?.length && courier) fail((await db.from("deliveries").insert({ order_id: order, courier_id: courier })).error);
   done();
 }
 

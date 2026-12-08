@@ -128,7 +128,7 @@ function AtelierCard({ name, no, since, size, fit, t }: { name: string; no: stri
 
 function Sec({ n, label, children, className = "" }: { n: number; label: string; children: ReactNode; className?: string }) {
   return (
-    <section data-reveal="unfold" className={`pf-sec ${className}`}>
+    <section data-reveal="unfold" className={`pf-sec ${className}`} suppressHydrationWarning>
       <p className="pf-label"><span>{String(n).padStart(2, "0")}.</span>{label}</p>
       {children}
     </section>
