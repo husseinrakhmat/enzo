@@ -21,6 +21,12 @@ export function readBody(): Body | null {
     return { ...m, ...(f ? { h: f.h, c: f.c, w: f.w, p: f.p } : DEFAULTS[m.g][m.a]) };
   } catch { return null; }
 }
+/** Faqat jins/yosh (profil bo'limi uchun) */
+export function readKind(): { g: Gender; a: Age } {
+  try { const m = JSON.parse(localStorage.getItem(KEY) ?? "null"); if (m?.g && m?.a) return { g: m.g, a: m.a }; } catch {}
+  return { g: "f", a: "adult" };
+}
+export function saveKind(g: Gender, a: Age) { try { localStorage.setItem(KEY, JSON.stringify({ g, a })); } catch {} }
 export function saveBody(b: Body) {
   try {
     localStorage.setItem(KEY, JSON.stringify({ g: b.g, a: b.a }));

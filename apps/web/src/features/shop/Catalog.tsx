@@ -218,7 +218,7 @@ export function Catalog({ items, t, tl, tm, saleLabel, locale, init }: { items: 
             <div id="shop-grid" className="grid scroll-mt-28 grid-cols-2 gap-x-4 gap-y-10 md:gap-x-6 xl:grid-cols-3">
               {shown.map((p, k) => (
                 <div key={p.slug} data-reveal="card" style={{ viewTransitionName: `c-${p.slug}`, ["--d" as string]: (k % 3) * 90 }}>
-                  <div className={`transition duration-500 ${look && !look.includes(p.slug) ? "opacity-25 grayscale" : ""}`}>
+                  <div className={look ? (look.includes(p.slug) ? "lk-picked" : "lk-faded") : "lk-card"} style={{ ["--li" as string]: look?.indexOf(p.slug) ?? 0 }}>
                     <ShopCard item={p} locale={locale} i={k} t={{ new: t.new, hit: t.hit, sale: saleLabel, added: t.added, turn: t.turn, wish: t.wish }} />
                   </div>
                 </div>

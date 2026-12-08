@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { formatMoney, type Locale, type Messages } from "@enzo/core/i18n";
 import { Odometer } from "@/features/cart/Odometer";
+import { MyMannequin } from "@/features/mannequin/MyMannequin";
 import { useWish } from "@/features/shop/wish";
 import { updateProfileAction } from "./actions";
 import { FIT_KEY, SIZES, sizeOf, type Fit } from "./fit";
@@ -194,7 +195,7 @@ function Tape({ fit, set, t }: { fit: Fit; set: (f: Fit) => void; t: T }) {
   );
 }
 
-export function Profile({ data, shop, locale, t, to, tc, live }: { data: ProfileData; shop: ShopLite[]; locale: Locale; t: T; to: Messages["orders"]; tc: Messages["courier"]["status"]; live: boolean }) {
+export function Profile({ data, shop, locale, t, to, tc, tm, live }: { data: ProfileData; shop: ShopLite[]; locale: Locale; t: T; to: Messages["orders"]; tc: Messages["courier"]["status"]; tm: Messages["mannequin"]; live: boolean }) {
   const secs = t.secs.split("|");
   const stats = t.stats.split("|");
   const steps = to.journey.split("|");
@@ -226,6 +227,7 @@ export function Profile({ data, shop, locale, t, to, tc, live }: { data: Profile
   const days = sinceD && now ? Math.max(1, Math.ceil((now - sinceD.getTime()) / 864e5)) : 1;
 
   const [tagRef, tagOn] = useSeen<HTMLDivElement>();
+  const [mqRef, mqOn] = useSeen<HTMLDivElement>();
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSave("busy");
@@ -267,8 +269,14 @@ export function Profile({ data, shop, locale, t, to, tc, live }: { data: Profile
         <Tape fit={fit} set={setFit} t={t} />
       </Sec>
 
-      {/* 04 — cheklar */}
+      {/* 04 — maneken */}
       <Sec n={4} label={secs[3]}>
+        <h2 className="pf-h2">{tm.title}</h2>
+        <div ref={mqRef} className="min-h-[62svh]">{mqOn && <MyMannequin fit={fit} setFit={setFit} t={tm} locale={locale} />}</div>
+      </Sec>
+
+      {/* 05 — cheklar */}
+      <Sec n={5} label={secs[4]}>
         <div className="pf-row-head">
           <h2 className="pf-h2">{to.mine}</h2>
           <Link href={`/${locale}/orders`} className="pf-more">{t.all}<span aria-hidden>→</span></Link>
@@ -299,9 +307,9 @@ export function Profile({ data, shop, locale, t, to, tc, live }: { data: Profile
         ) : <Empty text={t.ordersEmpty} href={`/${locale}/catalog`} cta={t.shop} />}
       </Sec>
 
-      {/* 05 — sevimlilar */}
-      <Sec n={5} label={secs[4]}>
-        <h2 className="pf-h2">{secs[4]}</h2>
+      {/* 06 — sevimlilar */}
+      <Sec n={6} label={secs[5]}>
+        <h2 className="pf-h2">{secs[5]}</h2>
         {wish.length ? (
           <ul className="pf-fan" style={v({ "--n": wish.length })}>
             {wish.map((i, k) => (
@@ -317,8 +325,8 @@ export function Profile({ data, shop, locale, t, to, tc, live }: { data: Profile
         ) : <Empty text={t.wishEmpty} href={`/${locale}/catalog`} cta={t.shop} />}
       </Sec>
 
-      {/* 06 — hisob */}
-      <Sec n={6} label={secs[5]}>
+      {/* 07 — hisob */}
+      <Sec n={7} label={secs[6]}>
         <form onSubmit={submit} className="pf-form">
           <label className="pf-field"><input value={me.name} onChange={(e) => setMe({ ...me, name: e.target.value })} placeholder=" " maxLength={80} autoComplete="name" /><span>{t.name}</span><i /></label>
           <label className="pf-field"><input value={me.phone} onChange={(e) => setMe({ ...me, phone: e.target.value })} placeholder=" " maxLength={20} inputMode="tel" autoComplete="tel" /><span>{t.phone}</span><i /></label>

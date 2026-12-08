@@ -1,10 +1,43 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { formatMoney, type Locale, type Messages } from "@enzo/core/i18n";
 import { MannequinSheet } from "@/features/mannequin/MannequinSheet";
 import type { ShopItem } from "@/features/shop/data";
+import { Letters, Spark, css, useCount, useExit } from "./fx";
 
 type Look = { name: string; items: { slug: string; reason: string }[] };
+
+function Sheet({ t, busy, err, q, setQ, ask, onClose }: { t: Messages["look"]; busy: boolean; err: string | null; q: string; setQ: (s: string) => void; ask: (s: string) => void; onClose: () => void }) {
+  const [out, close] = useExit(onClose);
+  return (
+    <div className={`lk-modal ${out ? "is-out" : ""}`} role="dialog" aria-modal aria-label={t.title}>
+      <button type="button" className="lk-veil" onClick={close} aria-label={t.close} />
+      <form onSubmit={(e) => { e.preventDefault(); ask(q); }} className={`lk-sheet ${busy ? "is-busy" : ""}`} aria-busy={busy}>
+        <span className="lk-grip" aria-hidden />
+        <div className="lk-st">
+          <p className="lk-eyebrow" style={css({ "--i": 0 })}><Spark />{t.open}</p>
+          <h2 className="font-display text-2xl" style={css({ "--i": 1 })}>{t.title}</h2>
+          <p className="mt-1 text-xs text-ink-soft" style={css({ "--i": 2 })}>{t.lead}</p>
+        </div>
+        <div className="lk-chips">
+          {t.chips.split("|").map((c, i) => (
+            <button key={c} type="button" disabled={busy} style={css({ "--i": i })} onClick={() => { setQ(c); ask(c); }} className={q === c && busy ? "is-on" : ""}>{c}</button>
+          ))}
+        </div>
+        <div className="lk-field">
+          <input value={q} onChange={(e) => setQ(e.target.value)} maxLength={300} placeholder={t.placeholder} aria-label={t.title} autoFocus />
+          <button type="submit" disabled={busy || q.trim().length < 2} aria-label={t.go} className="lk-go">
+            <svg viewBox="0 0 24 24" aria-hidden><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+          </button>
+        </div>
+        <div className="lk-status" aria-live="polite">
+          {busy && <p className="lk-busy"><span className="lk-thread" aria-hidden /><span className="lk-shimmer">{t.busy}</span></p>}
+          {err && !busy && <p className="lk-err" key={err}>{err}</p>}
+        </div>
+      </form>
+    </div>
+  );
+}
 
 /** Katalogdagi "AI obraz": mijoz vaziyatni yozadi → AI do'kondagi kiyimlardan obraz yig'adi */
 export function LookBuilder({ items, locale, t, tm, gender, onLook }: {
@@ -16,10 +49,19 @@ export function LookBuilder({ items, locale, t, tm, gender, onLook }: {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [look, setLook] = useState<Look | null>(null);
+  const [leaving, setLeaving] = useState(false);
   const [tryOn, setTryOn] = useState(false);
   const by = new Map(items.map((i) => [i.slug, i]));
   const picked = (look?.items ?? []).map((x) => by.get(x.slug)).filter((x): x is ShopItem => !!x);
   const money = (n: number) => formatMoney(n, locale);
+  const total = useCount(picked.reduce((s, i) => s + i.price, 0));
+
+  // Profildan "AI obraz yig'ish" havolasi: /catalog#ai-look
+  useEffect(() => {
+    if (location.hash !== "#ai-look") return;
+    const id = setTimeout(() => { history.replaceState(null, "", location.pathname + location.search); setOpen(true); }, 700);
+    return () => clearTimeout(id);
+  }, []);
 
   async function ask(text: string) {
     if (text.trim().length < 2 || busy) return;
@@ -32,62 +74,48 @@ export function LookBuilder({ items, locale, t, tm, gender, onLook }: {
       setLook(data); setOpen(false); onLook(data.items.map((x) => x.slug));
     } catch { setErr(t.error); } finally { setBusy(false); }
   }
-  const reset = () => { setLook(null); onLook(null); };
+  const reset = () => {
+    setLeaving(true);
+    setTimeout(() => { setLook(null); setLeaving(false); onLook(null); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 420);
+  };
 
   return (
     <>
       {!look && !open && (
-        <button type="button" onClick={() => setOpen(true)}
-          className="fixed bottom-5 left-1/2 z-40 flex -translate-x-1/2 items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm text-ivory shadow-lg transition hover:scale-[1.03]">
-          <span aria-hidden>✦</span>{t.open}
+        <button type="button" onClick={() => setOpen(true)} className="lk-fab">
+          <span className="lk-fab-in"><Spark />{t.open}</span>
         </button>
       )}
 
-      {open && (
-        <div className="fixed inset-0 z-50 grid place-items-end" role="dialog" aria-modal aria-label={t.title}>
-          <button type="button" className="absolute inset-0 bg-ink/30" onClick={() => setOpen(false)} aria-label={t.close} />
-          <form onSubmit={(e) => { e.preventDefault(); void ask(q); }} className="relative mx-auto w-full max-w-xl rounded-t-3xl bg-ivory p-5 pb-7 shadow-2xl">
-            <span className="mx-auto mb-4 block h-1 w-10 rounded-full bg-ink/15" />
-            <h2 className="font-display text-xl">{t.title}</h2>
-            <p className="mt-1 text-xs text-ink-soft">{t.lead}</p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {t.chips.split("|").map((c) => (
-                <button key={c} type="button" disabled={busy} onClick={() => { setQ(c); void ask(c); }} className="rounded-full border border-sand bg-surface px-3 py-1.5 text-xs hover:bg-white">{c}</button>
-              ))}
-            </div>
-            <div className="mt-4 flex items-center gap-2 rounded-full border border-sand bg-white p-1.5 pl-4">
-              <input value={q} onChange={(e) => setQ(e.target.value)} maxLength={300} placeholder={t.placeholder} aria-label={t.title} className="min-w-0 flex-1 bg-transparent text-sm outline-none" autoFocus />
-              <button type="submit" disabled={busy || q.trim().length < 2} aria-label={t.go} className="grid size-9 place-items-center rounded-full bg-ink text-ivory disabled:opacity-40">{busy ? "…" : "↑"}</button>
-            </div>
-            {busy && <p className="mt-3 text-xs text-ink-soft">{t.busy}</p>}
-            {err && <p className="mt-3 text-xs text-danger">{err}</p>}
-          </form>
-        </div>
-      )}
+      {open && <Sheet t={t} busy={busy} err={err} q={q} setQ={setQ} ask={(s) => void ask(s)} onClose={() => setOpen(false)} />}
 
       {look && (
-        <div className="fixed inset-x-3 bottom-4 z-40 mx-auto max-w-2xl rounded-3xl bg-ink p-4 text-ivory shadow-2xl md:inset-x-auto md:left-1/2 md:w-[640px] md:-translate-x-1/2">
+        <div className={`lk-dock ${leaving ? "is-out" : ""}`} key={look.name}>
+          <span className="lk-dock-glow" aria-hidden />
           <div className="flex items-center gap-3">
             <div className="min-w-0 flex-1">
-              <p className="truncate font-display text-lg">{look.name}</p>
-              <p className="text-xs text-ivory/60">{t.total}: {money(picked.reduce((s, i) => s + i.price, 0))}</p>
+              <p className="lk-eyebrow lk-eyebrow-dark"><Spark />{t.open}</p>
+              <p className="truncate font-display text-lg"><Letters text={look.name} delay={200} /></p>
+              <p className="text-xs text-ivory/60">{t.total}: <span className="tabular-nums text-ivory">{money(total)}</span></p>
             </div>
-            <div className="flex -space-x-3">
-              {picked.map((i) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img key={i.slug} src={i.cutout ?? i.image} alt={i.title} title={i.title} className="size-11 rounded-full bg-ivory object-contain p-1 ring-2 ring-ink" />
+            <ul className="lk-thumbs">
+              {picked.map((i, n) => (
+                <li key={i.slug} style={css({ "--i": n, "--r": `${(n % 2 ? 1 : -1) * (4 + n * 2)}deg` })} title={i.title}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={i.cutout ?? i.image} alt={i.title} />
+                </li>
               ))}
-            </div>
-            <button type="button" onClick={reset} aria-label={t.reset} className="grid size-8 place-items-center rounded-full text-ivory/70 hover:bg-white/10">✕</button>
+            </ul>
+            <button type="button" onClick={reset} aria-label={t.reset} className="fx-x fx-x-dark"><span /></button>
           </div>
           <div className="mt-3 flex gap-2">
-            <button type="button" onClick={() => setTryOn(true)} className="flex-1 rounded-full bg-ivory px-4 py-2.5 text-sm text-ink">{t.try}</button>
-            <button type="button" onClick={() => setOpen(true)} className="rounded-full border border-ivory/30 px-4 py-2.5 text-sm">{t.again}</button>
+            <button type="button" onClick={() => setTryOn(true)} className="lk-try"><span>{t.try}</span><i aria-hidden>→</i></button>
+            <button type="button" onClick={() => setOpen(true)} className="lk-again"><Spark />{t.again}</button>
           </div>
         </div>
       )}
 
-      {tryOn && picked.length > 0 && <MannequinSheet items={picked} t={tm} locale={locale} money={money} onClose={() => setTryOn(false)} />}
+      {tryOn && picked.length > 0 && <MannequinSheet items={picked} name={look?.name} t={tm} locale={locale} money={money} onClose={() => setTryOn(false)} />}
     </>
   );
 }

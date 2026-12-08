@@ -28,7 +28,7 @@ async function Load() {
     };
   }
   const shop = (await getShop(locale)).map((i) => ({ slug: i.slug, title: i.title, image: i.image, price: i.price }));
-  return <Profile data={data} shop={shop} locale={locale} t={t.profile} to={t.orders} tc={t.courier.status} live={hasSupabase} />;
+  return <Profile data={data} shop={shop} locale={locale} t={t.profile} to={t.orders} tc={t.courier.status} tm={t.mannequin} live={hasSupabase} />;
 }
 
 export default function ProfilePage() {
