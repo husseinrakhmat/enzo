@@ -10,7 +10,7 @@ export function TopLinks({ locale, track, delivery, help }: { locale: string; tr
   return (
     <>
       {signedIn ? <Link href={`/${locale}/orders`} className={cls}>{track}</Link> : <Link href={`/${locale}/help/delivery`} className={cls}>{delivery}</Link>}
-      <Link href={`/${locale}/help`} className={cls}>{help}</Link>
+      <Link href={`/${locale}/contacts`} className={cls}>{help}</Link>
     </>
   );
 }

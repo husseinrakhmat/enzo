@@ -2515,3 +2515,19 @@ html[data-motion] [data-reveal="unfold"].is-in { transform: none; }
   .rt-item, .rt-done, .rt-qty, .rt-qty span, .rt-steps::after, .rt-steps .is-on i { animation: none !important; }
   .rt-item, .rt-check, .rt-link { transition: none; }
 }
+
+/* ===== Hisob menyusi (barcha sahifalar) ===== */
+.am { position: absolute; right: -0.5rem; top: calc(100% + 1rem); z-index: 50; display: grid; grid-template-columns: repeat(2, minmax(170px, 1fr)); gap: 1.5rem 2rem;
+  width: min(92vw, 560px); padding: 1.6rem 1.8rem; border-radius: 1.5rem; text-transform: none; letter-spacing: normal;
+  box-shadow: 0 30px 60px -30px rgb(31 42 34 / 0.45); transform-origin: top right; animation: am-in 0.45s var(--ease-expo) both; }
+@keyframes am-in { from { opacity: 0; transform: translateY(-8px) scale(0.97); } }
+.am-col { animation: ar-fade 0.5s var(--ease-expo) both; animation-delay: calc(var(--i) * 60ms + 80ms); }
+.am-col ul { margin-top: 0.6rem; display: grid; gap: 0.15rem; }
+.am-col a { display: block; padding: 0.35rem 0.6rem; margin-left: -0.6rem; border-radius: 0.6rem; font-size: 0.9rem; color: var(--color-ink); transition: background 0.25s, transform 0.35s var(--ease-expo), color 0.25s; }
+.am-col a:hover { background: var(--color-mist); transform: translateX(3px); }
+.am-col a.is-on { color: var(--color-sage-dark); background: rgb(217 225 217 / 0.6); }
+.am-out { grid-column: 1 / -1; border-top: 1px solid var(--color-line); padding-top: 1rem; }
+.am-out button { display: inline-flex; gap: 0.5rem; font-size: 0.85rem; color: var(--color-danger); transition: transform 0.35s var(--ease-expo); }
+.am-out button i { font-style: normal; transition: transform 0.35s var(--ease-expo); }
+.am-out button:hover i { transform: translateX(4px); }
+@media (prefers-reduced-motion: reduce) { .am, .am-col { animation: none; } }
