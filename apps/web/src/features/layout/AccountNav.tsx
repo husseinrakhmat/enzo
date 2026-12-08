@@ -21,7 +21,7 @@ export function AccountNav({ locale, t }: { locale: string; t: Labels }) {
       {signedIn ? (
         <>
           <Link href={L("/wishlist")} className={`${navLink} animate-rise hidden sm:flex`}><Heart /><span className="hidden lg:inline">{t.wishlist}</span></Link>
-          <Link href={L("/orders")} className={`${navLink} animate-rise`} aria-label={t.profile}><User /></Link>
+          <Link href={L("/profile")} className={`${navLink} animate-rise`} aria-label={t.profile}><User /></Link>
           <span className="animate-rise"><CartBadge href={L("/cart")} label={t.cart} /></span>
         </>
       ) : (
