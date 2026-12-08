@@ -3,13 +3,15 @@ import { showcaseSeed } from "@/features/showcase/seed";
 
 // Do'kon (katalog, mahsulot sahifasi, Showroom) uchun yagona manba.
 // Matn tartibi: [uz, uz-Cyrl, ru, en]. Narx/qoldiq Supabase ulangan bo'lsa repository.ts'da ustidan yoziladi.
+export type Gender = "men" | "women" | "kids" | null;
+export type Age = "baby" | "kids" | "teen" | "adult" | "senior";
 export type Cat = "shirts" | "knit" | "outer" | "bottoms" | "acc";
 export const CATS: Cat[] = ["shirts", "knit", "outer", "bottoms", "acc"];
 export const SIZES = ["XS", "S", "M", "L", "XL"];
 
 export type ShopItem = {
   slug: string; title: string; description: string; material: string; color: string; hex: string;
-  cat: Cat; gender: "men" | "women" | null; badge: "new" | "hit" | null;
+  cat: Cat; gender: Gender; age?: Age; badge: "new" | "hit" | null;
   price: number; compare: number | null;
   image: string; back: string | null; body: string | null;
   cutout: string | null; // fonsiz surat — maneken uchun

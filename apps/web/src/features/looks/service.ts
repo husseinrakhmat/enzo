@@ -23,7 +23,7 @@ function tidy(items: Look["items"], shop: ShopItem[]): Look["items"] {
 }
 
 export async function buildLook(query: string, shop: ShopItem[], locale: Locale, gender: "men" | "women" | null): Promise<Look> {
-  const pool = shop.filter((i) => !gender || !i.gender || i.gender === gender);
+  const pool = shop.filter((i) => i.gender !== "kids" && (!gender || !i.gender || i.gender === gender));
   if (!process.env.AI_GATEWAY_API_KEY && !process.env.VERCEL_OIDC_TOKEN) return fallback(query, pool);
   const catalog = pool.map((i) => ({ slug: i.slug, title: i.title, layer: slotOf(i.cat), color: i.color, material: i.material, gender: i.gender, price: i.price }));
   const { output } = await generateText({

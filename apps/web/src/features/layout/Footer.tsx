@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getDictionary, getLocale } from "@/i18n";
+import { PayBadges } from "./PayBadges";
 
 export async function Footer() {
   const [t, locale] = await Promise.all([getDictionary(), getLocale()]);
@@ -10,7 +11,6 @@ export async function Footer() {
     { title: f.help, links: [[f.delivery, "/help/delivery"], [f.returns, "/help/returns"], [t.nav.track, "/orders"], [f.contacts, "/contacts"]] },
     { title: f.about, links: [[f.about, "/about"], [f.privacy, "/privacy"], [f.offer, "/offer"]] },
   ];
-  const pay = ["Click", "Payme", "Uzum", "Visa", "Humo", "Uzcard", f.cash];
   return (
     <footer className="mt-auto bg-ink text-white/80">
       <div className="mx-auto grid max-w-[1400px] gap-12 px-6 py-16 md:grid-cols-[1.4fr_repeat(3,1fr)] md:px-12">
@@ -39,7 +39,7 @@ export async function Footer() {
           <p>© 2026 ENZO. {f.rights}.</p>
           <div className="flex flex-wrap items-center gap-2">
             <span className="mr-1">{f.payments}:</span>
-            {pay.map((p) => <span key={p} className="rounded-full border border-white/15 px-3 py-1 text-white/70">{p}</span>)}
+            <PayBadges cash={f.cash} />
           </div>
         </div>
       </div>

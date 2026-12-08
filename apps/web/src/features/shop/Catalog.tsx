@@ -4,12 +4,12 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { formatMoney, type Locale, type Messages } from "@enzo/core/i18n";
 import { LookBuilder } from "@/features/looks/LookBuilder";
-import { CATS, SIZES, type Cat, type ShopItem } from "./data";
+import { CATS, SIZES, type Cat, type Gender, type ShopItem } from "./data";
 import { ShopCard } from "./ShopCard";
 
 type T = Messages["shop"];
 type Sort = 0 | 1 | 2 | 3;
-type F = { cat: Cat | null; gender: "men" | "women" | null; sizes: string[]; colors: string[]; max: number; sort: Sort };
+type F = { cat: Cat | null; gender: Gender; senior: boolean; sizes: string[]; colors: string[]; max: number; sort: Sort };
 
 // Filtr o'zgarganda kartalar o'z joyiga "oqib" boradi (View Transitions, bo'lmasa oddiy)
 function transition(fn: () => void) {
@@ -65,9 +65,9 @@ function Group({ title, children, open: o = true }: { title: string; children: R
   );
 }
 
-export function Catalog({ items, t, tl, tm, saleLabel, locale, init }: { items: ShopItem[]; t: T; tl: Messages["look"]; tm: Messages["mannequin"]; saleLabel: string; locale: Locale; init: { cat: Cat | null; gender: "men" | "women" | null; q?: string } }) {
+export function Catalog({ items, t, tl, tm, saleLabel, locale, init }: { items: ShopItem[]; t: T; tl: Messages["look"]; tm: Messages["mannequin"]; saleLabel: string; locale: Locale; init: { cat: Cat | null; gender: Gender; senior?: boolean; q?: string } }) {
   const top = Math.ceil(Math.max(...items.map((i) => i.price)) / 100000) * 100000;
-  const [f, setF] = useState<F>({ cat: init.cat, gender: init.gender, sizes: [], colors: [], max: top, sort: 0 });
+  const [f, setF] = useState<F>({ cat: init.cat, gender: init.gender, senior: !!init.senior, sizes: [], colors: [], max: top, sort: 0 });
   const [sheet, setSheet] = useState(false);
   const [sortOpen, setSortOpen] = useState(false);
   const cats = t.cats.split("|"), sorts = t.sorts.split("|"), perks = t.perks.split("|");
@@ -77,7 +77,7 @@ export function Catalog({ items, t, tl, tm, saleLabel, locale, init }: { items: 
   const list = useMemo(() => {
     const q = init.q?.toLowerCase();
     const r = items.filter((i) =>
-      (!f.cat || i.cat === f.cat) && (!f.gender || !i.gender || i.gender === f.gender) && i.price <= f.max &&
+      (!f.cat || i.cat === f.cat) && (!f.gender || i.gender === f.gender || (!i.gender && f.gender !== "kids")) && (!f.senior || i.age === "senior") && i.price <= f.max &&
       (!f.sizes.length || i.variants.some((v) => v.size && f.sizes.includes(v.size) && v.stock > 0)) &&
       (!f.colors.length || f.colors.includes(i.hex)) && (!q || i.title.toLowerCase().includes(q)));
     if (f.sort === 1) return [...r].sort((a, b) => Number(!!b.badge) - Number(!!a.badge));
@@ -100,8 +100,8 @@ export function Catalog({ items, t, tl, tm, saleLabel, locale, init }: { items: 
 
   const set = (p: Partial<F>) => transition(() => setF((x) => ({ ...x, ...p })));
   const toggle = (k: "sizes" | "colors", v: string) => set({ [k]: f[k].includes(v) ? f[k].filter((x) => x !== v) : [...f[k], v] });
-  const active = (f.cat ? 1 : 0) + (f.gender ? 1 : 0) + f.sizes.length + f.colors.length + (f.max < top ? 1 : 0);
-  const clear = () => set({ cat: null, gender: null, sizes: [], colors: [], max: top });
+  const active = (f.cat ? 1 : 0) + (f.gender ? 1 : 0) + (f.senior ? 1 : 0) + f.sizes.length + f.colors.length + (f.max < top ? 1 : 0);
+  const clear = () => set({ cat: null, gender: null, senior: false, sizes: [], colors: [], max: top });
   const count = (c: Cat | null) => items.filter((i) => !c || i.cat === c).length;
 
   // Faol kategoriya ostidagi "suyuq" pill
@@ -125,10 +125,11 @@ export function Catalog({ items, t, tl, tm, saleLabel, locale, init }: { items: 
         </ul>
       </Group>
       <Group title={t.gender}>
-        <div className="flex gap-2">
-          {(["women", "men"] as const).map((g) => (
+        <div className="flex flex-wrap gap-2">
+          {(["women", "men", "kids"] as const).map((g) => (
             <button key={g} type="button" onClick={() => set({ gender: f.gender === g ? null : g })} className={`shop-chip ${f.gender === g ? "is-on" : ""}`}>{t[g]}</button>
           ))}
+          <button type="button" onClick={() => set({ senior: !f.senior })} className={`shop-chip ${f.senior ? "is-on" : ""}`}>{t.senior}</button>
         </div>
       </Group>
       <Group title={t.size}>
@@ -261,7 +262,7 @@ export function Catalog({ items, t, tl, tm, saleLabel, locale, init }: { items: 
           <button type="button" onClick={() => setSheet(false)} className="shop-btn is-fill mt-6 w-full justify-center">{t.show} · {list.length}</button>
         </div>
       </div>
-      <LookBuilder items={items} locale={locale} t={tl} tm={tm} gender={f.gender} onLook={onLook} />
+      <LookBuilder items={items} locale={locale} t={tl} tm={tm} gender={f.gender === "kids" ? null : f.gender} onLook={onLook} />
     </main>
   );
 }

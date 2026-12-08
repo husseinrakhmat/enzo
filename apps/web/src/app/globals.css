@@ -2531,3 +2531,9 @@ html[data-motion] [data-reveal="unfold"].is-in { transform: none; }
 .am-out button i { font-style: normal; transition: transform 0.35s var(--ease-expo); }
 .am-out button:hover i { transform: translateX(4px); }
 @media (prefers-reduced-motion: reduce) { .am, .am-col { animation: none; } }
+
+/* To'lov nishonlari (footer) */
+.pay-badge { display: inline-flex; border-radius: 7px; color: rgb(255 255 255 / 0.7); box-shadow: 0 1px 0 rgb(255 255 255 / 0.06);
+  transition: transform .35s cubic-bezier(.2,.7,.2,1), filter .35s; filter: saturate(.85); }
+.pay-badge:hover { transform: translateY(-2px); filter: saturate(1); }
+@media (prefers-reduced-motion: reduce) { .pay-badge { transition: none; } .pay-badge:hover { transform: none; } }

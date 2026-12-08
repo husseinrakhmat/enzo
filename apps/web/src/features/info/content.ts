@@ -3,10 +3,10 @@ import { toCyrl } from "./translit";
 
 /** Kompaniya ma'lumotlari — haqiqiy qiymatlar bilan almashtiring (bitta joyda) */
 export const COMPANY = {
-  phone: "+998 90 000 00 00",
-  telegram: "enzo_uz",
-  instagram: "enzo.uz",
-  email: "support@enzo.uz",
+  phone: "+998 93 242 34 40",
+  telegram: "rakhmat_off",
+  instagram: "rahmatovhusein",
+  email: "rahmatovhussein@gmail.com",
   hours: "09:00–21:00",
 };
 

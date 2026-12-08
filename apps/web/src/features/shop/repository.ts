@@ -3,7 +3,7 @@ import { cacheLife, cacheTag } from "next/cache";
 import type { Locale } from "@enzo/core/i18n";
 import { hasSupabase } from "@/lib/supabase/env";
 import { createPublicClient } from "@/lib/supabase/public";
-import { buildShop, type Cat, type ShopItem } from "./data";
+import { buildShop, type Age, type Cat, type ShopItem } from "./data";
 
 const order = ["XS", "S", "M", "L", "XL", "XXL"];
 const NEW_DAYS = 30;
@@ -11,7 +11,7 @@ const NEW_DAYS = 30;
 type Role = "front" | "back" | "cutout" | "on_model" | "gallery";
 type Row = {
   slug: string; title: string; description: string | null; base_price: number; compare_at_price: number | null;
-  gender: string; attributes: Record<string, string> | null; created_at: string;
+  gender: string; age_group: string | null; tags: string[] | null; attributes: Record<string, unknown> | null; created_at: string;
   category: { slug: string } | null;
   variants: { id: string; sku: string; size: string | null; stock: number }[];
   images: { role: Role; url: string }[];
@@ -21,8 +21,8 @@ type Row = {
 // Kategoriya slug'i → do'kon bo'limi (men-pants → bottoms, jewelry → acc ...)
 function toCat(slug = ""): Cat {
   if (/outerwear/.test(slug)) return "outer";
-  if (/pants|jeans|trouser/.test(slug)) return "bottoms";
-  if (/accessor|jewel|scar|cap|shoe|bag|belt/.test(slug)) return "acc";
+  if (/pants|jeans|trouser|skirt/.test(slug)) return "bottoms";
+  if (/accessor|jewel|scar|cap|shoe|bag|belt|watch|eyewear|glove/.test(slug)) return "acc";
   if (/shirt|blouse|dress|tshirt/.test(slug)) return "shirts";
   return "knit";
 }
@@ -38,10 +38,13 @@ function fromDb(r: Row, locale: Locale, now: number): ShopItem | null {
   const cat = toCat(r.category?.slug);
   const tr = r.tr.find((x) => x.locale === locale);
   const a = r.attributes ?? {};
+  // Atribut oddiy matn yoki tillar bo'yicha obyekt bo'lishi mumkin ({ uz, ru, en, "uz-Cyrl" })
+  const txt = (v: unknown) => (typeof v === "string" ? v : v && typeof v === "object" ? String((v as Record<string, unknown>)[locale] ?? (v as Record<string, unknown>).uz ?? "") : "");
+  const age = (r.tags?.includes("senior") ? "senior" : txt(a.age) || r.age_group || undefined) as Age | undefined;
   return {
     slug: r.slug, title: tr?.title ?? r.title, description: tr?.description ?? r.description ?? "",
-    material: a.material ?? "", color: a.color ?? "", hex: a.hex ?? "#ccc",
-    cat, gender: r.gender === "men" || r.gender === "women" ? r.gender : null,
+    material: txt(a.material), color: txt(a.color), hex: txt(a.hex) || "#ccc", age,
+    cat, gender: r.gender === "men" || r.gender === "women" || r.gender === "kids" ? r.gender : null,
     badge: now - Date.parse(r.created_at) < NEW_DAYS * 864e5 ? "new" : null,
     price: r.base_price, compare: r.compare_at_price,
     image: cat === "acc" ? pick(r, "cutout") ?? front : front,
@@ -59,7 +62,7 @@ export async function getShop(locale: Locale): Promise<ShopItem[]> {
   if (!hasSupabase) return items;
   const { data, error } = await createPublicClient()
     .from("products")
-    .select("slug, title, description, base_price, compare_at_price, gender, attributes, created_at, category:categories(slug), variants:product_variants(id, sku, size, stock), images:product_images(role, url), tr:product_translations(locale, title, description)")
+    .select("slug, title, description, base_price, compare_at_price, gender, age_group, tags, attributes, created_at, category:categories(slug), variants:product_variants(id, sku, size, stock), images:product_images(role, url), tr:product_translations(locale, title, description)")
     .eq("status", "active")
     .order("created_at", { ascending: false });
   if (error) throw error;

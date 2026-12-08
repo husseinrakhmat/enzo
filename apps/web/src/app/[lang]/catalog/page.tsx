@@ -14,8 +14,9 @@ async function Shop({ searchParams }: { searchParams: Promise<SP> }) {
   const c = one(sp.category);
   const cat = (c === "accessories" ? "acc" : CATS.includes(c as Cat) ? c : null) as Cat | null;
   const g = one(sp.gender);
-  const gender = g === "men" || g === "women" ? g : null;
-  return <Catalog items={items} t={t.shop} tl={t.look} tm={t.mannequin} saleLabel={t.product.sale} locale={locale} init={{ cat, gender, q: one(sp.q)?.slice(0, 100) }} />;
+  const gender = g === "men" || g === "women" || g === "kids" ? g : null;
+  const senior = one(sp.age) === "senior";
+  return <Catalog items={items} t={t.shop} tl={t.look} tm={t.mannequin} saleLabel={t.product.sale} locale={locale} init={{ cat, gender, senior, q: one(sp.q)?.slice(0, 100) }} />;
 }
 
 export default function CatalogPage({ searchParams }: PageProps<"/[lang]/catalog">) {
