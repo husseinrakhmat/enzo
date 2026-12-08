@@ -44,6 +44,7 @@ function Steps({ ui, locale }: { ui: P["ui"]; locale: Locale }) {
 function Contacts({ ui }: { ui: P["ui"] }) {
   const cards = [
     { k: "Telegram", v: `@${COMPANY.telegram}`, href: `https://t.me/${COMPANY.telegram}` },
+    { k: "Telegram", v: `@${COMPANY.telegram2}`, href: `https://t.me/${COMPANY.telegram2}` },
     { k: ui.phone, v: COMPANY.phone, href: `tel:${COMPANY.phone.replace(/\s/g, "")}` },
     { k: ui.email, v: COMPANY.email, href: `mailto:${COMPANY.email}` },
     { k: "Instagram", v: `@${COMPANY.instagram}`, href: `https://instagram.com/${COMPANY.instagram}` },
@@ -53,7 +54,7 @@ function Contacts({ ui }: { ui: P["ui"] }) {
   return (
     <div className="inf-cards">
       {cards.map((c, k) => (
-        <div key={c.k} className="inf-card" data-reveal="card" style={{ ["--d" as string]: k * 70 }}>
+        <div key={c.v} className="inf-card" data-reveal="card" style={{ ["--d" as string]: k * 70 }}>
           <p className="eyebrow text-ink-soft">{c.k}</p>
           {c.href ? <a href={c.href} target={c.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="mt-3 block font-display text-2xl link-underline-hover">{c.v}</a>
             : <p className="mt-3 font-display text-2xl">{c.v}</p>}
