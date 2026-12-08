@@ -17,7 +17,7 @@ export function AccountNav({ locale, t }: { locale: string; t: Labels }) {
   const L = (p: string) => `/${locale}${p}`;
   return (
     <nav className="col-start-3 flex items-center justify-end gap-6">
-      <Link href={L("/catalog")} className={navLink}><Search /><span className="hidden lg:inline">{t.search}</span></Link>
+      <Link href={L("/search")} className={navLink}><Search /><span className="hidden lg:inline">{t.search}</span></Link>
       {signedIn ? (
         <>
           <Link href={L("/wishlist")} className={`${navLink} animate-rise hidden sm:flex`}><Heart /><span className="hidden lg:inline">{t.wishlist}</span></Link>
