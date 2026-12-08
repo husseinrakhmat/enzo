@@ -3,6 +3,7 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { removeImage, saveImage } from "./actions";
+import type { Progress } from "./cutout";
 import type { AdminT } from "./t";
 
 export type Slot = "front" | "back" | "cutout" | "on_model";
@@ -44,21 +45,45 @@ export function ImageSlots({ product, images, t }: { product: string; images: Im
   const router = useRouter();
   const [busy, setBusy] = useState<Slot | null>(null);
   const [err, setErr] = useState<string | null>(null);
+  const [auto, setAuto] = useState<string | null>(null);
+  const [draft, setDraft] = useState<{ blob: Blob; w: number; h: number; url: string } | null>(null);
   const [, start] = useTransition();
   const by = (s: Slot) => images.find((i) => i.role === s);
   const has = (s: Slot) => !!by(s);
 
+  async function store(slot: Slot, blob: Blob, w: number, h: number) {
+    const path = newPath(product, slot);
+    const { error } = await createClient().storage.from("products").upload(path, blob, { contentType: "image/webp" });
+    if (error) throw error;
+    await saveImage({ product, role: slot, path, width: w, height: h });
+    start(() => router.refresh());
+  }
   async function upload(slot: Slot, file: File) {
-    setErr(null); setBusy(slot);
+    setErr(null);
+    const r = await prepare(file, slot, by("front")).catch(() => ({ err: "type" as const }));
+    // Fonli rasm — fonini avtomatik olib tashlaymiz
+    if ("err" in r && r.err === "alpha") return cutout(file);
+    setBusy(slot);
     try {
-      const r = await prepare(file, slot, by("front"));
       if ("err" in r) { setErr(t.img.err[r.err].replace("{n}", String(MIN[slot]))); return; }
-      const path = newPath(product, slot);
-      const { error } = await createClient().storage.from("products").upload(path, r.blob, { contentType: "image/webp" });
-      if (error) throw error;
-      await saveImage({ product, role: slot, path, width: r.w, height: r.h });
-      start(() => router.refresh());
+      await store(slot, r.blob, r.w, r.h);
     } catch { setErr(t.img.err.save); } finally { setBusy(null); }
+  }
+  async function cutout(src: Blob | string) {
+    setErr(null); setBusy("cutout"); setAuto(t.img.auto.run);
+    try {
+      const blob = typeof src === "string" ? await fetch(src).then((r) => r.blob()) : src;
+      const { removeBg } = await import("./cutout");
+      const r = await removeBg(blob, (p: Progress) => setAuto(p.stage === "model" ? t.img.auto.model.replace("{n}", String(p.pct)) : t.img.auto.run));
+      setDraft({ ...r, url: URL.createObjectURL(r.blob) });
+    } catch { setErr(t.img.err.auto); } finally { setBusy(null); setAuto(null); }
+  }
+  function drop() { if (draft) URL.revokeObjectURL(draft.url); setDraft(null); }
+  async function accept() {
+    if (!draft) return;
+    setErr(null); setBusy("cutout");
+    try { await store("cutout", draft.blob, draft.w, draft.h); drop(); }
+    catch { setErr(t.img.err.save); } finally { setBusy(null); }
   }
   async function remove(slot: Slot) {
     setErr(null); setBusy(slot);
@@ -83,23 +108,32 @@ export function ImageSlots({ product, images, t }: { product: string; images: Im
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {SLOTS.map((s) => {
           const img = by(s);
+          const preview = s === "cutout" && draft ? draft.url : img?.url;
           return (
             <div key={s} className="flex flex-col gap-2">
-              <div className={`relative grid aspect-[3/4] place-items-center overflow-hidden rounded-2xl ${img ? "bg-mist/40" : "border border-dashed border-sand"} ${s === "cutout" ? "bg-[repeating-conic-gradient(#eee_0_25%,#fff_0_50%)] bg-[length:16px_16px]" : ""}`}>
-                {img ? <img src={img.url} alt="" className="size-full object-contain" /> : <span className="px-3 text-center text-xs text-ink-soft">{t.img.hint[s]}</span>}
-                {busy === s && <span className="absolute inset-0 grid place-items-center bg-white/70 text-xs">{t.img.busy}</span>}
+              <div className={`relative grid aspect-[3/4] place-items-center overflow-hidden rounded-2xl ${preview ? "bg-mist/40" : "border border-dashed border-sand"} ${s === "cutout" ? "bg-[repeating-conic-gradient(#eee_0_25%,#fff_0_50%)] bg-[length:16px_16px]" : ""}`}>
+                {preview ? <img src={preview} alt="" className="size-full object-contain" /> : <span className="px-3 text-center text-xs text-ink-soft">{t.img.hint[s]}</span>}
+                {busy === s && <span className="absolute inset-0 grid place-items-center bg-white/70 px-3 text-center text-xs">{(s === "cutout" && auto) || t.img.busy}</span>}
               </div>
               <div className="flex items-center justify-between gap-1 text-xs">
                 <span><b className="font-medium">{t.img.role[s]}</b> <span className={s === "front" ? "text-sage-dark" : "text-ink-soft"}>· {s === "front" ? t.img.req : t.img.opt}</span></span>
               </div>
-              <div className="flex gap-1">
-                <label className="flex-1 cursor-pointer rounded-full border border-sand bg-surface px-3 py-1.5 text-center text-xs transition hover:bg-white">
-                  {img ? t.img.replace : t.img.pick}
-                  <input type="file" accept="image/*" className="sr-only" disabled={!!busy}
-                    onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) void upload(s, f); }} />
-                </label>
-                {img && s !== "front" && <button type="button" disabled={!!busy} onClick={() => void remove(s)} className="rounded-full px-3 py-1.5 text-xs text-ink-soft hover:bg-mist/60">{t.img.remove}</button>}
-              </div>
+              {s === "cutout" && draft ? (
+                <div className="flex gap-1">
+                  <button type="button" disabled={!!busy} onClick={() => void accept()} className="flex-1 rounded-full bg-sage px-3 py-1.5 text-xs text-white hover:bg-sage-dark">{t.img.auto.accept}</button>
+                  <button type="button" disabled={!!busy} onClick={drop} className="rounded-full px-3 py-1.5 text-xs text-ink-soft hover:bg-mist/60">{t.img.auto.cancel}</button>
+                </div>
+              ) : (
+                <div className="flex flex-wrap gap-1">
+                  <label className="flex-1 cursor-pointer rounded-full border border-sand bg-surface px-3 py-1.5 text-center text-xs transition hover:bg-white">
+                    {img ? t.img.replace : t.img.pick}
+                    <input type="file" accept="image/*" className="sr-only" disabled={!!busy}
+                      onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) void upload(s, f); }} />
+                  </label>
+                  {s === "cutout" && by("front") && <button type="button" disabled={!!busy} onClick={() => void cutout(by("front")!.url)} className="rounded-full border border-sage/40 px-3 py-1.5 text-xs text-sage-dark hover:bg-sage/10">{t.img.auto.btn}</button>}
+                  {img && s !== "front" && <button type="button" disabled={!!busy} onClick={() => void remove(s)} className="rounded-full px-3 py-1.5 text-xs text-ink-soft hover:bg-mist/60">{t.img.remove}</button>}
+                </div>
+              )}
             </div>
           );
         })}
