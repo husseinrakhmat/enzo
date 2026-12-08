@@ -34,4 +34,4 @@ export const seedProducts = (locale: Locale): Product[] =>
   seed.map((p) => ({ id: p.id, slug: p.slug, price: p.price, tags: p.tags, image: p.image, name: p.names[locale] }));
 
 export const seedCards = (locale: Locale): ProductCardData[] =>
-  seed.map((p) => ({ id: p.id, slug: p.slug, title: p.names[locale], price: p.price, compare_at_price: p.compare_at_price, image: p.image }));
+  seed.map((p) => ({ id: p.id, slug: p.slug, title: p.names[locale], price: p.price, compare_at_price: p.compare_at_price, image: p.image, back: p.image.replace(/\.webp$/, "-back.webp") }));

@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { Profile, type ProfileData } from "@/features/profile/Profile";
-import { buildShop } from "@/features/shop/data";
+import { getShop } from "@/features/shop/repository";
 import { hasSupabase } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
 import { getDictionary, getLocale } from "@/i18n";
@@ -27,7 +27,7 @@ async function Load() {
       count: list.length, spent: ok.reduce((s, o) => s + o.total, 0),
     };
   }
-  const shop = buildShop(locale).map((i) => ({ slug: i.slug, title: i.title, image: i.image, price: i.price }));
+  const shop = (await getShop(locale)).map((i) => ({ slug: i.slug, title: i.title, image: i.image, price: i.price }));
   return <Profile data={data} shop={shop} locale={locale} t={t.profile} to={t.orders} tc={t.courier.status} live={hasSupabase} />;
 }
 

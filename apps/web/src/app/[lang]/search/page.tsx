@@ -1,12 +1,13 @@
 import { Suspense } from "react";
 import { Search, type SItem } from "@/features/search/Search";
-import { buildShop, CATS } from "@/features/shop/data";
+import { CATS } from "@/features/shop/data";
+import { getShop } from "@/features/shop/repository";
 import { getDictionary, getLocale } from "@/i18n";
 
 async function Load({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const [sp, locale, t] = await Promise.all([searchParams, getLocale(), getDictionary()]);
   const cats = t.shop.cats.split("|");
-  const items: SItem[] = buildShop(locale).map((i) => ({
+  const items: SItem[] = (await getShop(locale)).map((i) => ({
     slug: i.slug, title: i.title, image: i.image, price: i.price, compare: i.compare, hex: i.hex, color: i.color,
     cat: CATS.indexOf(i.cat) + 1, badge: i.badge, reviews: i.reviews,
     hay: [i.title, i.color, i.material, i.description, cats[CATS.indexOf(i.cat) + 1]].join(" "),

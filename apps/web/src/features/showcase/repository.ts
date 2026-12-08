@@ -36,7 +36,7 @@ export async function listShowcase(locale: Locale): Promise<ShowcaseItem[]> {
   }
   const { data, error } = await createPublicClient()
     .from("products")
-    .select("slug, title, description, base_price, attributes, images:product_images(url, sort), variants:product_variants(id, size, stock), tr:product_translations(locale, title, description)")
+    .select("slug, title, description, base_price, attributes, images:product_images(url, role), variants:product_variants(id, size, stock), tr:product_translations(locale, title, description)")
     .contains("tags", ["showcase"])
     .eq("status", "active");
   if (error) throw error;
@@ -44,7 +44,7 @@ export async function listShowcase(locale: Locale): Promise<ShowcaseItem[]> {
     .map((p) => {
       const a = (p.attributes ?? {}) as { showcase?: number; kind?: string; material?: L10n; color?: L10n };
       const tr = (p.tr as { locale: string; title: string; description: string | null }[]).find((t) => t.locale === locale);
-      const imgs = (p.images as { url: string; sort: number }[]).sort((x, y) => x.sort - y.sort).map((i) => i.url);
+      const img = (r: string) => (p.images as { url: string; role: string }[]).find((i) => i.role === r)?.url ?? null;
       const variants = (p.variants as { id: string; size: string | null; stock: number }[])
         .sort((x, y) => sizeOrder.indexOf(x.size ?? "") - sizeOrder.indexOf(y.size ?? ""));
       return {
@@ -58,11 +58,12 @@ export async function listShowcase(locale: Locale): Promise<ShowcaseItem[]> {
           material: a.material?.[locale] ?? a.material?.uz ?? "",
           color: a.color?.[locale] ?? a.color?.uz ?? "",
           variants,
-          image: imgs[0] ?? "",
-          body: imgs[1] ?? null,
+          image: img("front") ?? "",
+          body: img("on_model"),
         } satisfies ShowcaseItem,
       };
     })
     .sort((x, y) => x.order - y.order)
+    .filter((x) => x.item.image) // oldi rasmsiz chiqmaydi
     .map((x) => x.item);
 }

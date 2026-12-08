@@ -10,7 +10,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 const LAYERS = [-4, -2.5, -1, 1, 2.5, 4];
 
 export function Latest({ items, t, locale }: { items: ProductCardData[]; t: T; locale: Locale }) {
-  const list = items.filter((p) => p.image).slice(0, 3);
+  const list = items.filter((p) => p.image && p.back).slice(0, 3);
   if (!list.length) return null;
   return (
     <section className="latest relative overflow-hidden py-20 md:py-28">
@@ -117,8 +117,8 @@ function Spin({ p, i, t, locale }: { p: ProductCardData; i: number; t: T; locale
   };
 
   const img = p.image!;
-  // Haqiqiy orqa surat (/showcase/NN-nom-back.webp); bo'lmasa avvalgidek old rasm
-  const back = /^\/showcase\/\d+-[a-z-]+\.webp$/.test(img) ? img.replace(/\.webp$/, "-back.webp") : img;
+  // Orqa surat (rasm roli "back"); topilmasa old rasm
+  const back = p.back ?? img;
   const sale = p.compare_at_price && p.compare_at_price > p.price;
   return (
     <article data-reveal style={{ transitionDelay: `${i * 140}ms` }} className="group">

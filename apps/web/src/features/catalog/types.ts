@@ -5,6 +5,7 @@ export type ProductCardData = {
   price: number;
   compare_at_price: number | null;
   image: string | null;
+  back?: string | null; // orqa surat (rasm roli "back") — Latest 360°
 };
 
 export type ProductDetail = ProductCardData & {
