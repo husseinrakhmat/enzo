@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Great_Vibes, Inter, Ovo, Parisienne, Playfair_Display } from "next/font/google";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { getMessages, isLocale, locales } from "@enzo/core/i18n";
 import { Intro } from "@/components/motion/Intro";
 import { MotionRoot } from "@/components/motion/MotionRoot";
+import { ChatWidget } from "@/features/agent/ChatWidget";
 import { RememberGuard } from "@/features/auth/remember";
 import { Footer } from "@/features/layout/Footer";
 import { Header } from "@/features/layout/Header";
@@ -43,6 +45,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <Header />
         {children}
         <Footer />
+        <Suspense><ChatWidget t={getMessages(lang).agent} locale={lang} /></Suspense>
         <MotionRoot />
         <RememberGuard />
       </body>

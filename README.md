@@ -4,6 +4,7 @@ Monorepo (npm workspaces + Turborepo):
 - `apps/web` — Next.js 16 sayt (4 til: `/uz`, `/uz-Cyrl`, `/ru`, `/en`)
 - `packages/core` — umumiy logika va tarjimalar (web, Telegram bot, mobil ilova uchun)
 - `packages/db` — Supabase migratsiyalari (`supabase/migrations`)
+- `packages/agent` — AI sotuvchi agent: sayt chati va Telegram bot uchun umumiy ([docs/AGENT.md](docs/AGENT.md))
 
 Reja: [docs/PLAN.md](docs/PLAN.md)
 

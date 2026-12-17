@@ -1,0 +1,74 @@
+# ENZO AI sotuvchi agent
+
+Saytdagi chat va Telegram botda mijozlarga kiyim tanlab beradigan, o'lcham aytadigan va savatni tayyorlab beradigan AI agent.
+O'zbek (lotin va kirill), rus va ingliz tillarida, aralash tilda yozilgan xabarlarni ham tushunadi.
+
+## Arxitektura
+
+```
+          Sayt chat (useChat, oqim)          Telegram (webhook)
+                    │                               │
+        apps/web/src/app/api/agent      apps/web/src/app/api/telegram
+                    └──────────────┬────────────────┘
+                     apps/web/src/features/agent/server.ts
+                 (katalog, suhbatlarni saqlash, cheklov, menejer)
+                                   │
+                         packages/agent  (@enzo/agent)
+         ToolLoopAgent + vositalar · gibrid qidiruv · o'lcham · evallar
+                                   │
+                Vercel AI Gateway (LLM + embedding) · Supabase
+```
+
+- **`packages/agent`**: freymvorkka bog'liq emas. Web, Telegram va kelajakdagi mobil ilova bitta agentdan foydalanadi.
+- **Vositalar**: `search_products`, `get_product`, `recommend_size`, `create_cart_link`, `store_info`, `handoff_to_human` va mijoz tanilgan bo'lsa `my_orders`.
+- **Gibrid qidiruv**: embedding (ma'no bo'yicha, tillararo) 70% va kalit so'z 30%. Kirill matn lotinga o'tkaziladi, o'zbekcha qo'shimchalar o'zak bo'yicha solishtiriladi. Katalog kichik bo'lgani uchun vektorlar xotirada saqlanadi.
+- **Halollik**: agent faqat vositalar qaytargan mahsulot, narx va o'lchamni aytadi. Buyurtmani o'zi bermaydi: savat havolasini yaratadi, mijoz manzil va to'lovni saytda kiritadi. Karta ma'lumotlari chatga tushmaydi.
+- **Saqlash**: `agent_conversations` (suhbat matni, holat, savat ochilgan vaqt) va `agent_runs` (model, tokenlar, kechikish, vositalar, xato). Ikkala jadvalni faqat admin o'qiy oladi (RLS).
+- **Cheklov**: bitta IP soatiga 40 ta javob, Telegram foydalanuvchisi 60 ta. IP o'zi saqlanmaydi, faqat uning xeshi.
+
+## Sozlash
+
+`apps/web/.env.local`:
+
+| O'zgaruvchi | Vazifasi |
+|---|---|
+| `AI_GATEWAY_API_KEY` | Vercel AI Gateway kaliti (Vercel'da OIDC orqali avtomatik) |
+| `AI_AGENT_MODEL` | Standart: `anthropic/claude-sonnet-5.5` |
+| `AI_EMBEDDING_MODEL` | Standart: `google/gemini-embedding-001` |
+| `SUPABASE_SERVICE_ROLE_KEY` | Suhbatlar va o'lchovlarni saqlash uchun |
+| `TELEGRAM_BOT_TOKEN` | @BotFather bergan token |
+| `TELEGRAM_WEBHOOK_SECRET` | Kamida 16 belgili tasodifiy satr |
+| `TELEGRAM_ADMIN_CHAT_ID` | "Menejer kerak" xabarlari boradigan chat |
+
+Telegram webhook'ni ulash (bir marta, sayt joylangandan keyin):
+
+```bash
+curl "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/setWebhook" \
+  -d url="https://<sayt>/api/telegram" -d secret_token="$TELEGRAM_WEBHOOK_SECRET" \
+  -d allowed_updates='["message"]'
+```
+
+## Evallar
+
+`packages/agent/evals`: 30 ta test suhbat, 8 guruhda (qidiruv, byudjet, o'lcham, buyurtma, qoidalar, menejer, xavfsizlik, qoldiq).
+Har bir suhbat haqiqiy model bilan o'ynaladi va ikki xil tekshiriladi:
+
+- **Avtomatik tekshiruvlar**: javob tili mijoz tiliga mosmi, javobdagi har bir narx vositalardan kelganmi (o'ylab topilgan narx = xato), kerakli vosita chaqirilganmi, taqiqlangani chaqirilmaganmi, tavsiya qilingan mahsulotlar kategoriya, jins, byudjet va o'lchamga mosmi.
+- **LLM hakam**: har bir holatning mezoni bo'yicha baho beradi.
+
+```bash
+cd packages/agent
+npm test                                   # unit testlar (qidiruv, o'lcham, normalizatsiya)
+npm run eval:catalog                       # katalog nusxasini yangilash (SUPABASE_URL, SUPABASE_KEY)
+npm run eval -- --model anthropic/claude-sonnet-5.5
+npm run eval -- --model anthropic/claude-haiku-5.5 --only checkout
+```
+
+Natija `evals/results/<model>.json` fayliga yoziladi: umumiy o'tish foizi, har bir tekshiruv bo'yicha foiz, p50 va p90 kechikish, bitta suhbat narxi (USD) va guruhlar kesimida natija.
+
+## Admin panel
+
+`/uz/admin/agent` sahifasida:
+- voronka: suhbat → mahsulot ko'rsatildi → savat havolasi → savat ochildi;
+- menejerga o'tkazilgan suhbatlar, o'rtacha javob vaqti, tokenlar va vositalar statistikasi;
+- har bir suhbatning to'liq matni.
