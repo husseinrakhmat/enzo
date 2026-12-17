@@ -38,15 +38,15 @@ O'zbek (lotin va kirill), rus va ingliz tillarida, aralash tilda yozilgan xabarl
 | `SUPABASE_SERVICE_ROLE_KEY` | Suhbatlar va o'lchovlarni saqlash uchun |
 | `TELEGRAM_BOT_TOKEN` | @BotFather bergan token |
 | `TELEGRAM_WEBHOOK_SECRET` | Kamida 16 belgili tasodifiy satr |
-| `TELEGRAM_ADMIN_CHAT_ID` | "Menejer kerak" xabarlari boradigan chat |
+| `TELEGRAM_ADMIN_CHAT_ID` | "Menejer kerak" xabarlari boradigan chat (botga `/chatid` yozib bilib olinadi) |
 
 Telegram webhook'ni ulash (bir marta, sayt joylangandan keyin):
 
 ```bash
-curl "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/setWebhook" \
-  -d url="https://<sayt>/api/telegram" -d secret_token="$TELEGRAM_WEBHOOK_SECRET" \
-  -d allowed_updates='["message"]'
+curl -X POST -H "x-setup-secret: $TELEGRAM_WEBHOOK_SECRET" https://<sayt>/api/telegram/setup
 ```
+
+Marshrut webhook'ni server tomonida o'rnatadi (`NEXT_PUBLIC_SITE_URL` + `/api/telegram`), shuning uchun bot tokeni terminalga chiqmaydi. Javobda `getWebhookInfo` natijasi qaytadi.
 
 ## Evallar
 

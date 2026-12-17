@@ -1,22 +1,16 @@
-import { timingSafeEqual } from "node:crypto";
 import { after } from "next/server";
 import type { ModelMessage } from "ai";
 import { createSalesAgent, mentionedProducts, summarizeRun, trimHistory } from "@enzo/agent";
 import {
   AGENT_MODEL, agentItems, catalogIndex, handoff, hasAi, loadConversation, ordersOf, overLimit, recordRun, saveMessages, siteUrl, storeInfo, userByTelegram,
 } from "@/features/agent/server";
-import { checkoutLabel, localeOf, sendProduct, sendText, START, typing, type TgUpdate } from "@/features/agent/telegram";
+import { authorized, checkoutLabel, localeOf, sendProduct, sendText, START, typing, type TgUpdate } from "@/features/agent/telegram";
 
 export const maxDuration = 60;
 
 const ERROR = { uz: "Kechirasiz, hozir javob bera olmadim. Birozdan so'ng qayta yozing.", ru: "Извините, сейчас не получилось ответить. Напишите чуть позже.", en: "Sorry, I couldn't reply right now. Please try again shortly." };
 const LIMIT = { uz: "Juda ko'p xabar yuborildi. Bir soatdan so'ng qayta yozing.", ru: "Слишком много сообщений. Напишите через час.", en: "Too many messages. Please try again in an hour." };
 
-function authorized(req: Request) {
-  const secret = process.env.TELEGRAM_WEBHOOK_SECRET ?? "";
-  const given = req.headers.get("x-telegram-bot-api-secret-token") ?? "";
-  return secret.length >= 16 && given.length === secret.length && timingSafeEqual(Buffer.from(given), Buffer.from(secret));
-}
 
 // Telegram webhook: tez 200 qaytaramiz (aks holda Telegram qayta yuboradi), javobni after() ichida tayyorlaymiz.
 export async function POST(req: Request) {
@@ -33,6 +27,8 @@ async function reply(msg: Required<NonNullable<TgUpdate["message"]>>) {
   const locale = localeOf(msg.from.language_code);
   const lang = locale === "uz" ? "uz" : locale === "ru" ? "ru" : "en";
   if (msg.text.startsWith("/start")) { await sendText(chatId, START[locale]); return; }
+  // Menejer bildirishnomalari uchun TELEGRAM_ADMIN_CHAT_ID ni bilib olish.
+  if (msg.text.startsWith("/chatid")) { await sendText(chatId, `chat id: ${chatId}`); return; }
   if (!hasAi) { await sendText(chatId, ERROR[lang]); return; }
 
   const clientHash = `tg:${msg.from.id}`;

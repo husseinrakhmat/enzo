@@ -1,9 +1,10 @@
 import "server-only";
+import { timingSafeEqual } from "node:crypto";
 import { formatMoney, type Locale } from "@enzo/core/i18n";
 import type { ProductCard } from "@enzo/agent";
 
 // Telegram Bot API uchun yupqa qatlam (kutubxonasiz: faqat bizga kerakli 4 ta metod).
-const api = async (method: string, payload: Record<string, unknown>) => {
+export const api = async (method: string, payload: Record<string, unknown>) => {
   const token = process.env.TELEGRAM_BOT_TOKEN;
   if (!token) throw new Error("TELEGRAM_BOT_TOKEN yo'q");
   const res = await fetch(`https://api.telegram.org/bot${token}/${method}`, {
@@ -62,3 +63,10 @@ export const START: Record<Locale, string> = {
   ru: "Здравствуйте! Я стилист магазина ENZO 👋\nНапишите, что ищете — например, «платье на свадьбу до 600 тысяч» или «рост 180, какой размер?». Покажу подходящие вещи с фото и помогу оформить заказ.",
   en: "Hi! I'm the ENZO stylist 👋\nTell me what you're looking for — e.g. \"a wedding-guest dress under 600k\" or \"I'm 180 cm, which size?\". I'll show matching pieces with photos and help you order.",
 };
+
+/** Telegram webhook va sozlash marshruti uchun maxfiy kalitni tekshiradi (vaqtga chidamli taqqoslash). */
+export function authorized(req: Request, header = "x-telegram-bot-api-secret-token") {
+  const secret = process.env.TELEGRAM_WEBHOOK_SECRET ?? "";
+  const given = req.headers.get(header) ?? "";
+  return secret.length >= 16 && given.length === secret.length && timingSafeEqual(Buffer.from(given), Buffer.from(secret));
+}
