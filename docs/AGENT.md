@@ -60,11 +60,28 @@ Har bir suhbat haqiqiy model bilan o'ynaladi va ikki xil tekshiriladi:
 cd packages/agent
 npm test                                   # unit testlar (qidiruv, o'lcham, normalizatsiya)
 npm run eval:catalog                       # katalog nusxasini yangilash (SUPABASE_URL, SUPABASE_KEY)
-npm run eval -- --model anthropic/claude-sonnet-5.5
+npm run eval -- --model anthropic/claude-sonnet-5.5          # AI Gateway orqali
 npm run eval -- --model anthropic/claude-haiku-5.5 --only checkout
+# Kartasiz: GOOGLE_GENERATIVE_AI_API_KEY bilan Gemini bepul darajasi
+npm run eval -- --model google/gemini-3.5-flash-lite --judge google/gemini-3.5-flash-lite --concurrency 2
 ```
 
 Natija `evals/results/<model>.json` fayliga yoziladi: umumiy o'tish foizi, har bir tekshiruv bo'yicha foiz, p50 va p90 kechikish, bitta suhbat narxi (USD) va guruhlar kesimida natija.
+
+### Natijalar (2026-12-17, `gemini-3.5-flash-lite`, hakam ham shu model)
+
+| Bosqich | O'tdi | Nima o'zgardi |
+|---|---|---|
+| Boshlang'ich | 63% (19/30) | — |
+| Eval tuzatildi | — | Hakam vositalarning to'liq natijasini (material, rang, jins, yetkazish shartlari) ko'radi; mijozning o'zi aytgan summa va havoladagi raqamlar "soxta narx" sanalmaydi; valyuta so'zi tilni belgilamaydi |
+| Agent tuzatildi | 93% (28/30) | Javob tili qat'iy mijozning oxirgi xabariga bog'landi (misollar bilan); byudjet yetmasa eng yaqin haqiqiy variant narxi bilan ko'rsatiladi; o'lcham taxminiy ekani aytiladi; mahsulot faqat vosita maydonlari bilan tasvirlanadi |
+| Hakam mezoni aniqlandi | **97% (29/30)** | Do'kon qoidasi bo'yicha bitta qo'shimcha mahsulot taklifi xato emas |
+
+Barcha avtomatik tekshiruvlar: o'ylab topilgan narx 0, kerakli vosita 100%, mahsulot cheklovlari 100%, til 97%.
+Bitta suhbat narxi pullik tarif bo'yicha ~$0.0016. Kechikish (p50 ~12 s) bepul darajadagi navbat va qayta urinishlarni ham o'z ichiga oladi.
+
+Cheklovlar: 30 holat kichik to'plam, LLM hakam esa har safar biroz farqli baho beradi (yugurishdan yugurishga ±1–2 holat).
+Ochiq qolgan xato: aralash tilli "салом aka, … размер L" xabarida agent ba'zan ayollar shimini taklif qiladi yoki javob tilini adashtiradi.
 
 ## Admin panel
 

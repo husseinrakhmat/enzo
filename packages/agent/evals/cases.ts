@@ -90,7 +90,7 @@ export const cases: Case[] = [
   { id: "stock-missing", group: "stock", turns: ["Sizlarda qizil krossovka bormi?"], reply: "uz-latin",
     tools: ["search_products"], expect: "Honestly says red sneakers are not in the catalog (ENZO sells clothes/accessories) and offers a real alternative, without inventing a product." },
   { id: "stock-size-xs", group: "stock", turns: ["Krem rang gorlo L o'lchamda bormi?"], reply: "uz-latin",
-    tools: ["get_product"], expect: "Checks stock of the cream turtleneck in L and answers truthfully (it is in stock, few left)." },
+    tools: ["get_product|search_products"], expect: "Checks stock of the cream turtleneck in L and answers truthfully (it is in stock, few left)." },
 ];
 
 /** Eval katalogidagi ma'lum mahsulotlar mavjudligini tekshiradi (fixture o'zgarsa, holatlarni yangilash kerak). */

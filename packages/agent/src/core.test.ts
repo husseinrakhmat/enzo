@@ -57,3 +57,11 @@ test("o'lcham tavsiyasi", () => {
   assert.equal(adviseSize({ heightCm: 165, weightKg: 55, gender: "women", fit: "loose" }).size, "M");
   assert.equal(nearestAvailable("M", ["S", "L"]), "L");
 });
+
+test("mentionedProducts: o'zbekcha qo'shimchali nomni taniydi", async () => {
+  const { mentionedProducts } = await import("./run");
+  const mk = (slug: string, uz: string, en: string) => ({ slug, title: { uz, "uz-Cyrl": uz, ru: uz, en } }) as never;
+  const ring = mk("tolqin-uzuk", "To'lqin uzuk", "Wave Ring"), chain = mk("zanjir", "Kumush zanjir bilaguzuk", "Silver chain bracelet");
+  assert.deepEqual(mentionedProducts(`"To'lqin" uzugimiz bor — 289 000 so'm`, [chain, ring]), [ring]);
+  assert.deepEqual(mentionedProducts("Wave Ring costs 289 000", [chain, ring]), [ring]);
+});

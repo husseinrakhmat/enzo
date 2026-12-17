@@ -1,3 +1,4 @@
+import { tokens } from "./normalize";
 import type { ProductCard } from "./tools";
 
 // Agentning bitta javobidan o'lchovlar va mijozga yuboriladigan kartalarni ajratadi.
@@ -36,9 +37,25 @@ export function summarizeRun(steps: ReadonlyArray<StepLike>, usage?: UsageLike):
 
 /** Matnda nomi tilga olingan mahsulotlarni qoldiradi (agent 5 ta topib, 2 tasini tavsiya qilgan bo'lishi mumkin). */
 export function mentionedProducts(text: string, products: ProductCard[], max = 3): ProductCard[] {
-  const low = text.toLowerCase();
-  const named = products.filter((p) => Object.values(p.title).some((t) => t && low.includes(t.toLowerCase())));
-  return (named.length ? named : products).slice(0, max);
+  const words = tokens(text);
+  const scored = products.map((p) => ({ p, score: Math.max(...Object.values(p.title).map((t) => titleScore(t ?? "", words))) }));
+  const full = scored.filter((x) => x.score === 1);
+  const named = full.length ? full : scored.filter((x) => x.score >= 0.6);
+  return (named.length ? named.sort((a, b) => b.score - a.score).map((x) => x.p) : products).slice(0, max);
+}
+
+/** Sarlavha so'zlarining qanchasi matnda bor (o'zbekcha qo'shimcha va undosh almashuvi bilan: "uzuk" ↔ "uzugimiz"). */
+function titleScore(title: string, words: string[]): number {
+  const parts = tokens(title).filter((t) => t.length >= 3);
+  if (!parts.length) return 0;
+  const hit = parts.filter((t) => words.some((w) => commonPrefix(t, w) >= Math.max(3, Math.min(t.length, w.length) - 1)));
+  return hit.length / parts.length;
+}
+
+function commonPrefix(a: string, b: string): number {
+  let i = 0;
+  while (i < a.length && i < b.length && a[i] === b[i]) i++;
+  return i;
 }
 
 /** Tarixni qisqartiradi, lekin vosita chaqiruvi va natijasini ajratib qo'ymaydi: har doim mijoz xabaridan boshlanadi. */

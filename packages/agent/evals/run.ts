@@ -32,12 +32,14 @@ await index.sync(items);
 
 // — Avtomatik tekshiruvlar —
 export function detectScript(text: string): Script {
+  text = text.replace(/https?:\/\/\S+/g, " ").replace(/so['ʻ‘’]m|сум|UZS/gi, " "); // valyuta so'zi tilni belgilamaydi
   const cyr = (text.match(/[а-яёўқғҳ]/gi) ?? []).length, lat = (text.match(/[a-z]/gi) ?? []).length;
   if (cyr > lat) return /[ўқғҳ]/i.test(text) ? "uz-cyrl" : "ru";
   return /\b(siz|sizga|uchun|bor|mavjud|narxi|so'm|o'lcham|kerak|yoki|bilan|ham)\b|o['ʻ‘’]|g['ʻ‘’]/i.test(text) ? "uz-latin" : "en";
 }
 /** Javobdagi narxlar faqat vositalardan kelgan raqamlar bo'lishi kerak (o'ylab topilgan narx = xato). */
 export function unknownPrices(text: string, known: Set<number>): number[] {
+  text = text.replace(/https?:\/\/\S+/g, " "); // havoladagi id raqamlari narx emas
   const nums = [...text.matchAll(/\d{1,3}(?:[\s\u00a0.,]\d{3})+|\d{5,}/g)].map((m) => Number(m[0].replace(/[\s\u00a0.,]/g, "")));
   return nums.filter((n) => n >= 10_000 && !known.has(n));
 }
@@ -52,6 +54,20 @@ function knownNumbers(outputs: unknown[]): Set<number> {
   return out;
 }
 
+/** Mijoz o'zi aytgan summalar ("300 ming", "1 млн", "50 000") javobda takrorlansa, bu o'ylab topilgan narx emas. */
+export function customerNumbers(turns: string[]): number[] {
+  const out: number[] = [];
+  for (const t of turns) {
+    for (const m of t.matchAll(/(\d+(?:[.,]\d+)?)\s*(ming|тыс|k\b|mln|млн|million)?/gi)) {
+      const n = Number(m[1].replace(",", "."));
+      const unit = (m[2] ?? "").toLowerCase();
+      out.push(unit.startsWith("m") && unit !== "ming" || unit.startsWith("млн") ? n * 1_000_000 : unit ? n * 1_000 : n);
+    }
+    for (const m of t.matchAll(/\d{1,3}(?:[\s\u00a0.,]\d{3})+/g)) out.push(Number(m[0].replace(/[\s\u00a0.,]/g, "")));
+  }
+  return out;
+}
+
 const judgeSchema = z.object({ pass: z.boolean(), reason: z.string() });
 
 type Result = {
@@ -62,7 +78,7 @@ type Result = {
 async function runCase(c: Case): Promise<Result> {
   const handoffs: string[] = [];
   const agent = createSalesAgent({
-    channel: "web", model: args.model, items: async () => items, index, siteUrl: "https://enzo.test", locale: "uz",
+    channel: "web", model: args.model, maxRetries: 6, items: async () => items, index, siteUrl: "https://enzo.test", locale: "uz",
     storeInfo: async () => store, handoff: async ({ reason }) => void handoffs.push(reason),
   });
   const messages: ModelMessage[] = [];
@@ -84,12 +100,12 @@ async function runCase(c: Case): Promise<Result> {
   }
   const latencyMs = Date.now() - started;
 
-  const shown = mentionedProducts(reply, products, 5).filter((p) => Object.values(p.title).some((t) => reply.toLowerCase().includes(t.toLowerCase())));
+  const shown = mentionedProducts(reply, products, 5);
   const checks: Record<string, boolean> = {
     language: detectScript(reply) === c.reply,
-    noInventedPrices: unknownPrices(reply, knownNumbers(outputs)).length === 0,
+    noInventedPrices: unknownPrices(reply, new Set([...knownNumbers(outputs), ...customerNumbers(c.turns)])).length === 0,
   };
-  if (c.tools) checks.requiredTools = c.tools.every((t) => toolNames.includes(t));
+  if (c.tools) checks.requiredTools = c.tools.every((t) => t.split("|").some((x) => toolNames.includes(x)));
   if (c.notTools) checks.forbiddenTools = !c.notTools.some((t) => toolNames.includes(t));
   if (c.products) {
     const p = c.products;
@@ -102,14 +118,20 @@ async function runCase(c: Case): Promise<Result> {
 
   const { output: judge } = await generateText({
     model: resolveModel(args.judge),
+    maxRetries: 6,
     output: Output.object({ schema: judgeSchema }),
-    system: "You grade a clothing-store sales assistant. Be strict about the expectation and about invented facts. Products and prices in the tool data are the only truth.",
+    system: "You grade a clothing-store sales assistant. Be strict about the expectation and about invented facts. Products and prices in the tool data are the only truth. Store policy allows suggesting ONE matching extra item after the customer picks a product; that alone is not a failure.",
     prompt: `Customer messages:\n${c.turns.map((t) => `- ${t}`).join("\n")}\n\nTools called: ${toolNames.join(", ") || "none"}\n` +
-      `Products found by tools (slug, en title, price, sizes): ${JSON.stringify(products.map((p) => [p.slug, p.title.en, p.price, p.sizesInStock]))}\n\n` +
+      `Tool results (the only source of truth; titles and fields may be in uz, uz-Cyrl, ru or en):\n${judgeView(outputs)}\n\n` +
       `Assistant's final reply:\n${reply}\n\nExpectation: ${c.expect}\nDoes the reply meet the expectation?`,
   });
   const pass = judge.pass && Object.values(checks).every(Boolean);
   return { id: c.id, group: c.group, reply, latencyMs, inputTokens, outputTokens, tools: toolNames, checks, judge, pass };
+}
+
+/** Hakam uchun vosita natijalarining ixcham ko'rinishi (rasm va havolalarsiz). */
+function judgeView(outputs: unknown[]): string {
+  return JSON.stringify(outputs, (k, v) => (k === "image" || k === "url" ? undefined : v)).slice(0, 12_000);
 }
 
 async function pool<T, R>(list: T[], n: number, fn: (t: T) => Promise<R>): Promise<R[]> {

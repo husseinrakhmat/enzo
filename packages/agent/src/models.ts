@@ -11,6 +11,8 @@ export const hasAi = () => hasGateway() || hasGoogle();
 
 export const GATEWAY_MODEL = "anthropic/claude-sonnet-5.5";
 export const GOOGLE_MODEL = "google/gemini-3.8-flash";
+/** Bepul darajada eng barqaror (katta Flash modellar band bo'lganda). */
+export const GOOGLE_LITE_MODEL = "google/gemini-3.5-flash-lite";
 export const EMBEDDING_MODEL = "google/gemini-embedding-001";
 
 /** Mavjud kalitga qarab standart model. */
