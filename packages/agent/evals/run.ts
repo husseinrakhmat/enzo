@@ -4,7 +4,8 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { generateText, Output, type ModelMessage } from "ai";
 import { z } from "zod";
-import { createSalesAgent, DEFAULT_MODEL, gatewayEmbedder } from "../src/agent";
+import { aiEmbedder, createSalesAgent } from "../src/agent";
+import { defaultModel, hasGateway, resolveModel } from "../src/models";
 import { mentionedProducts, summarizeRun } from "../src/run";
 import { CatalogIndex } from "../src/search";
 import type { ProductCard } from "../src/tools";
@@ -12,10 +13,11 @@ import type { AgentItem, StoreInfo } from "../src/types";
 import { assertFixture, cases, type Case, type Script } from "./cases";
 
 const { values: args } = parseArgs({ options: {
-  model: { type: "string", default: DEFAULT_MODEL },
-  judge: { type: "string", default: "anthropic/claude-haiku-5.5" },
+  model: { type: "string", default: defaultModel() },
+  // Gemini bepul darajasida so'rovlar/daqiqa cheklangan, shuning uchun parallellik kichik.
+  judge: { type: "string", default: hasGateway() ? "anthropic/claude-haiku-5.5" : "google/gemini-3.6-flash" },
   only: { type: "string" },
-  concurrency: { type: "string", default: "4" },
+  concurrency: { type: "string", default: hasGateway() ? "4" : "1" },
 } });
 
 const items: AgentItem[] = JSON.parse(readFileSync(new URL("./catalog.json", import.meta.url), "utf8"));
@@ -25,7 +27,7 @@ const store: StoreInfo = {
   delivery: [{ region: "tashkent_city", fee: 25_000, freeFrom: 500_000 }, { region: "*", fee: 45_000, freeFrom: 1_000_000 }],
   returnDays: 14,
 };
-const index = new CatalogIndex(gatewayEmbedder());
+const index = new CatalogIndex(aiEmbedder());
 await index.sync(items);
 
 // — Avtomatik tekshiruvlar —
@@ -99,7 +101,7 @@ async function runCase(c: Case): Promise<Result> {
   }
 
   const { output: judge } = await generateText({
-    model: args.judge,
+    model: resolveModel(args.judge),
     output: Output.object({ schema: judgeSchema }),
     system: "You grade a clothing-store sales assistant. Be strict about the expectation and about invented facts. Products and prices in the tool data are the only truth.",
     prompt: `Customer messages:\n${c.turns.map((t) => `- ${t}`).join("\n")}\n\nTools called: ${toolNames.join(", ") || "none"}\n` +

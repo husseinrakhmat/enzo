@@ -1,10 +1,9 @@
 import { embedMany, isStepCount, ToolLoopAgent, type GenerateTextOnEndCallback } from "ai";
+import { defaultModel, EMBEDDING_MODEL, resolveEmbeddingModel, resolveModel } from "./models";
 import type { Embedder } from "./search";
 import { createTools, type AgentDeps } from "./tools";
 import type { Channel } from "./types";
 
-export const DEFAULT_MODEL = "anthropic/claude-sonnet-5.5";
-export const DEFAULT_EMBEDDING_MODEL = "google/gemini-embedding-001";
 
 const CHANNEL_STYLE: Record<Channel, string> = {
   web: "You are the chat widget on the ENZO website. Product cards are shown automatically under your message for every product returned by search_products or get_product, so do not paste URLs or image links for them.",
@@ -45,9 +44,9 @@ export type SalesAgentOptions = AgentDeps & {
   onEnd?: GenerateTextOnEndCallback;
 };
 
-export function createSalesAgent({ channel, model = DEFAULT_MODEL, maxSteps = 8, onEnd, ...deps }: SalesAgentOptions) {
+export function createSalesAgent({ channel, model = defaultModel(), maxSteps = 8, onEnd, ...deps }: SalesAgentOptions) {
   return new ToolLoopAgent({
-    model,
+    model: resolveModel(model),
     instructions: instructions(channel),
     tools: createTools(deps),
     stopWhen: isStepCount(maxSteps),
@@ -57,7 +56,8 @@ export function createSalesAgent({ channel, model = DEFAULT_MODEL, maxSteps = 8,
 
 export type SalesAgent = ReturnType<typeof createSalesAgent>;
 
-/** Vercel AI Gateway orqali embedding (kalit yo'q bo'lsa qidiruv faqat kalit so'z bilan ishlaydi). */
-export function gatewayEmbedder(model = DEFAULT_EMBEDDING_MODEL): Embedder {
-  return async (values) => (await embedMany({ model, values, maxParallelCalls: 2 })).embeddings;
+/** Embedding (Gateway yoki Gemini API orqali). Kalit yo'q bo'lsa qidiruv faqat kalit so'z bilan ishlaydi. */
+export function aiEmbedder(model = EMBEDDING_MODEL): Embedder {
+  const m = resolveEmbeddingModel(model);
+  return async (values) => (await embedMany({ model: m, values, maxParallelCalls: 2 })).embeddings;
 }

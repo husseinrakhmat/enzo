@@ -1,14 +1,14 @@
 import "server-only";
 import { createHash } from "node:crypto";
-import { CatalogIndex, DEFAULT_MODEL, gatewayEmbedder, type AgentItem, type Channel, type OrderSummary, type RunSummary, type StoreInfo } from "@enzo/agent";
+import { aiEmbedder, CatalogIndex, defaultModel, hasAi as aiConfigured, type AgentItem, type Channel, type OrderSummary, type RunSummary, type StoreInfo } from "@enzo/agent";
 import { locales, type Locale } from "@enzo/core/i18n";
 import { listZones } from "@/features/orders/zones";
 import { RETURN_DAYS } from "@/features/returns/window";
 import { getShop } from "@/features/shop/repository";
 import { createAdminClient } from "@/lib/supabase/admin";
 
-export const AGENT_MODEL = process.env.AI_AGENT_MODEL ?? DEFAULT_MODEL;
-export const hasAi = Boolean(process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN);
+export const AGENT_MODEL = process.env.AI_AGENT_MODEL ?? defaultModel();
+export const hasAi = aiConfigured();
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
 const canPersist = Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY);
 
@@ -27,7 +27,7 @@ export async function agentItems(): Promise<AgentItem[]> {
 }
 
 // Vektorlar xotirada: bitta server nusxasi ichida katalog o'zgarmaguncha qayta hisoblanmaydi.
-export const catalogIndex = new CatalogIndex(hasAi ? gatewayEmbedder(process.env.AI_EMBEDDING_MODEL) : null);
+export const catalogIndex = new CatalogIndex(hasAi ? aiEmbedder(process.env.AI_EMBEDDING_MODEL) : null);
 
 export async function storeInfo(): Promise<StoreInfo> {
   const zones = await listZones();

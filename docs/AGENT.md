@@ -32,7 +32,7 @@ O'zbek (lotin va kirill), rus va ingliz tillarida, aralash tilda yozilgan xabarl
 
 | O'zgaruvchi | Vazifasi |
 |---|---|
-| `AI_GATEWAY_API_KEY` | Vercel AI Gateway kaliti (Vercel'da OIDC orqali avtomatik) |
+| `AI_GATEWAY_API_KEY` (yoki kartasiz: `GOOGLE_GENERATIVE_AI_API_KEY`) | Vercel AI Gateway kaliti (Vercel'da OIDC orqali avtomatik) |
 | `AI_AGENT_MODEL` | Standart: `anthropic/claude-sonnet-5.5` |
 | `AI_EMBEDDING_MODEL` | Standart: `google/gemini-embedding-001` |
 | `SUPABASE_SERVICE_ROLE_KEY` | Suhbatlar va o'lchovlarni saqlash uchun |
