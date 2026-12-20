@@ -65,3 +65,16 @@ test("mentionedProducts: o'zbekcha qo'shimchali nomni taniydi", async () => {
   assert.deepEqual(mentionedProducts(`"To'lqin" uzugimiz bor — 289 000 so'm`, [chain, ring]), [ring]);
   assert.deepEqual(mentionedProducts("Wave Ring costs 289 000", [chain, ring]), [ring]);
 });
+
+test("CatalogIndex: embedding xatosida kalit so'z bilan qidiradi", async () => {
+  const items = [
+    { slug: "qora-slim-jinsi", title: { uz: "Qora slim jinsi", "uz-Cyrl": "Қора слим жинси", ru: "Чёрные джинсы слим", en: "Black slim jeans" } },
+    { slug: "oq-koylak", title: { uz: "Oq ko'ylak", "uz-Cyrl": "Оқ кўйлак", ru: "Белая рубашка", en: "White shirt" } },
+  ].map((x) => ({ ...x, description: x.title, material: x.title, color: x.title, category: "bottoms", gender: "men", price: 1, compare: null, image: "", variants: [{ id: x.slug, size: "M", stock: 1 }] })) as unknown as AgentItem[];
+  let calls = 0;
+  const index = new CatalogIndex(async () => { calls++; throw new Error("quota"); });
+  const found = await index.search(items, "qora jinsi");
+  assert.equal(found[0].slug, "qora-slim-jinsi");
+  await index.search(items, "oq ko'ylak");
+  assert.equal(calls, 1, "limit tugaganda har so'rovda qayta urinmaydi");
+});

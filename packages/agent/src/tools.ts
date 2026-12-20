@@ -52,15 +52,34 @@ export function createTools(deps: AgentDeps) {
       inputSchema: z.object({
         query: z.string().describe("What the customer wants, in their own words, e.g. 'issiq qishki palto' or 'платье на свадьбу'"),
         category: z.enum(["shirts", "knit", "outer", "bottoms", "acc"]).optional(),
-        gender: z.enum(["men", "women", "kids"]).optional(),
+        gender: z.enum(["men", "women", "kids"]).optional().describe("Only if the customer said who it is for. Never guess from the product type or wording."),
         minPrice: z.number().int().nonnegative().optional().describe("In UZS (so'm)"),
         maxPrice: z.number().int().positive().optional().describe("In UZS (so'm). 1 mln = 1000000"),
         size: z.enum(SIZES).optional(),
         limit: z.number().int().min(1).max(8).default(4),
       }),
       execute: async ({ query, limit, ...filters }) => {
-        const found = await deps.index.search(await deps.items(), query, filters, limit);
-        return { count: found.length, products: found.map((i) => card(i, deps)) };
+        const items = await deps.items();
+        const found = await deps.index.search(items, query, filters, limit);
+        if (!found.length && filters.maxPrice) {
+          // Byudjetga hech narsa sig'masa: shu so'rovga mos eng arzon haqiqiy variantlarni narxi bilan qaytaramiz.
+          const above = await deps.index.search(items, query, { ...filters, maxPrice: undefined }, 8);
+          const cheapest = above.sort((a, b) => a.price - b.price).slice(0, 2);
+          return {
+            count: 0, products: cheapest.map((i) => card(i, deps)),
+            note: "Nothing matches within maxPrice. These are the cheapest matching items above the budget: say so honestly and show at least one with its real price.",
+          };
+        }
+        if (!filters.gender) return { count: found.length, products: found.map((i) => card(i, deps)) };
+        // Model jinsni noto'g'ri taxmin qilsa, aniq mos mahsulot yo'qolmasin: boshqa jinsdagi eng yaxshi mosliklarni alohida qaytaramiz.
+        const seen = new Set(found.map((i) => i.slug));
+        const broad = await deps.index.search(items, query, { ...filters, gender: undefined }, limit);
+        const otherGender = broad.filter((i) => !seen.has(i.slug)).slice(0, 2);
+        return {
+          count: found.length,
+          products: [...found, ...otherGender].map((i) => card(i, deps)),
+          ...(otherGender.length && { note: `Products with gender other than "${filters.gender}" are included because they match the query; mention them if the customer did not say who it is for.` }),
+        };
       },
     }),
 

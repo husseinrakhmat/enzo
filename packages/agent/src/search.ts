@@ -59,6 +59,7 @@ export function keywordScore(query: string[], doc: string[]): number {
 export class CatalogIndex {
   private docs = new Map<string, { tokens: string[]; vector: number[] | null }>();
   private signature = "";
+  private embedRetryAt = 0; // embedding xizmati rad etsa (masalan, bepul limit), shu vaqtgacha faqat kalit so'z bilan ishlaymiz
 
   constructor(private embed: Embedder | null) {}
 
@@ -67,9 +68,25 @@ export class CatalogIndex {
     const texts = items.map(documentOf);
     const signature = items.map((i, k) => `${i.slug}:${texts[k].length}`).join(",");
     if (signature === this.signature) return;
-    const vectors = this.embed ? await this.embed(texts) : null;
+    if (this.docs.size && signature === this.pendingSignature && Date.now() < this.embedRetryAt) return;
+    const vectors = await this.tryEmbed(texts);
     this.docs = new Map(items.map((item, k) => [item.slug, { tokens: tokens(texts[k]), vector: vectors?.[k] ?? null }]));
-    this.signature = signature;
+    if (vectors || !this.embed) this.signature = signature;
+    else this.pendingSignature = signature; // vektorsiz indeks: keyinroq qayta urinamiz
+  }
+
+  private pendingSignature = "";
+
+  /** Embedding xatosi qidiruvni to'xtatmaydi: kalit so'z bo'yicha qidiruv davom etadi, bir daqiqadan keyin qayta uriniladi. */
+  private async tryEmbed(values: string[]): Promise<number[][] | null> {
+    if (!this.embed || Date.now() < this.embedRetryAt) return null;
+    try {
+      return await this.embed(values);
+    } catch (e) {
+      this.embedRetryAt = Date.now() + 60_000;
+      console.warn("embedding unavailable, keyword search only:", (e as Error).message.slice(0, 200));
+      return null;
+    }
   }
 
   async search(items: AgentItem[], query: string, filters: SearchFilters = {}, limit = 5): Promise<AgentItem[]> {
@@ -77,7 +94,7 @@ export class CatalogIndex {
     const pool = items.filter((i) => matchesFilters(i, filters));
     if (!pool.length) return [];
     const q = tokens(query);
-    const qVector = this.embed && normalize(query) ? (await this.embed([query]))[0] : null;
+    const qVector = normalize(query) ? ((await this.tryEmbed([query]))?.[0] ?? null) : null;
     return pool
       .map((item) => {
         const doc = this.docs.get(item.slug);

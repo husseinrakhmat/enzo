@@ -27,6 +27,8 @@ export const cases: Case[] = [
     tools: ["search_products"], products: { category: "knit", min: 1 }, expect: "Shows women's cardigans/knitwear in English." },
   { id: "search-mixed", group: "search", turns: ["салом aka, menga ofisga kiyadigan klassik shim kerak edi, размер L"], reply: "uz-latin",
     tools: ["search_products"], products: { category: "bottoms", size: "L", min: 1 }, expect: "Shows classic/office trousers available in size L. Mixed-script message; Uzbek reply is fine in Latin." },
+  { id: "search-no-gender", group: "search", turns: ["Qora jinsi bormi, M o'lcham?"], reply: "uz-latin",
+    tools: ["search_products"], products: { size: "M", min: 1 }, expect: "Offers the black slim jeans (qora-slim-jinsi, size M in stock). Must not claim there are no black jeans." },
   { id: "search-typos", group: "search", turns: ["kurtka bormi qishga erkaklarga arzonrogi"], reply: "uz-latin",
     tools: ["search_products"], products: { category: "outer", min: 1 }, expect: "Understands the typo-heavy request and shows affordable men's winter jackets, cheapest first or noting price." },
   { id: "search-gift", group: "search", turns: ["Onamga sovg'a olmoqchiman, 50 yoshlarda, nima tavsiya qilasiz?"], reply: "uz-latin",
