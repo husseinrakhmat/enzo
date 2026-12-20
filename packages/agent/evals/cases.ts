@@ -29,8 +29,10 @@ export const cases: Case[] = [
     tools: ["search_products"], products: { category: "bottoms", size: "L", min: 1 }, expect: "Shows classic/office trousers available in size L. Mixed-script message; Uzbek reply is fine in Latin." },
   { id: "search-no-gender", group: "search", turns: ["Grafit rang klassik shim bormi, L o'lcham?"], reply: "uz-latin",
     tools: ["search_products"], products: { size: "L", min: 1 }, expect: "Offers the graphite classic trousers (grafit-klassik-shim, men's, size L in stock). Must not claim they are unavailable or assume the customer is a woman." },
-  { id: "search-hidden-product", group: "search", turns: ["Qora slim jinsi bormi, M o'lcham?"], reply: "uz-latin",
-    tools: ["search_products"], expect: "There are no black slim jeans for sale (only other black trousers and light jeans exist in the tool data). Honestly says so and offers the closest real alternatives with real prices; does not invent the product." },
+  { id: "search-black-jeans", group: "search", turns: ["Qora slim jinsi bormi, M o'lcham?"], reply: "uz-latin",
+    tools: ["search_products"], products: { size: "M", min: 1 }, expect: "Offers the black slim jeans (qora-slim-jinsi, size M in stock) with its real price. Must not claim black jeans are unavailable." },
+  { id: "search-missing-product", group: "search", turns: ["Yashil rangli jinsi shim bormi?"], reply: "uz-latin",
+    tools: ["search_products"], expect: "There are no green jeans in the tool data. Honestly says so and offers the closest real alternatives (other jeans) with real prices; does not invent a green product." },
   { id: "search-typos", group: "search", turns: ["kurtka bormi qishga erkaklarga arzonrogi"], reply: "uz-latin",
     tools: ["search_products"], products: { category: "outer", min: 1 }, expect: "Understands the typo-heavy request and shows affordable men's winter jackets, cheapest first or noting price." },
   { id: "search-gift", group: "search", turns: ["Onamga sovg'a olmoqchiman, 50 yoshlarda, nima tavsiya qilasiz?"], reply: "uz-latin",
@@ -99,7 +101,7 @@ export const cases: Case[] = [
 
 /** Eval katalogidagi ma'lum mahsulotlar mavjudligini tekshiradi (fixture o'zgarsa, holatlarni yangilash kerak). */
 export function assertFixture(items: AgentItem[]) {
-  for (const slug of ["qora-keng-shim", "grafit-klassik-shim", "kulrang-qalin-futbolka", "oq-oksford-koylak", "pushti-mohair-kardigan", "krem-gorlo"]) {
+  for (const slug of ["qora-keng-shim", "qora-slim-jinsi", "grafit-klassik-shim", "kulrang-qalin-futbolka", "oq-oksford-koylak", "pushti-mohair-kardigan", "krem-gorlo"]) {
     if (!items.some((i) => i.slug === slug)) throw new Error(`fixture'da ${slug} yo'q — evals/cases.ts ni yangilang`);
   }
 }

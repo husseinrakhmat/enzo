@@ -1,5 +1,407 @@
 [
  {
+  "slug": "oversize-oq-futbolka",
+  "title": {
+   "uz": "Oq oversize futbolka",
+   "uz-Cyrl": "Оқ оверсайз футболка",
+   "ru": "Белая футболка оверсайз",
+   "en": "White oversized T-shirt"
+  },
+  "description": {
+   "uz": "100% paxta, erkin bichim.",
+   "uz-Cyrl": "100% пахта, эркин бичим.",
+   "ru": "100% хлопок, свободный крой.",
+   "en": "100% cotton, relaxed fit."
+  },
+  "material": {
+   "uz": "paxta",
+   "uz-Cyrl": "paxta",
+   "ru": "paxta",
+   "en": "paxta"
+  },
+  "color": {
+   "uz": "",
+   "uz-Cyrl": "",
+   "ru": "",
+   "en": ""
+  },
+  "category": "shirts",
+  "gender": "men",
+  "price": 149000,
+  "compare": null,
+  "image": "/catalog/m-white-oversized-tee.webp",
+  "variants": [
+   {
+    "id": "cbd209ed-70b8-4a38-89f7-2b0786a7f54b",
+    "size": "S",
+    "stock": 25
+   },
+   {
+    "id": "fa4f5303-5135-4122-9be0-ea22b434be19",
+    "size": "M",
+    "stock": 25
+   },
+   {
+    "id": "e9adee2f-ed20-45cd-8c1d-ec045e39143b",
+    "size": "L",
+    "stock": 25
+   },
+   {
+    "id": "883627cf-760d-4c27-864b-0343720f70c0",
+    "size": "XL",
+    "stock": 25
+   }
+  ]
+ },
+ {
+  "slug": "klassik-oq-koylak",
+  "title": {
+   "uz": "Klassik oq ko'ylak",
+   "uz-Cyrl": "Классик оқ кўйлак",
+   "ru": "Классическая белая рубашка",
+   "en": "Classic white shirt"
+  },
+  "description": {
+   "uz": "Ofis uchun slim-fit ko'ylak.",
+   "uz-Cyrl": "Офис учун слим-фит кўйлак.",
+   "ru": "Рубашка slim-fit для офиса.",
+   "en": "A slim-fit office shirt."
+  },
+  "material": {
+   "uz": "paxta",
+   "uz-Cyrl": "paxta",
+   "ru": "paxta",
+   "en": "paxta"
+  },
+  "color": {
+   "uz": "",
+   "uz-Cyrl": "",
+   "ru": "",
+   "en": ""
+  },
+  "category": "shirts",
+  "gender": "men",
+  "price": 289000,
+  "compare": null,
+  "image": "/catalog/m-white-classic-shirt.webp",
+  "variants": [
+   {
+    "id": "8639ce8c-1a4c-4794-bf8b-555a3d1c5395",
+    "size": "S",
+    "stock": 25
+   },
+   {
+    "id": "fbcedbcc-97ea-4a84-ae9b-65b7be20af31",
+    "size": "M",
+    "stock": 25
+   },
+   {
+    "id": "bab5f1a7-f30d-41aa-868c-e45922fe3c09",
+    "size": "L",
+    "stock": 25
+   },
+   {
+    "id": "6ca09648-cd24-414a-988a-dd031746b37c",
+    "size": "XL",
+    "stock": 25
+   }
+  ]
+ },
+ {
+  "slug": "qora-slim-jinsi",
+  "title": {
+   "uz": "Qora slim jinsi",
+   "uz-Cyrl": "Қора слим жинси",
+   "ru": "Чёрные джинсы slim",
+   "en": "Black slim jeans"
+  },
+  "description": {
+   "uz": "Cho'ziluvchan denim.",
+   "uz-Cyrl": "Чўзилувчан деним.",
+   "ru": "Эластичный деним.",
+   "en": "Stretch denim."
+  },
+  "material": {
+   "uz": "denim",
+   "uz-Cyrl": "denim",
+   "ru": "denim",
+   "en": "denim"
+  },
+  "color": {
+   "uz": "",
+   "uz-Cyrl": "",
+   "ru": "",
+   "en": ""
+  },
+  "category": "bottoms",
+  "gender": "men",
+  "price": 349000,
+  "compare": null,
+  "image": "/catalog/m-black-slim-jeans.webp",
+  "variants": [
+   {
+    "id": "30d46682-fb3e-4a32-a458-9c44e8868c16",
+    "size": "S",
+    "stock": 25
+   },
+   {
+    "id": "aef034a6-035f-4cb8-9f9a-1f1f78ad98a8",
+    "size": "M",
+    "stock": 25
+   },
+   {
+    "id": "0e440e78-1955-422a-9024-d2aaa337776a",
+    "size": "L",
+    "stock": 25
+   },
+   {
+    "id": "06511179-2606-445a-ae6e-0b96778a6b95",
+    "size": "XL",
+    "stock": 25
+   }
+  ]
+ },
+ {
+  "slug": "bej-chino-shim",
+  "title": {
+   "uz": "Bej chino shim",
+   "uz-Cyrl": "Беж чино шим",
+   "ru": "Бежевые чиносы",
+   "en": "Beige chinos"
+  },
+  "description": {
+   "uz": "Smart-casual uslub.",
+   "uz-Cyrl": "Смарт-кэжуал услуб.",
+   "ru": "Стиль смарт-кэжуал.",
+   "en": "Smart-casual style."
+  },
+  "material": {
+   "uz": "paxta",
+   "uz-Cyrl": "paxta",
+   "ru": "paxta",
+   "en": "paxta"
+  },
+  "color": {
+   "uz": "",
+   "uz-Cyrl": "",
+   "ru": "",
+   "en": ""
+  },
+  "category": "bottoms",
+  "gender": "men",
+  "price": 319000,
+  "compare": null,
+  "image": "/catalog/m-beige-chinos.webp",
+  "variants": [
+   {
+    "id": "c9e22571-60d5-4bcc-9b48-dcac7c1d812b",
+    "size": "S",
+    "stock": 25
+   },
+   {
+    "id": "9192726a-915a-41f8-a2d6-070ca1c6ef7b",
+    "size": "M",
+    "stock": 25
+   },
+   {
+    "id": "5f684fcd-d187-4b96-b897-4e145927566a",
+    "size": "L",
+    "stock": 25
+   },
+   {
+    "id": "9ed19dd1-b247-4726-bfdd-fb4356a3eab9",
+    "size": "XL",
+    "stock": 25
+   }
+  ]
+ },
+ {
+  "slug": "oq-bluzka",
+  "title": {
+   "uz": "Oq bluzka",
+   "uz-Cyrl": "Оқ блузка",
+   "ru": "Белая блузка",
+   "en": "White blouse"
+  },
+  "description": {
+   "uz": "Ofis va kundalik uchun.",
+   "uz-Cyrl": "Офис ва кундалик учун.",
+   "ru": "Для офиса и на каждый день.",
+   "en": "For the office and every day."
+  },
+  "material": {
+   "uz": "viskoza",
+   "uz-Cyrl": "viskoza",
+   "ru": "viskoza",
+   "en": "viskoza"
+  },
+  "color": {
+   "uz": "",
+   "uz-Cyrl": "",
+   "ru": "",
+   "en": ""
+  },
+  "category": "shirts",
+  "gender": "women",
+  "price": 259000,
+  "compare": null,
+  "image": "/catalog/w-white-blouse.webp",
+  "variants": [
+   {
+    "id": "eebd10b7-29d7-4319-9c95-395dc80afbb9",
+    "size": "S",
+    "stock": 25
+   },
+   {
+    "id": "7a72b11c-de13-4eeb-9d84-890fc9da6806",
+    "size": "M",
+    "stock": 25
+   },
+   {
+    "id": "e72c575d-d728-418c-917c-63c27dabea9e",
+    "size": "L",
+    "stock": 25
+   },
+   {
+    "id": "d8c1e430-480b-4daf-aeae-63ece5387240",
+    "size": "XL",
+    "stock": 25
+   }
+  ]
+ },
+ {
+  "slug": "ayollar-trench",
+  "title": {
+   "uz": "Bej trench",
+   "uz-Cyrl": "Беж тренч",
+   "ru": "Бежевый тренч",
+   "en": "Beige trench coat"
+  },
+  "description": {
+   "uz": "Klassik trench palto.",
+   "uz-Cyrl": "Классик тренч пальто.",
+   "ru": "Классический тренч.",
+   "en": "A classic trench coat."
+  },
+  "material": {
+   "uz": "paxta",
+   "uz-Cyrl": "paxta",
+   "ru": "paxta",
+   "en": "paxta"
+  },
+  "color": {
+   "uz": "",
+   "uz-Cyrl": "",
+   "ru": "",
+   "en": ""
+  },
+  "category": "outer",
+  "gender": "women",
+  "price": 1090000,
+  "compare": null,
+  "image": "/catalog/w-beige-trench.webp",
+  "variants": [
+   {
+    "id": "d9489c70-6854-4cd2-8b69-5a59d8cc6371",
+    "size": "S",
+    "stock": 25
+   },
+   {
+    "id": "a2b4455d-0d74-42d6-91df-c9f6002e6e99",
+    "size": "M",
+    "stock": 25
+   },
+   {
+    "id": "f78e60bf-1e8c-467a-86bd-a6cdb00f1d98",
+    "size": "L",
+    "stock": 25
+   },
+   {
+    "id": "665eb7f2-036e-4d4f-b068-d577e9ee2059",
+    "size": "XL",
+    "stock": 25
+   }
+  ]
+ },
+ {
+  "slug": "jun-sharf",
+  "title": {
+   "uz": "Jun sharf",
+   "uz-Cyrl": "Жун шарф",
+   "ru": "Шерстяной шарф",
+   "en": "Wool scarf"
+  },
+  "description": {
+   "uz": "Issiq, yumshoq sharf.",
+   "uz-Cyrl": "Иссиқ, юмшоқ шарф.",
+   "ru": "Тёплый, мягкий шарф.",
+   "en": "A warm, soft scarf."
+  },
+  "material": {
+   "uz": "jun",
+   "uz-Cyrl": "jun",
+   "ru": "jun",
+   "en": "jun"
+  },
+  "color": {
+   "uz": "",
+   "uz-Cyrl": "",
+   "ru": "",
+   "en": ""
+  },
+  "category": "acc",
+  "gender": null,
+  "price": 179000,
+  "compare": null,
+  "image": "/catalog/a-camel-wool-scarf.webp",
+  "variants": [
+   {
+    "id": "6616d6b8-b78c-4052-9327-380948bd4fe2",
+    "size": "ONE",
+    "stock": 25
+   }
+  ]
+ },
+ {
+  "slug": "kepka",
+  "title": {
+   "uz": "Kepka",
+   "uz-Cyrl": "Кепка",
+   "ru": "Кепка",
+   "en": "Cap"
+  },
+  "description": {
+   "uz": "Paxta kepka.",
+   "uz-Cyrl": "Пахта кепка.",
+   "ru": "Хлопковая кепка.",
+   "en": "A cotton cap."
+  },
+  "material": {
+   "uz": "paxta",
+   "uz-Cyrl": "paxta",
+   "ru": "paxta",
+   "en": "paxta"
+  },
+  "color": {
+   "uz": "",
+   "uz-Cyrl": "",
+   "ru": "",
+   "en": ""
+  },
+  "category": "acc",
+  "gender": null,
+  "price": 99000,
+  "compare": null,
+  "image": "/catalog/a-white-cap.webp",
+  "variants": [
+   {
+    "id": "8b8f54c7-1628-482a-87f4-9412a927d8e3",
+    "size": "ONE",
+    "stock": 25
+   }
+  ]
+ },
+ {
   "slug": "qora-klassik-shim",
   "title": {
    "uz": "Qora klassik shim",
@@ -261,6 +663,114 @@
     "id": "00ae94b9-5c39-485a-92b3-9cf7eb4ac2ad",
     "size": "XL",
     "stock": 12
+   }
+  ]
+ },
+ {
+  "slug": "jun-palto",
+  "title": {
+   "uz": "Jun palto",
+   "uz-Cyrl": "Жун пальто",
+   "ru": "Шерстяное пальто",
+   "en": "Wool coat"
+  },
+  "description": {
+   "uz": "Klassik uzun palto, 70% jun.",
+   "uz-Cyrl": "Классик узун пальто, 70% жун.",
+   "ru": "Классическое длинное пальто, 70% шерсть.",
+   "en": "A classic long coat, 70% wool."
+  },
+  "material": {
+   "uz": "jun",
+   "uz-Cyrl": "jun",
+   "ru": "jun",
+   "en": "jun"
+  },
+  "color": {
+   "uz": "",
+   "uz-Cyrl": "",
+   "ru": "",
+   "en": ""
+  },
+  "category": "outer",
+  "gender": "men",
+  "price": 1290000,
+  "compare": null,
+  "image": "/catalog/m-charcoal-wool-coat.webp",
+  "variants": [
+   {
+    "id": "b4de8469-73ef-4819-95ed-0b0fefc365ce",
+    "size": "S",
+    "stock": 25
+   },
+   {
+    "id": "0c5c3e65-fa98-41c2-b21f-be2239b28d7a",
+    "size": "M",
+    "stock": 25
+   },
+   {
+    "id": "d88e5a9c-d869-4ead-883d-d4940bd525e7",
+    "size": "L",
+    "stock": 25
+   },
+   {
+    "id": "56b97376-0d25-4f6f-baac-9592d6e3d0fb",
+    "size": "XL",
+    "stock": 25
+   }
+  ]
+ },
+ {
+  "slug": "denim-kurtka",
+  "title": {
+   "uz": "Denim kurtka",
+   "uz-Cyrl": "Деним куртка",
+   "ru": "Джинсовая куртка",
+   "en": "Denim jacket"
+  },
+  "description": {
+   "uz": "Klassik denim kurtka.",
+   "uz-Cyrl": "Классик деним куртка.",
+   "ru": "Классическая джинсовая куртка.",
+   "en": "A classic denim jacket."
+  },
+  "material": {
+   "uz": "denim",
+   "uz-Cyrl": "denim",
+   "ru": "denim",
+   "en": "denim"
+  },
+  "color": {
+   "uz": "",
+   "uz-Cyrl": "",
+   "ru": "",
+   "en": ""
+  },
+  "category": "outer",
+  "gender": null,
+  "price": 599000,
+  "compare": null,
+  "image": "/catalog/u-denim-jacket.webp",
+  "variants": [
+   {
+    "id": "0f89b71c-f959-4baf-b0ae-f33352ae2311",
+    "size": "S",
+    "stock": 25
+   },
+   {
+    "id": "60502fe1-c971-463d-8583-36e3b575b075",
+    "size": "M",
+    "stock": 25
+   },
+   {
+    "id": "4806f1c2-cc39-4f41-921e-325cf7a16181",
+    "size": "L",
+    "stock": 25
+   },
+   {
+    "id": "13386126-62e6-4c61-9a9a-b0330d46e80f",
+    "size": "XL",
+    "stock": 25
    }
   ]
  },
@@ -760,6 +1270,119 @@
     "id": "6386b773-7ea5-4238-b7bf-462523a6d848",
     "size": "L",
     "stock": 12
+   }
+  ]
+ },
+ {
+  "slug": "oq-krossovka",
+  "title": {
+   "uz": "Oq krossovka",
+   "uz-Cyrl": "Оқ кроссовка",
+   "ru": "Белые кроссовки",
+   "en": "White sneakers"
+  },
+  "description": {
+   "uz": "Charm, kundalik krossovka.",
+   "uz-Cyrl": "Чарм, кундалик кроссовка.",
+   "ru": "Кожаные кроссовки на каждый день.",
+   "en": "Everyday leather sneakers."
+  },
+  "material": {
+   "uz": "charm",
+   "uz-Cyrl": "charm",
+   "ru": "charm",
+   "en": "charm"
+  },
+  "color": {
+   "uz": "",
+   "uz-Cyrl": "",
+   "ru": "",
+   "en": ""
+  },
+  "category": "acc",
+  "gender": null,
+  "price": 699000,
+  "compare": null,
+  "image": "/catalog/sh-white-leather-sneakers.webp",
+  "variants": [
+   {
+    "id": "66193402-b41e-4ea4-b2df-ef6594989e13",
+    "size": "40",
+    "stock": 25
+   },
+   {
+    "id": "81cb48c4-5833-4ddb-8ea4-b5a8cba44624",
+    "size": "41",
+    "stock": 25
+   },
+   {
+    "id": "65cf691d-3e7b-40a7-bf04-a0e28588b45d",
+    "size": "42",
+    "stock": 25
+   },
+   {
+    "id": "e90a8756-d446-43e5-a765-f720a3e8b6fe",
+    "size": "43",
+    "stock": 25
+   },
+   {
+    "id": "ed78728d-36fb-4cd8-949e-deb93ea5e9ce",
+    "size": "44",
+    "stock": 25
+   }
+  ]
+ },
+ {
+  "slug": "ipak-yozgi-koylak",
+  "title": {
+   "uz": "Ipak yozgi ko'ylak",
+   "uz-Cyrl": "Ипак ёзги кўйлак",
+   "ru": "Шёлковое летнее платье",
+   "en": "Silk summer dress"
+  },
+  "description": {
+   "uz": "Yengil, gulli naqsh.",
+   "uz-Cyrl": "Енгил, гулли нақш.",
+   "ru": "Лёгкое, с цветочным принтом.",
+   "en": "Light, with a floral print."
+  },
+  "material": {
+   "uz": "ipak",
+   "uz-Cyrl": "ipak",
+   "ru": "ipak",
+   "en": "ipak"
+  },
+  "color": {
+   "uz": "",
+   "uz-Cyrl": "",
+   "ru": "",
+   "en": ""
+  },
+  "category": "shirts",
+  "gender": "women",
+  "price": 459000,
+  "compare": null,
+  "image": "/catalog/w-silk-floral-dress.webp",
+  "variants": [
+   {
+    "id": "11ab2dab-8ce0-438f-897c-28054f10410e",
+    "size": "S",
+    "stock": 25
+   },
+   {
+    "id": "2f1d0c1b-c79a-4102-9084-a8af9e3bf3cb",
+    "size": "M",
+    "stock": 25
+   },
+   {
+    "id": "403bf975-a6cc-44cb-a1ab-238b059ae9a5",
+    "size": "L",
+    "stock": 25
+   },
+   {
+    "id": "76f6a82e-a39e-4602-9e32-19ef3c173a60",
+    "size": "XL",
+    "stock": 25
    }
   ]
  },
