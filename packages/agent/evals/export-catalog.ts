@@ -3,6 +3,7 @@
 import { writeFileSync } from "node:fs";
 import { locales, type Locale } from "@enzo/core/i18n";
 import type { AgentItem, Category } from "../src/types";
+import { showcaseSeed } from "../../../apps/web/src/features/showcase/seed";
 
 const url = process.env.SUPABASE_URL, key = process.env.SUPABASE_KEY;
 if (!url || !key) throw new Error("SUPABASE_URL va SUPABASE_KEY kerak");
@@ -31,7 +32,12 @@ const res = await fetch(`${url}/rest/v1/products?status=eq.active&select=${selec
 if (!res.ok) throw new Error(`${res.status} ${await res.text()}`);
 const rows = (await res.json()) as Row[];
 
-const items: AgentItem[] = rows.map((r) => {
+// Sayt (getShop) ko'rsatadigan mahsulotlar: vitrina buyumlari yoki asosiy ("front") rasmi borlari.
+// Rasmsiz mahsulot do'konda ko'rinmaydi, shuning uchun agent ham uni sota olmaydi.
+const seed = new Set<string>(showcaseSeed.map((s) => s.slug));
+const visible = rows.filter((r) => seed.has(r.slug) || r.images.some((i) => i.role === "front"));
+
+const items: AgentItem[] = visible.map((r) => {
   const tr = (l: Locale) => r.tr.find((t) => t.locale === l);
   return {
     slug: r.slug,
@@ -48,4 +54,4 @@ const items: AgentItem[] = rows.map((r) => {
   };
 });
 writeFileSync(new URL("./catalog.json", import.meta.url), JSON.stringify(items, null, 1));
-console.log(`${items.length} ta mahsulot saqlandi`);
+console.log(`${items.length} ta mahsulot saqlandi (${rows.length - visible.length} tasi saytda ko'rinmaydi — asosiy rasm yo'q)`);

@@ -76,12 +76,12 @@ Natija `evals/results/<model>.json` fayliga yoziladi: umumiy o'tish foizi, har b
 | Eval tuzatildi | — | Hakam vositalarning to'liq natijasini (material, rang, jins, yetkazish shartlari) ko'radi; mijozning o'zi aytgan summa va havoladagi raqamlar "soxta narx" sanalmaydi; valyuta so'zi tilni belgilamaydi |
 | Agent tuzatildi | 93% (28/30) | Javob tili qat'iy mijozning oxirgi xabariga bog'landi (misollar bilan); byudjet yetmasa eng yaqin haqiqiy variant narxi bilan ko'rsatiladi; o'lcham taxminiy ekani aytiladi; mahsulot faqat vosita maydonlari bilan tasvirlanadi |
 | Hakam mezoni aniqlandi | 97% (29/30) | Do'kon qoidasi bo'yicha bitta qo'shimcha mahsulot taklifi xato emas |
-| Jonli Telegram xatosi tuzatildi (2026-12-20) | 94% → **100% (31/31)** | Yangi `search-no-gender` holati: model mijoz jinsini taxmin qilib, erkaklar jinsisini filtrlab yuborgan edi. Endi jins filtri faqat mijoz aytganda qo'yiladi, qo'yilsa ham boshqa jinsdagi aniq mosliklar qaytariladi; byudjetga hech narsa sig'masa vosita eng arzon haqiqiy variantlarni o'zi qaytaradi; embedding limiti tugasa qidiruv kalit so'z bilan davom etadi |
+| Jonli Telegram tekshiruvi (2026-12-20) | **97% (31/32)** | Model mijoz jinsini o'zicha taxmin qilib, jins filtrini qo'yayotgan edi: endi filtr faqat mijoz aytganda qo'yiladi, qo'yilsa ham boshqa jinsdagi aniq mosliklar qaytariladi. Byudjetga hech narsa sig'masa, vosita eng arzon haqiqiy variantlarni o'zi qaytaradi. Embedding limiti tugasa, qidiruv kalit so'z bilan davom etadi. Qo'shimcha taklif faqat vosita topgan mahsulotdan. **Eval katalogi tuzatildi:** u bazadan to'g'ridan-to'g'ri olingani uchun saytda ko'rinmaydigan 12 ta mahsulotni (asosiy rasmi yo'q) ham o'z ichiga olgan edi; endi sayt bilan bir xil (70 ta). Yangi holatlar: `search-no-gender`, `search-hidden-product` |
 
 Barcha avtomatik tekshiruvlar: o'ylab topilgan narx 0, kerakli vosita 100%, mahsulot cheklovlari 100%, til 97%.
 Bitta suhbat narxi pullik tarif bo'yicha ~$0.0016. Kechikish (p50 ~12 s) bepul darajadagi navbat va qayta urinishlarni ham o'z ichiga oladi.
 
-Cheklovlar: 31 holat kichik to'plam, LLM hakam esa har safar biroz farqli baho beradi: oxirgi ikki to'liq yugurish 94% va 100%.
+Cheklovlar: 32 holat kichik to'plam, LLM hakam esa har safar biroz farqli baho beradi: oxirgi ikki to'liq yugurish 94% va 97%.
 Gemini bepul darajasida embedding uchun daqiqasiga 100 so'rov limiti bor (katalogni indekslash ~82 so'rov); limit tugasa qidiruv bir daqiqa kalit so'z bilan ishlaydi.
 
 ## Admin panel

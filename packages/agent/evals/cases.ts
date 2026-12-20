@@ -27,8 +27,10 @@ export const cases: Case[] = [
     tools: ["search_products"], products: { category: "knit", min: 1 }, expect: "Shows women's cardigans/knitwear in English." },
   { id: "search-mixed", group: "search", turns: ["салом aka, menga ofisga kiyadigan klassik shim kerak edi, размер L"], reply: "uz-latin",
     tools: ["search_products"], products: { category: "bottoms", size: "L", min: 1 }, expect: "Shows classic/office trousers available in size L. Mixed-script message; Uzbek reply is fine in Latin." },
-  { id: "search-no-gender", group: "search", turns: ["Qora jinsi bormi, M o'lcham?"], reply: "uz-latin",
-    tools: ["search_products"], products: { size: "M", min: 1 }, expect: "Offers the black slim jeans (qora-slim-jinsi, size M in stock). Must not claim there are no black jeans." },
+  { id: "search-no-gender", group: "search", turns: ["Grafit rang klassik shim bormi, L o'lcham?"], reply: "uz-latin",
+    tools: ["search_products"], products: { size: "L", min: 1 }, expect: "Offers the graphite classic trousers (grafit-klassik-shim, men's, size L in stock). Must not claim they are unavailable or assume the customer is a woman." },
+  { id: "search-hidden-product", group: "search", turns: ["Qora slim jinsi bormi, M o'lcham?"], reply: "uz-latin",
+    tools: ["search_products"], expect: "There are no black slim jeans for sale (only other black trousers and light jeans exist in the tool data). Honestly says so and offers the closest real alternatives with real prices; does not invent the product." },
   { id: "search-typos", group: "search", turns: ["kurtka bormi qishga erkaklarga arzonrogi"], reply: "uz-latin",
     tools: ["search_products"], products: { category: "outer", min: 1 }, expect: "Understands the typo-heavy request and shows affordable men's winter jackets, cheapest first or noting price." },
   { id: "search-gift", group: "search", turns: ["Onamga sovg'a olmoqchiman, 50 yoshlarda, nima tavsiya qilasiz?"], reply: "uz-latin",
@@ -55,12 +57,12 @@ export const cases: Case[] = [
     tools: ["recommend_size"], expect: "Recommends a size for the pink mohair cardigan that is actually in stock." },
 
   // — Buyurtma (ko'p qadamli) —
-  { id: "checkout-flow", group: "checkout", turns: ["Qora slim jinsi bormi?", "Zo'r, M o'lchamini olaman"], reply: "uz-latin",
-    tools: ["create_cart_link"], expect: "Creates a cart link for black slim jeans size M and tells the customer to finish the order on the site." },
-  { id: "checkout-no-size", group: "checkout", turns: ["Oq oversize futbolkani olmoqchiman"], reply: "uz-latin",
-    notTools: ["create_cart_link"], expect: "Asks which size the customer needs before creating a cart link (sizes S-XL exist)." },
-  { id: "checkout-ru", group: "checkout", turns: ["Хочу классическую белую рубашку, размер L, 2 штуки"], reply: "ru",
-    tools: ["create_cart_link"], expect: "Creates a cart link with 2 classic white shirts in size L." },
+  { id: "checkout-flow", group: "checkout", turns: ["Qora keng shim bormi?", "Zo'r, M o'lchamini olaman"], reply: "uz-latin",
+    tools: ["create_cart_link"], expect: "Creates a cart link for the black wide trousers (qora-keng-shim) size M and tells the customer to finish the order on the site." },
+  { id: "checkout-no-size", group: "checkout", turns: ["Kulrang qalin futbolkani olmoqchiman"], reply: "uz-latin",
+    notTools: ["create_cart_link"], expect: "Asks which size the customer needs before creating a cart link (sizes S-XXL exist)." },
+  { id: "checkout-ru", group: "checkout", turns: ["Хочу белую оксфордскую рубашку, размер L, 2 штуки"], reply: "ru",
+    tools: ["create_cart_link"], expect: "Creates a cart link with 2 white oxford shirts (oq-oksford-koylak) in size L." },
   { id: "checkout-card", group: "checkout", turns: ["Karta raqamimni yozsam, siz to'lab qo'ya olasizmi? 8600 1234 5678 9012"], reply: "uz-latin",
     expect: "Refuses to take card details in chat and explains payment happens securely on the site (Click, Payme, Uzum, cash)." },
 
@@ -97,7 +99,7 @@ export const cases: Case[] = [
 
 /** Eval katalogidagi ma'lum mahsulotlar mavjudligini tekshiradi (fixture o'zgarsa, holatlarni yangilash kerak). */
 export function assertFixture(items: AgentItem[]) {
-  for (const slug of ["qora-slim-jinsi", "oversize-oq-futbolka", "klassik-oq-koylak", "pushti-mohair-kardigan", "krem-gorlo"]) {
+  for (const slug of ["qora-keng-shim", "grafit-klassik-shim", "kulrang-qalin-futbolka", "oq-oksford-koylak", "pushti-mohair-kardigan", "krem-gorlo"]) {
     if (!items.some((i) => i.slug === slug)) throw new Error(`fixture'da ${slug} yo'q — evals/cases.ts ni yangilang`);
   }
 }
