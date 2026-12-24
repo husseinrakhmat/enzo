@@ -18,6 +18,7 @@ An online store for a single clothing brand, built for the Uzbek market: four la
 - **Stylist:** describe what you need and get matching products from the catalog
 - **Look builder:** builds one complete outfit (top, bottom, optional outer layer, accessories) for an occasion; the model returns structured output validated with Zod, out-of-stock items are removed, and a keyword fallback works without an API key
 - **2D mannequin:** a silhouette drawn from the shopper's height and measurements, used for size suggestions
+- **AI sales agent:** one agent for the site chat and a Telegram bot that searches the catalog (hybrid embedding and keyword search), recommends sizes and prepares a cart link; it only quotes products and prices its tools return, and never places orders itself ([docs/AGENT.md](docs/AGENT.md))
 - **Background removal for product photos:** runs in the admin's browser with an open-source model (ormbg) on ONNX Runtime Web, cached after the first load
 
 **Payments and delivery**
@@ -28,12 +29,13 @@ An online store for a single clothing brand, built for the Uzbek market: four la
 - Products and images, promotions, orders, couriers and returns
 
 ## Architecture
-API-first: business rules live in the database and in a shared package, so the website, a planned Telegram bot and a planned mobile app can reuse them. For example, `place_order()` is a Postgres function that locks stock, checks it, decrements it and creates the order in one transaction.
+API-first: business rules live in the database and in shared packages, so the website, the Telegram bot and a planned mobile app can reuse them. For example, `place_order()` is a Postgres function that locks stock, checks it, decrements it and creates the order in one transaction.
 
 ```
 apps/web         Next.js storefront, admin and courier panel
 packages/core    shared logic and translations (web, bot, mobile)
 packages/db      Supabase SQL migrations (schema, RLS, functions)
+packages/agent   AI sales agent shared by the site chat and the Telegram bot
 docs/            product plan and screenshots
 ```
 
@@ -46,7 +48,7 @@ npm run dev                                    # http://localhost:3000
 With empty Supabase keys the site runs on a demo catalog, and without an AI key the recommendations fall back to tag matching.
 
 ## Roadmap
-Telegram bot, mobile app (Expo), similar-item search and size recommendations. See [docs/PLAN.md](docs/PLAN.md).
+Mobile app (Expo), similar-item search and size recommendations. See [docs/PLAN.md](docs/PLAN.md).
 
 ## What I learned
 Keeping critical logic like stock and orders inside Postgres functions, integrating local payment providers through webhooks, and getting reliable structured output from an LLM with a schema plus a non-AI fallback.

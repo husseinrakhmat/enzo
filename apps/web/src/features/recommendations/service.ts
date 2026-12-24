@@ -16,7 +16,7 @@ export async function recommend(query: string, products: Product[], locale: Loca
 
   const catalog = products.map(({ id, name, price, tags }) => ({ id, name, price, tags }));
   const { output } = await generateText({
-    model: process.env.AI_MODEL ?? "anthropic/claude-sonnet-5-5",
+    model: process.env.AI_MODEL ?? "anthropic/claude-sonnet-5.5",
     output: Output.object({ schema }),
     system: `You are a stylist for the ENZO clothing store. Use only ids from the catalog. Write each reason briefly in ${language[locale]}.`,
     prompt: `Customer request: ${query}\nCatalog: ${JSON.stringify(catalog)}`,

@@ -1,0 +1,4380 @@
+[
+ {
+  "slug": "oversize-oq-futbolka",
+  "title": {
+   "uz": "Oq oversize futbolka",
+   "uz-Cyrl": "Оқ оверсайз футболка",
+   "ru": "Белая футболка оверсайз",
+   "en": "White oversized T-shirt"
+  },
+  "description": {
+   "uz": "100% paxta, erkin bichim.",
+   "uz-Cyrl": "100% пахта, эркин бичим.",
+   "ru": "100% хлопок, свободный крой.",
+   "en": "100% cotton, relaxed fit."
+  },
+  "material": {
+   "uz": "paxta",
+   "uz-Cyrl": "paxta",
+   "ru": "paxta",
+   "en": "paxta"
+  },
+  "color": {
+   "uz": "",
+   "uz-Cyrl": "",
+   "ru": "",
+   "en": ""
+  },
+  "category": "shirts",
+  "gender": "men",
+  "price": 149000,
+  "compare": null,
+  "image": "/catalog/m-white-oversized-tee.webp",
+  "variants": [
+   {
+    "id": "cbd209ed-70b8-4a38-89f7-2b0786a7f54b",
+    "size": "S",
+    "stock": 25
+   },
+   {
+    "id": "fa4f5303-5135-4122-9be0-ea22b434be19",
+    "size": "M",
+    "stock": 25
+   },
+   {
+    "id": "e9adee2f-ed20-45cd-8c1d-ec045e39143b",
+    "size": "L",
+    "stock": 25
+   },
+   {
+    "id": "883627cf-760d-4c27-864b-0343720f70c0",
+    "size": "XL",
+    "stock": 25
+   }
+  ]
+ },
+ {
+  "slug": "klassik-oq-koylak",
+  "title": {
+   "uz": "Klassik oq ko'ylak",
+   "uz-Cyrl": "Классик оқ кўйлак",
+   "ru": "Классическая белая рубашка",
+   "en": "Classic white shirt"
+  },
+  "description": {
+   "uz": "Ofis uchun slim-fit ko'ylak.",
+   "uz-Cyrl": "Офис учун слим-фит кўйлак.",
+   "ru": "Рубашка slim-fit для офиса.",
+   "en": "A slim-fit office shirt."
+  },
+  "material": {
+   "uz": "paxta",
+   "uz-Cyrl": "paxta",
+   "ru": "paxta",
+   "en": "paxta"
+  },
+  "color": {
+   "uz": "",
+   "uz-Cyrl": "",
+   "ru": "",
+   "en": ""
+  },
+  "category": "shirts",
+  "gender": "men",
+  "price": 289000,
+  "compare": null,
+  "image": "/catalog/m-white-classic-shirt.webp",
+  "variants": [
+   {
+    "id": "8639ce8c-1a4c-4794-bf8b-555a3d1c5395",
+    "size": "S",
+    "stock": 25
+   },
+   {
+    "id": "fbcedbcc-97ea-4a84-ae9b-65b7be20af31",
+    "size": "M",
+    "stock": 25
+   },
+   {
+    "id": "bab5f1a7-f30d-41aa-868c-e45922fe3c09",
+    "size": "L",
+    "stock": 25
+   },
+   {
+    "id": "6ca09648-cd24-414a-988a-dd031746b37c",
+    "size": "XL",
+    "stock": 25
+   }
+  ]
+ },
+ {
+  "slug": "qora-slim-jinsi",
+  "title": {
+   "uz": "Qora slim jinsi",
+   "uz-Cyrl": "Қора слим жинси",
+   "ru": "Чёрные джинсы slim",
+   "en": "Black slim jeans"
+  },
+  "description": {
+   "uz": "Cho'ziluvchan denim.",
+   "uz-Cyrl": "Чўзилувчан деним.",
+   "ru": "Эластичный деним.",
+   "en": "Stretch denim."
+  },
+  "material": {
+   "uz": "denim",
+   "uz-Cyrl": "denim",
+   "ru": "denim",
+   "en": "denim"
+  },
+  "color": {
+   "uz": "",
+   "uz-Cyrl": "",
+   "ru": "",
+   "en": ""
+  },
+  "category": "bottoms",
+  "gender": "men",
+  "price": 349000,
+  "compare": null,
+  "image": "/catalog/m-black-slim-jeans.webp",
+  "variants": [
+   {
+    "id": "30d46682-fb3e-4a32-a458-9c44e8868c16",
+    "size": "S",
+    "stock": 25
+   },
+   {
+    "id": "aef034a6-035f-4cb8-9f9a-1f1f78ad98a8",
+    "size": "M",
+    "stock": 25
+   },
+   {
+    "id": "0e440e78-1955-422a-9024-d2aaa337776a",
+    "size": "L",
+    "stock": 25
+   },
+   {
+    "id": "06511179-2606-445a-ae6e-0b96778a6b95",
+    "size": "XL",
+    "stock": 25
+   }
+  ]
+ },
+ {
+  "slug": "bej-chino-shim",
+  "title": {
+   "uz": "Bej chino shim",
+   "uz-Cyrl": "Беж чино шим",
+   "ru": "Бежевые чиносы",
+   "en": "Beige chinos"
+  },
+  "description": {
+   "uz": "Smart-casual uslub.",
+   "uz-Cyrl": "Смарт-кэжуал услуб.",
+   "ru": "Стиль смарт-кэжуал.",
+   "en": "Smart-casual style."
+  },
+  "material": {
+   "uz": "paxta",
+   "uz-Cyrl": "paxta",
+   "ru": "paxta",
+   "en": "paxta"
+  },
+  "color": {
+   "uz": "",
+   "uz-Cyrl": "",
+   "ru": "",
+   "en": ""
+  },
+  "category": "bottoms",
+  "gender": "men",
+  "price": 319000,
+  "compare": null,
+  "image": "/catalog/m-beige-chinos.webp",
+  "variants": [
+   {
+    "id": "c9e22571-60d5-4bcc-9b48-dcac7c1d812b",
+    "size": "S",
+    "stock": 25
+   },
+   {
+    "id": "9192726a-915a-41f8-a2d6-070ca1c6ef7b",
+    "size": "M",
+    "stock": 25
+   },
+   {
+    "id": "5f684fcd-d187-4b96-b897-4e145927566a",
+    "size": "L",
+    "stock": 25
+   },
+   {
+    "id": "9ed19dd1-b247-4726-bfdd-fb4356a3eab9",
+    "size": "XL",
+    "stock": 25
+   }
+  ]
+ },
+ {
+  "slug": "oq-bluzka",
+  "title": {
+   "uz": "Oq bluzka",
+   "uz-Cyrl": "Оқ блузка",
+   "ru": "Белая блузка",
+   "en": "White blouse"
+  },
+  "description": {
+   "uz": "Ofis va kundalik uchun.",
+   "uz-Cyrl": "Офис ва кундалик учун.",
+   "ru": "Для офиса и на каждый день.",
+   "en": "For the office and every day."
+  },
+  "material": {
+   "uz": "viskoza",
+   "uz-Cyrl": "viskoza",
+   "ru": "viskoza",
+   "en": "viskoza"
+  },
+  "color": {
+   "uz": "",
+   "uz-Cyrl": "",
+   "ru": "",
+   "en": ""
+  },
+  "category": "shirts",
+  "gender": "women",
+  "price": 259000,
+  "compare": null,
+  "image": "/catalog/w-white-blouse.webp",
+  "variants": [
+   {
+    "id": "eebd10b7-29d7-4319-9c95-395dc80afbb9",
+    "size": "S",
+    "stock": 25
+   },
+   {
+    "id": "7a72b11c-de13-4eeb-9d84-890fc9da6806",
+    "size": "M",
+    "stock": 25
+   },
+   {
+    "id": "e72c575d-d728-418c-917c-63c27dabea9e",
+    "size": "L",
+    "stock": 25
+   },
+   {
+    "id": "d8c1e430-480b-4daf-aeae-63ece5387240",
+    "size": "XL",
+    "stock": 25
+   }
+  ]
+ },
+ {
+  "slug": "ayollar-trench",
+  "title": {
+   "uz": "Bej trench",
+   "uz-Cyrl": "Беж тренч",
+   "ru": "Бежевый тренч",
+   "en": "Beige trench coat"
+  },
+  "description": {
+   "uz": "Klassik trench palto.",
+   "uz-Cyrl": "Классик тренч пальто.",
+   "ru": "Классический тренч.",
+   "en": "A classic trench coat."
+  },
+  "material": {
+   "uz": "paxta",
+   "uz-Cyrl": "paxta",
+   "ru": "paxta",
+   "en": "paxta"
+  },
+  "color": {
+   "uz": "",
+   "uz-Cyrl": "",
+   "ru": "",
+   "en": ""
+  },
+  "category": "outer",
+  "gender": "women",
+  "price": 1090000,
+  "compare": null,
+  "image": "/catalog/w-beige-trench.webp",
+  "variants": [
+   {
+    "id": "d9489c70-6854-4cd2-8b69-5a59d8cc6371",
+    "size": "S",
+    "stock": 25
+   },
+   {
+    "id": "a2b4455d-0d74-42d6-91df-c9f6002e6e99",
+    "size": "M",
+    "stock": 25
+   },
+   {
+    "id": "f78e60bf-1e8c-467a-86bd-a6cdb00f1d98",
+    "size": "L",
+    "stock": 25
+   },
+   {
+    "id": "665eb7f2-036e-4d4f-b068-d577e9ee2059",
+    "size": "XL",
+    "stock": 25
+   }
+  ]
+ },
+ {
+  "slug": "jun-sharf",
+  "title": {
+   "uz": "Jun sharf",
+   "uz-Cyrl": "Жун шарф",
+   "ru": "Шерстяной шарф",
+   "en": "Wool scarf"
+  },
+  "description": {
+   "uz": "Issiq, yumshoq sharf.",
+   "uz-Cyrl": "Иссиқ, юмшоқ шарф.",
+   "ru": "Тёплый, мягкий шарф.",
+   "en": "A warm, soft scarf."
+  },
+  "material": {
+   "uz": "jun",
+   "uz-Cyrl": "jun",
+   "ru": "jun",
+   "en": "jun"
+  },
+  "color": {
+   "uz": "",
+   "uz-Cyrl": "",
+   "ru": "",
+   "en": ""
+  },
+  "category": "acc",
+  "gender": null,
+  "price": 179000,
+  "compare": null,
+  "image": "/catalog/a-camel-wool-scarf.webp",
+  "variants": [
+   {
+    "id": "6616d6b8-b78c-4052-9327-380948bd4fe2",
+    "size": "ONE",
+    "stock": 25
+   }
+  ]
+ },
+ {
+  "slug": "kepka",
+  "title": {
+   "uz": "Kepka",
+   "uz-Cyrl": "Кепка",
+   "ru": "Кепка",
+   "en": "Cap"
+  },
+  "description": {
+   "uz": "Paxta kepka.",
+   "uz-Cyrl": "Пахта кепка.",
+   "ru": "Хлопковая кепка.",
+   "en": "A cotton cap."
+  },
+  "material": {
+   "uz": "paxta",
+   "uz-Cyrl": "paxta",
+   "ru": "paxta",
+   "en": "paxta"
+  },
+  "color": {
+   "uz": "",
+   "uz-Cyrl": "",
+   "ru": "",
+   "en": ""
+  },
+  "category": "acc",
+  "gender": null,
+  "price": 99000,
+  "compare": null,
+  "image": "/catalog/a-white-cap.webp",
+  "variants": [
+   {
+    "id": "8b8f54c7-1628-482a-87f4-9412a927d8e3",
+    "size": "ONE",
+    "stock": 25
+   }
+  ]
+ },
+ {
+  "slug": "qora-klassik-shim",
+  "title": {
+   "uz": "Qora klassik shim",
+   "uz-Cyrl": "Қора классик шим",
+   "ru": "Чёрные классические брюки",
+   "en": "Black tailored trousers"
+  },
+  "description": {
+   "uz": "Dazmol chizig'li, to'g'ri bichimli klassik shim.",
+   "uz-Cyrl": "Дазмол чизиғли, тўғри бичимли классик шим.",
+   "ru": "Классические прямые брюки со стрелками.",
+   "en": "Straight tailored trousers with a pressed crease."
+  },
+  "material": {
+   "uz": "Jun aralash",
+   "uz-Cyrl": "Жун аралаш",
+   "ru": "Шерстяная смесь",
+   "en": "Wool blend"
+  },
+  "color": {
+   "uz": "Qora",
+   "uz-Cyrl": "Қора",
+   "ru": "Чёрный",
+   "en": "Black"
+  },
+  "category": "bottoms",
+  "gender": "women",
+  "price": 419000,
+  "compare": null,
+  "image": "/catalog/w-black-trousers.webp",
+  "variants": [
+   {
+    "id": "0b28b17c-4846-40d8-9dd3-97f8946db9a3",
+    "size": "XS",
+    "stock": 11
+   },
+   {
+    "id": "4ff22ccd-b11f-4dbe-a943-5ecd0bb8de5c",
+    "size": "S",
+    "stock": 18
+   },
+   {
+    "id": "da6f69bd-e6be-48a8-a270-bc96981b436e",
+    "size": "M",
+    "stock": 9
+   },
+   {
+    "id": "e909221c-dbfa-41ad-b8a9-d1c6038570e4",
+    "size": "L",
+    "stock": 2
+   },
+   {
+    "id": "467900f9-a395-4507-bd8f-6da05e00e9e1",
+    "size": "XL",
+    "stock": 2
+   }
+  ]
+ },
+ {
+  "slug": "tuya-ikki-qatorli-palto",
+  "title": {
+   "uz": "Tuya rang ikki qatorli palto",
+   "uz-Cyrl": "Туя ранг икки қаторли палто",
+   "ru": "Двубортное пальто цвета кэмел",
+   "en": "Camel double-breasted coat"
+  },
+  "description": {
+   "uz": "Uzun, ikki qator tugmali klassik jun palto. Mavsumdan mavsumga kiyiladi.",
+   "uz-Cyrl": "Узун, икки қатор тугмали классик жун палто. Мавсумдан мавсумга кийилади.",
+   "ru": "Длинное двубортное шерстяное пальто — вне сезонов и трендов.",
+   "en": "A long double-breasted wool coat that outlasts the seasons."
+  },
+  "material": {
+   "uz": "70% jun, 30% poliamid",
+   "uz-Cyrl": "70% жун, 30% полиамид",
+   "ru": "70% шерсть, 30% полиамид",
+   "en": "70% wool, 30% polyamide"
+  },
+  "color": {
+   "uz": "Tuya",
+   "uz-Cyrl": "Туя",
+   "ru": "Кэмел",
+   "en": "Camel"
+  },
+  "category": "outer",
+  "gender": "women",
+  "price": 1490000,
+  "compare": 1790000,
+  "image": "/catalog/w-camel-coat.webp",
+  "variants": [
+   {
+    "id": "8d1e73ff-c9fb-4be4-97fe-0c8981e1a9ff",
+    "size": "XS",
+    "stock": 8
+   },
+   {
+    "id": "f313115c-389f-4acd-b213-1721592b63ac",
+    "size": "S",
+    "stock": 3
+   },
+   {
+    "id": "032afe57-3d1d-4ee8-bfef-2927a3913157",
+    "size": "M",
+    "stock": 12
+   },
+   {
+    "id": "748e5ceb-3d49-445e-ad49-c4b0775c34fa",
+    "size": "L",
+    "stock": 3
+   },
+   {
+    "id": "c65f1b3f-075b-47d0-9708-3107695f0f59",
+    "size": "XL",
+    "stock": 18
+   }
+  ]
+ },
+ {
+  "slug": "qora-oversize-koylak",
+  "title": {
+   "uz": "Qora oversize ko'ylak",
+   "uz-Cyrl": "Қора оверсайз кўйлак",
+   "ru": "Чёрная рубашка оверсайз",
+   "en": "Black Oversized Shirt"
+  },
+  "description": {
+   "uz": "Keng bichimli, yelkasi tushgan paxta ko'ylak — har kuni va kechki kiyimga.",
+   "uz-Cyrl": "Кенг бичимли, елкаси тушган пахта кўйлак — ҳар куни ва кечки кийимга.",
+   "ru": "Хлопковая рубашка свободного кроя со спущенным плечом — на каждый день и вечер.",
+   "en": "A relaxed cotton shirt with dropped shoulders — for every day and evening."
+  },
+  "material": {
+   "uz": "100% paxta",
+   "uz-Cyrl": "100% пахта",
+   "ru": "100% хлопок",
+   "en": "100% cotton"
+  },
+  "color": {
+   "uz": "Qora",
+   "uz-Cyrl": "Қора",
+   "ru": "Чёрный",
+   "en": "Black"
+  },
+  "category": "shirts",
+  "gender": null,
+  "price": 389000,
+  "compare": null,
+  "image": "/showcase/01-black-shirt.webp",
+  "variants": [
+   {
+    "id": "3f590890-9408-4b5d-9b81-3d449bab8767",
+    "size": "S",
+    "stock": 12
+   },
+   {
+    "id": "98569b6e-20a7-48ea-a4a5-8ef4957756eb",
+    "size": "M",
+    "stock": 12
+   },
+   {
+    "id": "0f75480e-84c5-40ac-a73e-3571056328ec",
+    "size": "L",
+    "stock": 12
+   }
+  ]
+ },
+ {
+  "slug": "oq-oversize-koylak",
+  "title": {
+   "uz": "Oq oversize ko'ylak",
+   "uz-Cyrl": "Оқ оверсайз кўйлак",
+   "ru": "Белая рубашка оверсайз",
+   "en": "White Oversized Shirt"
+  },
+  "description": {
+   "uz": "Tiniq poplin matodan keng ko'ylak. Shim bilan ham, yubka bilan ham.",
+   "uz-Cyrl": "Тиниқ поплин матодан кенг кўйлак. Шим билан ҳам, юбка билан ҳам.",
+   "ru": "Свободная рубашка из плотного поплина. С брюками и с юбкой.",
+   "en": "A roomy shirt in crisp poplin. With trousers or a skirt."
+  },
+  "material": {
+   "uz": "100% paxta poplin",
+   "uz-Cyrl": "100% пахта поплин",
+   "ru": "100% хлопковый поплин",
+   "en": "100% cotton poplin"
+  },
+  "color": {
+   "uz": "Oq",
+   "uz-Cyrl": "Оқ",
+   "ru": "Белый",
+   "en": "White"
+  },
+  "category": "shirts",
+  "gender": "women",
+  "price": 359000,
+  "compare": null,
+  "image": "/showcase/04-white-shirt.webp",
+  "variants": [
+   {
+    "id": "03fe51dd-b52e-41c4-b02e-0a5fa4135a23",
+    "size": "S",
+    "stock": 12
+   },
+   {
+    "id": "993554aa-a1e5-41b9-9e02-893b89398d4b",
+    "size": "M",
+    "stock": 11
+   },
+   {
+    "id": "472c728b-8b94-4116-885f-925810e2d433",
+    "size": "L",
+    "stock": 12
+   }
+  ]
+ },
+ {
+  "slug": "jun-trikotaj-sviter",
+  "title": {
+   "uz": "Jun trikotaj sviter",
+   "uz-Cyrl": "Жун трикотаж свитер",
+   "ru": "Шерстяной свитер",
+   "en": "Wool Knit Sweater"
+  },
+  "description": {
+   "uz": "Yo'g'on to'qilgan, issiq va yumshoq jun sviter.",
+   "uz-Cyrl": "Йўғон тўқилган, иссиқ ва юмшоқ жун свитер.",
+   "ru": "Тёплый и мягкий свитер крупной вязки.",
+   "en": "A warm, soft chunky-knit wool sweater."
+  },
+  "material": {
+   "uz": "70% jun, 30% kashemir",
+   "uz-Cyrl": "70% жун, 30% кашемир",
+   "ru": "70% шерсть, 30% кашемир",
+   "en": "70% wool, 30% cashmere"
+  },
+  "color": {
+   "uz": "Kulrang",
+   "uz-Cyrl": "Кулранг",
+   "ru": "Серый меланж",
+   "en": "Heather grey"
+  },
+  "category": "knit",
+  "gender": "men",
+  "price": 549000,
+  "compare": null,
+  "image": "/showcase/05-grey-knit.webp",
+  "variants": [
+   {
+    "id": "9f1b602e-59c9-4e81-9a5e-a823d6a42f52",
+    "size": "M",
+    "stock": 11
+   },
+   {
+    "id": "92f2b256-e2a7-4239-9342-2fb5c96c903d",
+    "size": "L",
+    "stock": 11
+   },
+   {
+    "id": "00ae94b9-5c39-485a-92b3-9cf7eb4ac2ad",
+    "size": "XL",
+    "stock": 12
+   }
+  ]
+ },
+ {
+  "slug": "jun-palto",
+  "title": {
+   "uz": "Jun palto",
+   "uz-Cyrl": "Жун пальто",
+   "ru": "Шерстяное пальто",
+   "en": "Wool coat"
+  },
+  "description": {
+   "uz": "Klassik uzun palto, 70% jun.",
+   "uz-Cyrl": "Классик узун пальто, 70% жун.",
+   "ru": "Классическое длинное пальто, 70% шерсть.",
+   "en": "A classic long coat, 70% wool."
+  },
+  "material": {
+   "uz": "jun",
+   "uz-Cyrl": "jun",
+   "ru": "jun",
+   "en": "jun"
+  },
+  "color": {
+   "uz": "",
+   "uz-Cyrl": "",
+   "ru": "",
+   "en": ""
+  },
+  "category": "outer",
+  "gender": "men",
+  "price": 1290000,
+  "compare": null,
+  "image": "/catalog/m-charcoal-wool-coat.webp",
+  "variants": [
+   {
+    "id": "b4de8469-73ef-4819-95ed-0b0fefc365ce",
+    "size": "S",
+    "stock": 25
+   },
+   {
+    "id": "0c5c3e65-fa98-41c2-b21f-be2239b28d7a",
+    "size": "M",
+    "stock": 25
+   },
+   {
+    "id": "d88e5a9c-d869-4ead-883d-d4940bd525e7",
+    "size": "L",
+    "stock": 25
+   },
+   {
+    "id": "56b97376-0d25-4f6f-baac-9592d6e3d0fb",
+    "size": "XL",
+    "stock": 25
+   }
+  ]
+ },
+ {
+  "slug": "denim-kurtka",
+  "title": {
+   "uz": "Denim kurtka",
+   "uz-Cyrl": "Деним куртка",
+   "ru": "Джинсовая куртка",
+   "en": "Denim jacket"
+  },
+  "description": {
+   "uz": "Klassik denim kurtka.",
+   "uz-Cyrl": "Классик деним куртка.",
+   "ru": "Классическая джинсовая куртка.",
+   "en": "A classic denim jacket."
+  },
+  "material": {
+   "uz": "denim",
+   "uz-Cyrl": "denim",
+   "ru": "denim",
+   "en": "denim"
+  },
+  "color": {
+   "uz": "",
+   "uz-Cyrl": "",
+   "ru": "",
+   "en": ""
+  },
+  "category": "outer",
+  "gender": null,
+  "price": 599000,
+  "compare": null,
+  "image": "/catalog/u-denim-jacket.webp",
+  "variants": [
+   {
+    "id": "0f89b71c-f959-4baf-b0ae-f33352ae2311",
+    "size": "S",
+    "stock": 25
+   },
+   {
+    "id": "60502fe1-c971-463d-8583-36e3b575b075",
+    "size": "M",
+    "stock": 25
+   },
+   {
+    "id": "4806f1c2-cc39-4f41-921e-325cf7a16181",
+    "size": "L",
+    "stock": 25
+   },
+   {
+    "id": "13386126-62e6-4c61-9a9a-b0330d46e80f",
+    "size": "XL",
+    "stock": 25
+   }
+  ]
+ },
+ {
+  "slug": "zaytun-kviltli-jilet",
+  "title": {
+   "uz": "Zaytun rang kviltli jilet",
+   "uz-Cyrl": "Зайтун ранг квилтли жилет",
+   "ru": "Стёганый жилет оливкового цвета",
+   "en": "Olive quilted vest"
+  },
+  "description": {
+   "uz": "Romb shaklida tikilgan yengil jilet — qatlamli obrazlar uchun.",
+   "uz-Cyrl": "Ромб шаклида тикилган енгил жилет — қатламли образлар учун.",
+   "ru": "Лёгкий стёганый жилет на кнопках для многослойных образов.",
+   "en": "A light diamond-quilted vest for layering."
+  },
+  "material": {
+   "uz": "Neylon, sintepon",
+   "uz-Cyrl": "Нейлон, синтепон",
+   "ru": "Нейлон, синтепон",
+   "en": "Nylon, padding"
+  },
+  "color": {
+   "uz": "Zaytun",
+   "uz-Cyrl": "Зайтун",
+   "ru": "Оливковый",
+   "en": "Olive"
+  },
+  "category": "outer",
+  "gender": "women",
+  "price": 399000,
+  "compare": null,
+  "image": "/catalog/w-quilted-vest.webp",
+  "variants": [
+   {
+    "id": "f1872533-3a55-4119-848b-78605fecaf18",
+    "size": "XS",
+    "stock": 4
+   },
+   {
+    "id": "dcf3d970-60d2-40ba-925c-03504195153b",
+    "size": "S",
+    "stock": 2
+   },
+   {
+    "id": "e6fee4cd-56a3-429b-b721-23eb67333c71",
+    "size": "M",
+    "stock": 24
+   },
+   {
+    "id": "a28bb7f4-66f0-4536-a580-6cf6ff3a162a",
+    "size": "L",
+    "stock": 12
+   },
+   {
+    "id": "347d489f-cdfa-468e-8822-e0f4043b7147",
+    "size": "XL",
+    "stock": 12
+   }
+  ]
+ },
+ {
+  "slug": "orma-kardigan",
+  "title": {
+   "uz": "O'rma kardigan",
+   "uz-Cyrl": "Ўрма кардиган",
+   "ru": "Кардиган с косами",
+   "en": "Cable-Knit Cardigan"
+  },
+  "description": {
+   "uz": "Kosa naqshli, yog'och tugmali yumshoq kardigan.",
+   "uz-Cyrl": "Коса нақшли, ёғоч тугмали юмшоқ кардиган.",
+   "ru": "Мягкий кардиган с косами и деревянными пуговицами.",
+   "en": "A soft cable-knit cardigan with wooden buttons."
+  },
+  "material": {
+   "uz": "80% jun, 20% alpaka",
+   "uz-Cyrl": "80% жун, 20% альпака",
+   "ru": "80% шерсть, 20% альпака",
+   "en": "80% wool, 20% alpaca"
+  },
+  "color": {
+   "uz": "Ekru",
+   "uz-Cyrl": "Экру",
+   "ru": "Экрю",
+   "en": "Ecru"
+  },
+  "category": "knit",
+  "gender": "women",
+  "price": 589000,
+  "compare": null,
+  "image": "/showcase/11-ecru-cardigan.webp",
+  "variants": [
+   {
+    "id": "1b04ebf8-b140-4c49-b07e-7fcbdbed56a6",
+    "size": "S",
+    "stock": 12
+   },
+   {
+    "id": "0a40e621-200c-4b89-b76d-5d5628fdf8f3",
+    "size": "M",
+    "stock": 12
+   },
+   {
+    "id": "86778928-7725-49af-b3ee-cd271bd167f6",
+    "size": "L",
+    "stock": 11
+   }
+  ]
+ },
+ {
+  "slug": "kumush-zanjir-bilaguzuk",
+  "title": {
+   "uz": "Kumush zanjir bilaguzuk",
+   "uz-Cyrl": "Кумуш занжир билагузук",
+   "ru": "Серебряный браслет-цепь",
+   "en": "Silver Chain Bracelet"
+  },
+  "description": {
+   "uz": "Yo'g'on kumush zanjir bilaguzuk, qo'lda sayqallangan.",
+   "uz-Cyrl": "Йўғон кумуш занжир билагузук, қўлда сайқалланган.",
+   "ru": "Массивный браслет-цепь из серебра с ручной полировкой.",
+   "en": "A chunky hand-polished silver chain bracelet."
+  },
+  "material": {
+   "uz": "925 kumush",
+   "uz-Cyrl": "925 кумуш",
+   "ru": "Серебро 925",
+   "en": "Sterling silver 925"
+  },
+  "color": {
+   "uz": "Kumush",
+   "uz-Cyrl": "Кумуш",
+   "ru": "Серебро",
+   "en": "Silver"
+  },
+  "category": "acc",
+  "gender": null,
+  "price": 429000,
+  "compare": null,
+  "image": "/showcase/acc-01-bracelet.webp",
+  "variants": [
+   {
+    "id": "5e01f77a-8699-409e-8114-d492a0933d79",
+    "size": null,
+    "stock": 12
+   }
+  ]
+ },
+ {
+  "slug": "tolqin-uzuk",
+  "title": {
+   "uz": "To'lqin uzuk",
+   "uz-Cyrl": "Тўлқин узук",
+   "ru": "Кольцо «Волна»",
+   "en": "Wave Ring"
+  },
+  "description": {
+   "uz": "Haykaltaroshlik shaklidagi to'lqinsimon kumush uzuk.",
+   "uz-Cyrl": "Ҳайкалтарошлик шаклидаги тўлқинсимон кумуш узук.",
+   "ru": "Скульптурное серебряное кольцо волнистой формы.",
+   "en": "A sculptural wavy silver ring."
+  },
+  "material": {
+   "uz": "925 kumush",
+   "uz-Cyrl": "925 кумуш",
+   "ru": "Серебро 925",
+   "en": "Sterling silver 925"
+  },
+  "color": {
+   "uz": "Kumush",
+   "uz-Cyrl": "Кумуш",
+   "ru": "Серебро",
+   "en": "Silver"
+  },
+  "category": "acc",
+  "gender": null,
+  "price": 289000,
+  "compare": null,
+  "image": "/showcase/acc-02-ring.webp",
+  "variants": [
+   {
+    "id": "0bedf50e-7089-48fb-a69b-e654bbda2df9",
+    "size": null,
+    "stock": 12
+   }
+  ]
+ },
+ {
+  "slug": "charm-kamar",
+  "title": {
+   "uz": "Charm kamar",
+   "uz-Cyrl": "Чарм камар",
+   "ru": "Кожаный ремень",
+   "en": "Leather Belt"
+  },
+  "description": {
+   "uz": "Silliq charm kamar, cho'tkalangan kumush to'qa bilan.",
+   "uz-Cyrl": "Силлиқ чарм камар, чўткаланган кумуш тўқа билан.",
+   "ru": "Ремень из гладкой кожи с матовой серебряной пряжкой.",
+   "en": "A smooth leather belt with a brushed silver buckle."
+  },
+  "material": {
+   "uz": "Tabiiy charm",
+   "uz-Cyrl": "Табиий чарм",
+   "ru": "Натуральная кожа",
+   "en": "Genuine leather"
+  },
+  "color": {
+   "uz": "Qora",
+   "uz-Cyrl": "Қора",
+   "ru": "Чёрный",
+   "en": "Black"
+  },
+  "category": "acc",
+  "gender": null,
+  "price": 259000,
+  "compare": null,
+  "image": "/showcase/acc-03-belt.webp",
+  "variants": [
+   {
+    "id": "2354abb4-c8a6-44cd-ac7b-9daf513a61cd",
+    "size": null,
+    "stock": 7
+   }
+  ]
+ },
+ {
+  "slug": "kumush-marjon",
+  "title": {
+   "uz": "Kumush marjon",
+   "uz-Cyrl": "Кумуш маржон",
+   "ru": "Серебряное колье",
+   "en": "Silver Necklace"
+  },
+  "description": {
+   "uz": "Nozik kumush zanjir va silliq tomchi kulon.",
+   "uz-Cyrl": "Нозик кумуш занжир ва силлиқ томчи кулон.",
+   "ru": "Тонкая серебряная цепочка с гладким кулоном-каплей.",
+   "en": "A fine silver chain with a smooth drop pendant."
+  },
+  "material": {
+   "uz": "925 kumush",
+   "uz-Cyrl": "925 кумуш",
+   "ru": "Серебро 925",
+   "en": "Sterling silver 925"
+  },
+  "color": {
+   "uz": "Kumush",
+   "uz-Cyrl": "Кумуш",
+   "ru": "Серебро",
+   "en": "Silver"
+  },
+  "category": "acc",
+  "gender": "women",
+  "price": 349000,
+  "compare": null,
+  "image": "/showcase/acc-04-necklace.webp",
+  "variants": [
+   {
+    "id": "8448a63b-1946-4fef-8c45-f926444ada7a",
+    "size": null,
+    "stock": 12
+   }
+  ]
+ },
+ {
+  "slug": "kashemir-sharf",
+  "title": {
+   "uz": "Kashemir sharf",
+   "uz-Cyrl": "Кашемир шарф",
+   "ru": "Кашемировый шарф",
+   "en": "Cashmere Scarf"
+  },
+  "description": {
+   "uz": "Juda yumshoq, popukli kashemir sharf.",
+   "uz-Cyrl": "Жуда юмшоқ, попукли кашемир шарф.",
+   "ru": "Очень мягкий кашемировый шарф с бахромой.",
+   "en": "A very soft cashmere scarf with fringe."
+  },
+  "material": {
+   "uz": "100% kashemir",
+   "uz-Cyrl": "100% кашемир",
+   "ru": "100% кашемир",
+   "en": "100% cashmere"
+  },
+  "color": {
+   "uz": "To'q kulrang",
+   "uz-Cyrl": "Тўқ кулранг",
+   "ru": "Графит",
+   "en": "Charcoal"
+  },
+  "category": "acc",
+  "gender": null,
+  "price": 499000,
+  "compare": null,
+  "image": "/showcase/acc-05-scarf.webp",
+  "variants": [
+   {
+    "id": "86182767-cd79-4a1e-b885-d86725ea6143",
+    "size": null,
+    "stock": 10
+   }
+  ]
+ },
+ {
+  "slug": "krem-keng-shim",
+  "title": {
+   "uz": "Krem keng shim",
+   "uz-Cyrl": "Крем кенг шим",
+   "ru": "Кремовые широкие брюки",
+   "en": "Cream Wide-Leg Trousers"
+  },
+  "description": {
+   "uz": "Old burmali, keng balandlikdagi jun shim. Ko'ylak va pidjak bilan ideal.",
+   "uz-Cyrl": "Олд бурмали, кенг баландликдаги жун шим. Кўйлак ва пиджак билан идеал.",
+   "ru": "Широкие шерстяные брюки с защипами и высокой посадкой. Идеальны с рубашкой и пиджаком.",
+   "en": "Pleated high-rise wool trousers. Perfect with a shirt and blazer."
+  },
+  "material": {
+   "uz": "",
+   "uz-Cyrl": "",
+   "ru": "",
+   "en": ""
+  },
+  "color": {
+   "uz": "",
+   "uz-Cyrl": "",
+   "ru": "",
+   "en": ""
+  },
+  "category": "bottoms",
+  "gender": "women",
+  "price": 549000,
+  "compare": null,
+  "image": "/showcase/12-cream-trouser.webp",
+  "variants": [
+   {
+    "id": "ce85d780-68fd-428f-8d90-f08bde1bcabf",
+    "size": "S",
+    "stock": 12
+   },
+   {
+    "id": "8a8e9521-e0f7-4356-abbb-9b52253c667f",
+    "size": "M",
+    "stock": 12
+   },
+   {
+    "id": "1fc089e9-12e0-4da1-8ae2-a6fcae068ea0",
+    "size": "L",
+    "stock": 12
+   }
+  ]
+ },
+ {
+  "slug": "grafit-klassik-shim",
+  "title": {
+   "uz": "Grafit klassik shim",
+   "uz-Cyrl": "Графит классик шим",
+   "ru": "Классические брюки графит",
+   "en": "Charcoal Tailored Trousers"
+  },
+  "description": {
+   "uz": "To'g'ri bichimli klassik jun shim. Ofis va kechki tadbirlar uchun.",
+   "uz-Cyrl": "Тўғри бичимли классик жун шим. Офис ва кечки тадбирлар учун.",
+   "ru": "Классические шерстяные брюки прямого кроя. Для офиса и вечера.",
+   "en": "Straight-cut tailored wool trousers. For the office and evenings."
+  },
+  "material": {
+   "uz": "",
+   "uz-Cyrl": "",
+   "ru": "",
+   "en": ""
+  },
+  "color": {
+   "uz": "",
+   "uz-Cyrl": "",
+   "ru": "",
+   "en": ""
+  },
+  "category": "bottoms",
+  "gender": "men",
+  "price": 599000,
+  "compare": null,
+  "image": "/showcase/13-charcoal-trouser.webp",
+  "variants": [
+   {
+    "id": "3c0b1a71-560e-476f-9453-eaeeaa18e66a",
+    "size": "M",
+    "stock": 12
+   },
+   {
+    "id": "1108d953-ed91-4822-8181-cb14e099ad9d",
+    "size": "L",
+    "stock": 12
+   },
+   {
+    "id": "6955ba86-edbe-4878-9730-c400269fe222",
+    "size": "XL",
+    "stock": 12
+   }
+  ]
+ },
+ {
+  "slug": "qora-keng-shim",
+  "title": {
+   "uz": "Qora keng shim",
+   "uz-Cyrl": "Қора кенг шим",
+   "ru": "Чёрные широкие брюки",
+   "en": "Black Relaxed Trousers"
+  },
+  "description": {
+   "uz": "Erkin bichimli paxta twill shim. Har qanday ustki kiyim bilan mos.",
+   "uz-Cyrl": "Эркин бичимли пахта твил шим. Ҳар қандай устки кийим билан мос.",
+   "ru": "Свободные брюки из хлопкового твила. Сочетаются с любой верхней одеждой.",
+   "en": "Relaxed cotton-twill trousers. Work with any outer layer."
+  },
+  "material": {
+   "uz": "",
+   "uz-Cyrl": "",
+   "ru": "",
+   "en": ""
+  },
+  "color": {
+   "uz": "",
+   "uz-Cyrl": "",
+   "ru": "",
+   "en": ""
+  },
+  "category": "bottoms",
+  "gender": null,
+  "price": 489000,
+  "compare": null,
+  "image": "/showcase/14-black-trouser.webp",
+  "variants": [
+   {
+    "id": "bb0b381b-8817-468f-af82-6413a9223e73",
+    "size": "S",
+    "stock": 12
+   },
+   {
+    "id": "f5f08864-3d0c-4f45-a97d-1003b152dce1",
+    "size": "M",
+    "stock": 12
+   },
+   {
+    "id": "45302e16-983c-4178-a030-0b07bf23ce30",
+    "size": "L",
+    "stock": 11
+   }
+  ]
+ },
+ {
+  "slug": "och-jinsi",
+  "title": {
+   "uz": "Och rang jinsi",
+   "uz-Cyrl": "Оч ранг жинси",
+   "ru": "Светлые джинсы",
+   "en": "Light Wash Jeans"
+  },
+  "description": {
+   "uz": "To'g'ri bichimli, och yuvilgan klassik jinsi.",
+   "uz-Cyrl": "Тўғри бичимли, оч ювилган классик жинси.",
+   "ru": "Классические прямые джинсы светлой стирки.",
+   "en": "Classic straight-leg jeans in a light wash."
+  },
+  "material": {
+   "uz": "",
+   "uz-Cyrl": "",
+   "ru": "",
+   "en": ""
+  },
+  "color": {
+   "uz": "",
+   "uz-Cyrl": "",
+   "ru": "",
+   "en": ""
+  },
+  "category": "bottoms",
+  "gender": null,
+  "price": 529000,
+  "compare": null,
+  "image": "/showcase/15-light-jeans.webp",
+  "variants": [
+   {
+    "id": "b3a0ba0c-5258-4940-b675-080f1e784521",
+    "size": "S",
+    "stock": 12
+   },
+   {
+    "id": "50f18b93-4c62-4e7a-8cf7-afbcc94673a3",
+    "size": "M",
+    "stock": 12
+   },
+   {
+    "id": "6386b773-7ea5-4238-b7bf-462523a6d848",
+    "size": "L",
+    "stock": 12
+   }
+  ]
+ },
+ {
+  "slug": "oq-krossovka",
+  "title": {
+   "uz": "Oq krossovka",
+   "uz-Cyrl": "Оқ кроссовка",
+   "ru": "Белые кроссовки",
+   "en": "White sneakers"
+  },
+  "description": {
+   "uz": "Charm, kundalik krossovka.",
+   "uz-Cyrl": "Чарм, кундалик кроссовка.",
+   "ru": "Кожаные кроссовки на каждый день.",
+   "en": "Everyday leather sneakers."
+  },
+  "material": {
+   "uz": "charm",
+   "uz-Cyrl": "charm",
+   "ru": "charm",
+   "en": "charm"
+  },
+  "color": {
+   "uz": "",
+   "uz-Cyrl": "",
+   "ru": "",
+   "en": ""
+  },
+  "category": "acc",
+  "gender": null,
+  "price": 699000,
+  "compare": null,
+  "image": "/catalog/sh-white-leather-sneakers.webp",
+  "variants": [
+   {
+    "id": "66193402-b41e-4ea4-b2df-ef6594989e13",
+    "size": "40",
+    "stock": 25
+   },
+   {
+    "id": "81cb48c4-5833-4ddb-8ea4-b5a8cba44624",
+    "size": "41",
+    "stock": 25
+   },
+   {
+    "id": "65cf691d-3e7b-40a7-bf04-a0e28588b45d",
+    "size": "42",
+    "stock": 25
+   },
+   {
+    "id": "e90a8756-d446-43e5-a765-f720a3e8b6fe",
+    "size": "43",
+    "stock": 25
+   },
+   {
+    "id": "ed78728d-36fb-4cd8-949e-deb93ea5e9ce",
+    "size": "44",
+    "stock": 25
+   }
+  ]
+ },
+ {
+  "slug": "ipak-yozgi-koylak",
+  "title": {
+   "uz": "Ipak yozgi ko'ylak",
+   "uz-Cyrl": "Ипак ёзги кўйлак",
+   "ru": "Шёлковое летнее платье",
+   "en": "Silk summer dress"
+  },
+  "description": {
+   "uz": "Yengil, gulli naqsh.",
+   "uz-Cyrl": "Енгил, гулли нақш.",
+   "ru": "Лёгкое, с цветочным принтом.",
+   "en": "Light, with a floral print."
+  },
+  "material": {
+   "uz": "ipak",
+   "uz-Cyrl": "ipak",
+   "ru": "ipak",
+   "en": "ipak"
+  },
+  "color": {
+   "uz": "",
+   "uz-Cyrl": "",
+   "ru": "",
+   "en": ""
+  },
+  "category": "shirts",
+  "gender": "women",
+  "price": 459000,
+  "compare": null,
+  "image": "/catalog/w-silk-floral-dress.webp",
+  "variants": [
+   {
+    "id": "11ab2dab-8ce0-438f-897c-28054f10410e",
+    "size": "S",
+    "stock": 25
+   },
+   {
+    "id": "2f1d0c1b-c79a-4102-9084-a8af9e3bf3cb",
+    "size": "M",
+    "stock": 25
+   },
+   {
+    "id": "403bf975-a6cc-44cb-a1ab-238b059ae9a5",
+    "size": "L",
+    "stock": 25
+   },
+   {
+    "id": "76f6a82e-a39e-4602-9e32-19ef3c173a60",
+    "size": "XL",
+    "stock": 25
+   }
+  ]
+ },
+ {
+  "slug": "uzun-jun-palto",
+  "title": {
+   "uz": "Uzun jun palto",
+   "uz-Cyrl": "Узун жун пальто",
+   "ru": "Длинное шерстяное пальто",
+   "en": "Long Wool Coat"
+  },
+  "description": {
+   "uz": "Toza chiziqli, tizzadan pastgacha tushadigan jun palto. Qishning asosiy kiyimi.",
+   "uz-Cyrl": "Тоза чизиқли, тиззадан пастгача тушадиган жун пальто. Қишнинг асосий кийими.",
+   "ru": "Шерстяное пальто ниже колена с чистым силуэтом. Главная вещь зимы.",
+   "en": "A below-the-knee wool coat with a clean line. The essential winter piece."
+  },
+  "material": {
+   "uz": "80% jun, 20% poliamid",
+   "uz-Cyrl": "80% жун, 20% полиамид",
+   "ru": "80% шерсть, 20% полиамид",
+   "en": "80% wool, 20% polyamide"
+  },
+  "color": {
+   "uz": "Qora",
+   "uz-Cyrl": "Қора",
+   "ru": "Чёрный",
+   "en": "Black"
+  },
+  "category": "outer",
+  "gender": "men",
+  "price": 1890000,
+  "compare": 2490000,
+  "image": "/showcase/02-black-coat.webp",
+  "variants": [
+   {
+    "id": "22a7842b-2680-451b-8753-20c3f46b6972",
+    "size": "M",
+    "stock": 10
+   },
+   {
+    "id": "72cc2618-56d7-47e8-ba66-53f6c5212796",
+    "size": "L",
+    "stock": 8
+   },
+   {
+    "id": "2fa5c279-8ae0-4cbb-b551-ece712f1915a",
+    "size": "XL",
+    "stock": 12
+   }
+  ]
+ },
+ {
+  "slug": "hajmli-bluzon",
+  "title": {
+   "uz": "Hajmli bluzon",
+   "uz-Cyrl": "Ҳажмли блузон",
+   "ru": "Объёмный блузон",
+   "en": "Volume Blouson"
+  },
+  "description": {
+   "uz": "Yengil to'ldirilgan, tik yoqali bluzon. Kuz va bahor uchun.",
+   "uz-Cyrl": "Енгил тўлдирилган, тик ёқали блузон. Куз ва баҳор учун.",
+   "ru": "Лёгкий утеплённый блузон со стойкой. Для осени и весны.",
+   "en": "A lightly padded blouson with a stand collar. For autumn and spring."
+  },
+  "material": {
+   "uz": "100% neylon, to'ldiruvchi poliester",
+   "uz-Cyrl": "100% нейлон, тўлдирувчи полиэстер",
+   "ru": "100% нейлон, наполнитель полиэстер",
+   "en": "100% nylon, polyester fill"
+  },
+  "color": {
+   "uz": "Tosh bej",
+   "uz-Cyrl": "Тош беж",
+   "ru": "Каменный беж",
+   "en": "Stone"
+  },
+  "category": "outer",
+  "gender": "women",
+  "price": 1290000,
+  "compare": 1690000,
+  "image": "/showcase/03-stone-blouson.webp",
+  "variants": [
+   {
+    "id": "323c1924-8f3b-4674-bee7-1e7ba98fa067",
+    "size": "S",
+    "stock": 11
+   },
+   {
+    "id": "70c9eaca-ae0a-44b4-9832-9a55d52f53be",
+    "size": "M",
+    "stock": 11
+   },
+   {
+    "id": "77f35c3a-fc66-47f2-bf50-a69cb2b84219",
+    "size": "L",
+    "stock": 12
+   }
+  ]
+ },
+ {
+  "slug": "erkin-jun-pidjak",
+  "title": {
+   "uz": "Erkin jun pidjak",
+   "uz-Cyrl": "Эркин жун пиджак",
+   "ru": "Свободный шерстяной пиджак",
+   "en": "Relaxed Wool Blazer"
+  },
+  "description": {
+   "uz": "Bitta tugmali, erkin bichimli pidjak. Ofis va dam olish kunlari uchun.",
+   "uz-Cyrl": "Битта тугмали, эркин бичимли пиджак. Офис ва дам олиш кунлари учун.",
+   "ru": "Однобортный пиджак свободного кроя. Для офиса и выходных.",
+   "en": "A single-button relaxed blazer. For the office and weekends."
+  },
+  "material": {
+   "uz": "60% jun, 40% poliester",
+   "uz-Cyrl": "60% жун, 40% полиэстер",
+   "ru": "60% шерсть, 40% полиэстер",
+   "en": "60% wool, 40% polyester"
+  },
+  "color": {
+   "uz": "To'q kulrang",
+   "uz-Cyrl": "Тўқ кулранг",
+   "ru": "Графит",
+   "en": "Charcoal"
+  },
+  "category": "outer",
+  "gender": "women",
+  "price": 990000,
+  "compare": 1290000,
+  "image": "/showcase/06-charcoal-blazer.webp",
+  "variants": [
+   {
+    "id": "21fd9d2e-3872-4cd7-ac4b-59ccaf59c5b5",
+    "size": "S",
+    "stock": 12
+   },
+   {
+    "id": "d0336b7b-05d9-4fee-9a3a-47f3751355ed",
+    "size": "M",
+    "stock": 12
+   },
+   {
+    "id": "727b5749-f9bb-4aaa-b72b-952455e14fe2",
+    "size": "L",
+    "stock": 12
+   }
+  ]
+ },
+ {
+  "slug": "klassik-trench",
+  "title": {
+   "uz": "Klassik trench",
+   "uz-Cyrl": "Классик тренч",
+   "ru": "Классический тренч",
+   "en": "Classic Trench Coat"
+  },
+  "description": {
+   "uz": "Kamarli, ikki qatorli gabardin trench. Abadiy klassika.",
+   "uz-Cyrl": "Камарли, икки қаторли габардин тренч. Абадий классика.",
+   "ru": "Двубортный тренч из габардина с поясом. Вечная классика.",
+   "en": "A belted double-breasted gabardine trench. A timeless classic."
+  },
+  "material": {
+   "uz": "100% paxta gabardin",
+   "uz-Cyrl": "100% пахта габардин",
+   "ru": "100% хлопковый габардин",
+   "en": "100% cotton gabardine"
+  },
+  "color": {
+   "uz": "Krem",
+   "uz-Cyrl": "Крем",
+   "ru": "Кремовый",
+   "en": "Cream"
+  },
+  "category": "outer",
+  "gender": "women",
+  "price": 1490000,
+  "compare": 1990000,
+  "image": "/showcase/07-cream-trench.webp",
+  "variants": [
+   {
+    "id": "58b8b48c-95fa-4a06-9db3-75575e3761b3",
+    "size": "S",
+    "stock": 12
+   },
+   {
+    "id": "9b95d831-0cb7-46bf-8af6-804abb8795c8",
+    "size": "M",
+    "stock": 12
+   },
+   {
+    "id": "3f327d57-b491-42c8-a957-b806e496c580",
+    "size": "L",
+    "stock": 12
+   }
+  ]
+ },
+ {
+  "slug": "zaytun-ustki-koylak",
+  "title": {
+   "uz": "Zaytun rang ustki ko'ylak",
+   "uz-Cyrl": "Зайтун ранг устки кўйлак",
+   "ru": "Оливковая куртка-рубашка",
+   "en": "Olive Overshirt"
+  },
+  "description": {
+   "uz": "Ikki cho'ntakli qalin twill ustki ko'ylak — ko'ylak ham, yengil kurtka ham.",
+   "uz-Cyrl": "Икки чўнтакли қалин твилл устки кўйлак — кўйлак ҳам, енгил куртка ҳам.",
+   "ru": "Плотная твиловая куртка-рубашка с двумя карманами — и рубашка, и лёгкая куртка.",
+   "en": "A heavy twill overshirt with two pockets — a shirt and a light jacket in one."
+  },
+  "material": {
+   "uz": "100% paxta twill",
+   "uz-Cyrl": "100% пахта твилл",
+   "ru": "100% хлопковый твил",
+   "en": "100% cotton twill"
+  },
+  "color": {
+   "uz": "Zaytun",
+   "uz-Cyrl": "Зайтун",
+   "ru": "Оливковый",
+   "en": "Olive"
+  },
+  "category": "outer",
+  "gender": "men",
+  "price": 629000,
+  "compare": 829000,
+  "image": "/showcase/08-olive-overshirt.webp",
+  "variants": [
+   {
+    "id": "13c36d72-5c09-467c-b949-13430d1863a2",
+    "size": "M",
+    "stock": 11
+   },
+   {
+    "id": "904b5984-782d-42c6-ac74-3d412456bf08",
+    "size": "L",
+    "stock": 11
+   },
+   {
+    "id": "930764ab-4d86-415d-a3aa-c53249720c39",
+    "size": "XL",
+    "stock": 12
+   }
+  ]
+ },
+ {
+  "slug": "ogir-paxta-xudi",
+  "title": {
+   "uz": "Og'ir paxta xudi",
+   "uz-Cyrl": "Оғир пахта худи",
+   "ru": "Худи из плотного хлопка",
+   "en": "Heavyweight Hoodie"
+  },
+  "description": {
+   "uz": "Qalin, yuvilgan effektli paxta xudi. Kundalik qulaylik.",
+   "uz-Cyrl": "Қалин, ювилган эффектли пахта худи. Кундалик қулайлик.",
+   "ru": "Плотное худи с эффектом стирки. Комфорт на каждый день.",
+   "en": "A thick washed-effect cotton hoodie. Everyday comfort."
+  },
+  "material": {
+   "uz": "100% paxta, 450 g/m²",
+   "uz-Cyrl": "100% пахта, 450 г/м²",
+   "ru": "100% хлопок, 450 г/м²",
+   "en": "100% cotton, 450 gsm"
+  },
+  "color": {
+   "uz": "Och kulrang",
+   "uz-Cyrl": "Оч кулранг",
+   "ru": "Светло-серый",
+   "en": "Light grey"
+  },
+  "category": "knit",
+  "gender": null,
+  "price": 459000,
+  "compare": 599000,
+  "image": "/showcase/09-grey-hoodie.webp",
+  "variants": [
+   {
+    "id": "021af048-f861-452e-b37f-91c8b8bbcc09",
+    "size": "S",
+    "stock": 12
+   },
+   {
+    "id": "43f0d497-eebd-4453-b915-b2b647d4e5d0",
+    "size": "M",
+    "stock": 12
+   },
+   {
+    "id": "373a3e79-71c6-4878-a1f8-c1661616853f",
+    "size": "L",
+    "stock": 12
+   }
+  ]
+ },
+ {
+  "slug": "denim-trucker-kurtka",
+  "title": {
+   "uz": "Denim trucker kurtka",
+   "uz-Cyrl": "Деним тракер куртка",
+   "ru": "Джинсовая куртка тракер",
+   "en": "Denim Trucker Jacket"
+  },
+  "description": {
+   "uz": "Qattiq denimdan klassik trucker kurtka. Yillar o'tib yanada chiroyli bo'ladi.",
+   "uz-Cyrl": "Қаттиқ денимдан классик тракер куртка. Йиллар ўтиб янада чиройли бўлади.",
+   "ru": "Классическая куртка тракер из жёсткого денима. С годами только лучше.",
+   "en": "A classic trucker in rigid denim. Gets better with every year."
+  },
+  "material": {
+   "uz": "100% paxta denim",
+   "uz-Cyrl": "100% пахта деним",
+   "ru": "100% хлопковый деним",
+   "en": "100% cotton denim"
+  },
+  "color": {
+   "uz": "Ko'k",
+   "uz-Cyrl": "Кўк",
+   "ru": "Синий",
+   "en": "Mid blue"
+  },
+  "category": "outer",
+  "gender": null,
+  "price": 699000,
+  "compare": 899000,
+  "image": "/showcase/10-denim-jacket.webp",
+  "variants": [
+   {
+    "id": "0416b99f-e35f-4f16-a96b-4f11765c9701",
+    "size": "M",
+    "stock": 11
+   },
+   {
+    "id": "adb8fe9a-4bbf-487f-b748-448b8296ba21",
+    "size": "L",
+    "stock": 12
+   },
+   {
+    "id": "63ea9ab0-0d2b-46cb-bfad-21abe2297ef8",
+    "size": "XL",
+    "stock": 12
+   }
+  ]
+ },
+ {
+  "slug": "shalfey-zigir-koylak",
+  "title": {
+   "uz": "Shalfey rang zig'ir ko'ylak",
+   "uz-Cyrl": "Шалфей ранг зиғир кўйлак",
+   "ru": "Льняное платье цвета шалфея",
+   "en": "Sage linen midi dress"
+  },
+  "description": {
+   "uz": "Yengil zig'irdan tikilgan, belga mos midi ko'ylak. Issiq kunlar uchun nafas oluvchi mato.",
+   "uz-Cyrl": "Енгил зиғирдан тикилган, белга мос миди кўйлак. Иссиқ кунлар учун нафас олувчи мато.",
+   "ru": "Миди-платье из лёгкого льна с приталенным силуэтом. Дышащая ткань для жарких дней.",
+   "en": "A fitted midi dress in lightweight linen. Breathable fabric for warm days."
+  },
+  "material": {
+   "uz": "100% zig'ir",
+   "uz-Cyrl": "100% зиғир",
+   "ru": "100% лён",
+   "en": "100% linen"
+  },
+  "color": {
+   "uz": "Shalfey",
+   "uz-Cyrl": "Шалфей",
+   "ru": "Шалфей",
+   "en": "Sage"
+  },
+  "category": "shirts",
+  "gender": "women",
+  "price": 549000,
+  "compare": null,
+  "image": "/catalog/w-sage-linen-dress.webp",
+  "variants": [
+   {
+    "id": "6859c5a5-8813-4045-8b07-37dbdfec6382",
+    "size": "XS",
+    "stock": 4
+   },
+   {
+    "id": "d229a873-1437-4be9-ba34-6d8382b0d9a4",
+    "size": "S",
+    "stock": 15
+   },
+   {
+    "id": "b4059c5f-2c18-429c-8e44-0c3b3abf9731",
+    "size": "M",
+    "stock": 0
+   },
+   {
+    "id": "e9ceda07-a654-4362-a9c3-13be680160e8",
+    "size": "L",
+    "stock": 2
+   },
+   {
+    "id": "1dacd6c2-b437-4273-b662-ffe006f395c0",
+    "size": "XL",
+    "stock": 24
+   }
+  ]
+ },
+ {
+  "slug": "qora-atlas-koylak",
+  "title": {
+   "uz": "Qora atlas slip-ko'ylak",
+   "uz-Cyrl": "Қора атлас слип-кўйлак",
+   "ru": "Чёрное атласное платье-комбинация",
+   "en": "Black satin slip dress"
+  },
+  "description": {
+   "uz": "Ingichka bog'ichli, tovlanuvchi atlas ko'ylak. Kechki tadbirlar uchun.",
+   "uz-Cyrl": "Ингичка боғичли, товланувчи атлас кўйлак. Кечки тадбирлар учун.",
+   "ru": "Платье на тонких бретелях из струящегося атласа. Для вечерних выходов.",
+   "en": "A fluid satin dress on thin straps, made for evenings out."
+  },
+  "material": {
+   "uz": "Viskoza atlas",
+   "uz-Cyrl": "Вискоза атлас",
+   "ru": "Вискозный атлас",
+   "en": "Viscose satin"
+  },
+  "color": {
+   "uz": "Qora",
+   "uz-Cyrl": "Қора",
+   "ru": "Чёрный",
+   "en": "Black"
+  },
+  "category": "shirts",
+  "gender": "women",
+  "price": 689000,
+  "compare": 829000,
+  "image": "/catalog/w-black-slip-dress.webp",
+  "variants": [
+   {
+    "id": "f22aae44-f87c-456a-8d5b-894e5a61dea7",
+    "size": "XS",
+    "stock": 8
+   },
+   {
+    "id": "35f1c17e-f892-4dd2-8803-33a4aa8fc855",
+    "size": "S",
+    "stock": 0
+   },
+   {
+    "id": "d089a7be-65dc-4485-9c43-839dc0db54be",
+    "size": "L",
+    "stock": 6
+   },
+   {
+    "id": "9434f112-2ca5-4aaa-acb1-2edc6f015b2f",
+    "size": "XL",
+    "stock": 0
+   },
+   {
+    "id": "1467c293-0430-4eef-85ae-bb3671c3edaf",
+    "size": "M",
+    "stock": 23
+   }
+  ]
+ },
+ {
+  "slug": "gulli-orama-koylak",
+  "title": {
+   "uz": "Gulli o'rama ko'ylak",
+   "uz-Cyrl": "Гулли ўрама кўйлак",
+   "ru": "Платье на запах с цветочным принтом",
+   "en": "Floral wrap midi dress"
+  },
+  "description": {
+   "uz": "Mayda gulli naqshli, belidan bog'lanadigan uzun yengli ko'ylak.",
+   "uz-Cyrl": "Майда гулли нақшли, белидан боғланадиган узун енгли кўйлак.",
+   "ru": "Платье на запах с длинными рукавами и поясом, мелкий цветочный принт.",
+   "en": "Long-sleeve wrap dress with a tie waist and a ditsy floral print."
+  },
+  "material": {
+   "uz": "100% viskoza",
+   "uz-Cyrl": "100% вискоза",
+   "ru": "100% вискоза",
+   "en": "100% viscose"
+  },
+  "color": {
+   "uz": "Terrakota",
+   "uz-Cyrl": "Терракота",
+   "ru": "Терракотовый",
+   "en": "Terracotta"
+  },
+  "category": "shirts",
+  "gender": "women",
+  "price": 599000,
+  "compare": null,
+  "image": "/catalog/w-floral-wrap-dress.webp",
+  "variants": [
+   {
+    "id": "d84d7af5-6c39-4ac0-a8b0-fbff6ec4694e",
+    "size": "XS",
+    "stock": 8
+   },
+   {
+    "id": "bc5b2510-5502-4d9b-af8c-c7eed4301928",
+    "size": "S",
+    "stock": 15
+   },
+   {
+    "id": "fd10cba8-d63e-48af-a5dd-539d8fdaa9b1",
+    "size": "M",
+    "stock": 1
+   },
+   {
+    "id": "8fa8aac6-9686-44d7-8f6c-5f105b0c6c01",
+    "size": "L",
+    "stock": 6
+   },
+   {
+    "id": "c1446530-1cb3-4040-8add-e20ef61d4706",
+    "size": "XL",
+    "stock": 2
+   }
+  ]
+ },
+ {
+  "slug": "suli-rang-trikotaj-koylak",
+  "title": {
+   "uz": "Suli rang trikotaj ko'ylak",
+   "uz-Cyrl": "Сули ранг трикотаж кўйлак",
+   "ru": "Трикотажное платье овсяного цвета",
+   "en": "Oatmeal ribbed knit dress"
+  },
+  "description": {
+   "uz": "Qovurg'asimon to'qilgan, qomatga yopishib turuvchi issiq ko'ylak.",
+   "uz-Cyrl": "Қовурғасимон тўқилган, қоматга ёпишиб турувчи иссиқ кўйлак.",
+   "ru": "Тёплое платье в рубчик, мягко облегающее силуэт.",
+   "en": "A warm ribbed knit dress that skims the body."
+  },
+  "material": {
+   "uz": "Jun aralash",
+   "uz-Cyrl": "Жун аралаш",
+   "ru": "Шерстяная смесь",
+   "en": "Wool blend"
+  },
+  "color": {
+   "uz": "Suli",
+   "uz-Cyrl": "Сули",
+   "ru": "Овсяный",
+   "en": "Oatmeal"
+  },
+  "category": "shirts",
+  "gender": "women",
+  "price": 639000,
+  "compare": null,
+  "image": "/catalog/w-oat-knit-dress.webp",
+  "variants": [
+   {
+    "id": "b3c59f84-226d-4280-af4e-9d1ed06dcedb",
+    "size": "XS",
+    "stock": 8
+   },
+   {
+    "id": "61f53b8e-8950-47e1-b70a-c9045051010e",
+    "size": "S",
+    "stock": 0
+   },
+   {
+    "id": "628361c3-23eb-4371-8116-89f95e318eed",
+    "size": "M",
+    "stock": 2
+   },
+   {
+    "id": "058de289-5d58-43d7-9412-121dc20570bf",
+    "size": "L",
+    "stock": 6
+   },
+   {
+    "id": "dd25c213-f750-42d1-888a-931cbefd9ad1",
+    "size": "XL",
+    "stock": 0
+   }
+  ]
+ },
+ {
+  "slug": "fil-suyagi-shoyi-bluzka",
+  "title": {
+   "uz": "Fil suyagi rang shoyi bluzka",
+   "uz-Cyrl": "Фил суяги ранг шойи блузка",
+   "ru": "Шёлковая блузка цвета слоновой кости",
+   "en": "Ivory silk blouse"
+  },
+  "description": {
+   "uz": "Yumshoq yoqali, yopiq tugmali tabiiy shoyi bluzka. Ofis va kechki kiyim uchun.",
+   "uz-Cyrl": "Юмшоқ ёқали, ёпиқ тугмали табиий шойи блузка. Офис ва кечки кийим учун.",
+   "ru": "Блузка из натурального шёлка с мягким воротником и потайными пуговицами.",
+   "en": "A mulberry silk blouse with a soft collar and covered buttons."
+  },
+  "material": {
+   "uz": "100% tabiiy shoyi",
+   "uz-Cyrl": "100% табиий шойи",
+   "ru": "100% натуральный шёлк",
+   "en": "100% mulberry silk"
+  },
+  "color": {
+   "uz": "Fil suyagi",
+   "uz-Cyrl": "Фил суяги",
+   "ru": "Слоновая кость",
+   "en": "Ivory"
+  },
+  "category": "shirts",
+  "gender": "women",
+  "price": 729000,
+  "compare": null,
+  "image": "/catalog/w-silk-blouse.webp",
+  "variants": [
+   {
+    "id": "420b41ee-5a42-440b-8b19-85074ab1d7ae",
+    "size": "XS",
+    "stock": 11
+   },
+   {
+    "id": "5e456d25-9599-4d5b-9ea0-11d117135940",
+    "size": "S",
+    "stock": 15
+   },
+   {
+    "id": "90b212cb-f83f-46c8-b7ad-abd4c3e4225c",
+    "size": "M",
+    "stock": 0
+   },
+   {
+    "id": "99d1c144-b72b-4e1a-9a16-af5b71261686",
+    "size": "L",
+    "stock": 6
+   },
+   {
+    "id": "2cfd25f9-b6de-4135-bfdf-c490e613f584",
+    "size": "XL",
+    "stock": 0
+   }
+  ]
+ },
+ {
+  "slug": "chiziqli-paxta-koylak",
+  "title": {
+   "uz": "Chiziqli erkin ko'ylak",
+   "uz-Cyrl": "Чизиқли эркин кўйлак",
+   "ru": "Свободная рубашка в полоску",
+   "en": "Relaxed striped cotton shirt"
+  },
+  "description": {
+   "uz": "Ingichka havorang chiziqli, erkin bichimli paxta ko'ylak.",
+   "uz-Cyrl": "Ингичка ҳаворанг чизиқли, эркин бичимли пахта кўйлак.",
+   "ru": "Свободная хлопковая рубашка в тонкую голубую полоску.",
+   "en": "A relaxed cotton shirt in a fine blue stripe."
+  },
+  "material": {
+   "uz": "100% paxta",
+   "uz-Cyrl": "100% пахта",
+   "ru": "100% хлопок",
+   "en": "100% cotton"
+  },
+  "color": {
+   "uz": "Havorang chiziq",
+   "uz-Cyrl": "Ҳаворанг чизиқ",
+   "ru": "Голубая полоска",
+   "en": "Blue stripe"
+  },
+  "category": "shirts",
+  "gender": "women",
+  "price": 389000,
+  "compare": 459000,
+  "image": "/catalog/w-striped-shirt.webp",
+  "variants": [
+   {
+    "id": "e6a54bca-d100-4473-816b-4a85fa2f190a",
+    "size": "XS",
+    "stock": 4
+   },
+   {
+    "id": "d4eb0635-aa22-4dbc-b4d6-d967a23b4961",
+    "size": "S",
+    "stock": 9
+   },
+   {
+    "id": "dd00a104-1d83-4a01-b8f9-6e3bf90974dc",
+    "size": "M",
+    "stock": 15
+   },
+   {
+    "id": "1af9fe34-5741-4ce4-afac-60fe1c2e13ef",
+    "size": "L",
+    "stock": 3
+   },
+   {
+    "id": "2384752f-f9b7-46f6-aa16-4a96d780e4aa",
+    "size": "XL",
+    "stock": 24
+   }
+  ]
+ },
+ {
+  "slug": "krem-gorlo",
+  "title": {
+   "uz": "Krem rang trikotaj gorlo",
+   "uz-Cyrl": "Крем ранг трикотаж горло",
+   "ru": "Кремовая водолазка в рубчик",
+   "en": "Cream ribbed turtleneck"
+  },
+  "description": {
+   "uz": "Yupqa merinos junidan, qomatga mos gorlo. Har qanday obrazga asos.",
+   "uz-Cyrl": "Юпқа меринос жунидан, қоматга мос горло. Ҳар қандай образга асос.",
+   "ru": "Тонкая водолазка из мериноса по фигуре — база для любого образа.",
+   "en": "A fine merino turtleneck, a base for any outfit."
+  },
+  "material": {
+   "uz": "Merinos juni",
+   "uz-Cyrl": "Меринос жуни",
+   "ru": "Шерсть мериноса",
+   "en": "Merino wool"
+  },
+  "color": {
+   "uz": "Krem",
+   "uz-Cyrl": "Крем",
+   "ru": "Кремовый",
+   "en": "Cream"
+  },
+  "category": "knit",
+  "gender": "women",
+  "price": 329000,
+  "compare": null,
+  "image": "/catalog/w-cream-turtleneck.webp",
+  "variants": [
+   {
+    "id": "7f634e76-a9ba-41e4-bc3d-d965ddf6bfca",
+    "size": "XS",
+    "stock": 11
+   },
+   {
+    "id": "38014a3e-c030-4c04-9c2f-3df329b2a52d",
+    "size": "S",
+    "stock": 8
+   },
+   {
+    "id": "077b6759-d821-471d-9a44-aa1555bf846f",
+    "size": "M",
+    "stock": 24
+   },
+   {
+    "id": "ba6155a3-f977-4a6a-9c81-f99be3f6f5bb",
+    "size": "L",
+    "stock": 3
+   },
+   {
+    "id": "0d1008cf-f1e3-4040-8de2-c46a2efb1042",
+    "size": "XL",
+    "stock": 2
+   }
+  ]
+ },
+ {
+  "slug": "pushti-mohair-kardigan",
+  "title": {
+   "uz": "Pushti moher kardigan",
+   "uz-Cyrl": "Пушти моҳер кардиган",
+   "ru": "Кардиган из мохера цвета пыльной розы",
+   "en": "Dusty rose mohair cardigan"
+  },
+  "description": {
+   "uz": "Yumshoq, momiqdek moher kardigan, V-yoqa va tugmalar bilan.",
+   "uz-Cyrl": "Юмшоқ, момиқдек моҳер кардиган, В-ёқа ва тугмалар билан.",
+   "ru": "Мягкий пушистый кардиган из мохера с V-вырезом на пуговицах.",
+   "en": "A soft, fluffy mohair cardigan with a V-neck and buttons."
+  },
+  "material": {
+   "uz": "Moher va jun",
+   "uz-Cyrl": "Моҳер ва жун",
+   "ru": "Мохер и шерсть",
+   "en": "Mohair blend"
+  },
+  "color": {
+   "uz": "Chang pushti",
+   "uz-Cyrl": "Чанг пушти",
+   "ru": "Пыльная роза",
+   "en": "Dusty rose"
+  },
+  "category": "knit",
+  "gender": "women",
+  "price": 499000,
+  "compare": null,
+  "image": "/catalog/w-rose-cardigan.webp",
+  "variants": [
+   {
+    "id": "a800cb6e-2ed6-4f86-b846-2d913265c057",
+    "size": "XS",
+    "stock": 11
+   },
+   {
+    "id": "70088841-3552-40fc-81f9-89f3770e5717",
+    "size": "S",
+    "stock": 6
+   },
+   {
+    "id": "b135c6ca-a3f9-47ee-b139-e9921e8c8316",
+    "size": "M",
+    "stock": 12
+   },
+   {
+    "id": "c084b52d-ca50-47b1-b386-7e07be324a30",
+    "size": "L",
+    "stock": 2
+   },
+   {
+    "id": "d969f671-418d-4984-b255-c64cd00f5e65",
+    "size": "XL",
+    "stock": 24
+   }
+  ]
+ },
+ {
+  "slug": "plisse-yubka",
+  "title": {
+   "uz": "Tuya rang plisse yubka",
+   "uz-Cyrl": "Туя ранг плиссе юбка",
+   "ru": "Плиссированная юбка цвета кэмел",
+   "en": "Camel pleated midi skirt"
+  },
+  "description": {
+   "uz": "Baland belli, harakatda chiroyli tovlanuvchi plisse midi yubka.",
+   "uz-Cyrl": "Баланд белли, ҳаракатда чиройли товланувчи плиссе миди юбка.",
+   "ru": "Юбка-плиссе миди с высокой талией, красиво двигается при ходьбе.",
+   "en": "A high-waist pleated midi skirt that moves beautifully."
+  },
+  "material": {
+   "uz": "Poliester krep",
+   "uz-Cyrl": "Полиестер креп",
+   "ru": "Полиэстер креп",
+   "en": "Polyester crepe"
+  },
+  "color": {
+   "uz": "Tuya",
+   "uz-Cyrl": "Туя",
+   "ru": "Кэмел",
+   "en": "Camel"
+  },
+  "category": "bottoms",
+  "gender": "women",
+  "price": 429000,
+  "compare": null,
+  "image": "/catalog/w-pleated-skirt.webp",
+  "variants": [
+   {
+    "id": "9cb9bcbd-3b08-4527-9ec7-a202ad30eacd",
+    "size": "XS",
+    "stock": 11
+   },
+   {
+    "id": "57ce346b-4a54-46a9-92a9-0baf5eae9fe7",
+    "size": "S",
+    "stock": 0
+   },
+   {
+    "id": "928cefeb-4321-4fc2-8407-bf2b102adae0",
+    "size": "M",
+    "stock": 6
+   },
+   {
+    "id": "b3bf95c2-e054-4611-a875-d0c1cf0bb58b",
+    "size": "L",
+    "stock": 18
+   },
+   {
+    "id": "04ea5529-786f-4866-9e01-60fe232af105",
+    "size": "XL",
+    "stock": 24
+   }
+  ]
+ },
+ {
+  "slug": "keng-zigir-shim",
+  "title": {
+   "uz": "Keng zig'ir shim",
+   "uz-Cyrl": "Кенг зиғир шим",
+   "ru": "Широкие льняные брюки",
+   "en": "Wide-leg linen trousers"
+  },
+  "description": {
+   "uz": "Baland belli, old burmali keng zig'ir shim.",
+   "uz-Cyrl": "Баланд белли, олд бурмали кенг зиғир шим.",
+   "ru": "Широкие льняные брюки с высокой посадкой и защипами.",
+   "en": "High-waist wide-leg linen trousers with front pleats."
+  },
+  "material": {
+   "uz": "Zig'ir va paxta",
+   "uz-Cyrl": "Зиғир ва пахта",
+   "ru": "Лён и хлопок",
+   "en": "Linen-cotton"
+  },
+  "color": {
+   "uz": "Bej",
+   "uz-Cyrl": "Беж",
+   "ru": "Бежевый",
+   "en": "Beige"
+  },
+  "category": "bottoms",
+  "gender": "women",
+  "price": 459000,
+  "compare": null,
+  "image": "/catalog/w-linen-trousers.webp",
+  "variants": [
+   {
+    "id": "19f97cd3-d7a9-4b21-a808-f770690ea858",
+    "size": "XS",
+    "stock": 8
+   },
+   {
+    "id": "33a3f4d1-f6ec-4f91-940e-855a8d97f345",
+    "size": "S",
+    "stock": 18
+   },
+   {
+    "id": "48f17d32-b0e4-4c8f-b06a-a15e1ad81ad8",
+    "size": "M",
+    "stock": 18
+   },
+   {
+    "id": "875a14f2-a210-4383-a5de-8e6b07968b30",
+    "size": "L",
+    "stock": 12
+   },
+   {
+    "id": "70fb8db0-68aa-40dc-ab43-09fbc2f33e99",
+    "size": "XL",
+    "stock": 9
+   }
+  ]
+ },
+ {
+  "slug": "toq-kok-togri-jinsi",
+  "title": {
+   "uz": "To'g'ri bichimli jinsi",
+   "uz-Cyrl": "Тўғри бичимли жинси",
+   "ru": "Прямые джинсы",
+   "en": "Straight-leg jeans"
+  },
+  "description": {
+   "uz": "Baland belli, to'g'ri bichimli to'q indigo jinsi.",
+   "uz-Cyrl": "Баланд белли, тўғри бичимли тўқ индиго жинси.",
+   "ru": "Прямые джинсы тёмного индиго с высокой посадкой.",
+   "en": "High-rise straight-leg jeans in dark indigo."
+  },
+  "material": {
+   "uz": "100% paxta denim",
+   "uz-Cyrl": "100% пахта деним",
+   "ru": "100% хлопковый деним",
+   "en": "100% cotton denim"
+  },
+  "color": {
+   "uz": "To'q indigo",
+   "uz-Cyrl": "Тўқ индиго",
+   "ru": "Тёмный индиго",
+   "en": "Dark indigo"
+  },
+  "category": "bottoms",
+  "gender": "women",
+  "price": 449000,
+  "compare": 519000,
+  "image": "/catalog/w-straight-jeans.webp",
+  "variants": [
+   {
+    "id": "0fe35215-c320-4511-b9d2-b87cc50e4446",
+    "size": "25",
+    "stock": 4
+   },
+   {
+    "id": "5346f5bf-e67d-4a38-bab1-8dbd360d0fe7",
+    "size": "26",
+    "stock": 6
+   },
+   {
+    "id": "a483489d-807d-4df5-a152-6323e4b02626",
+    "size": "27",
+    "stock": 2
+   },
+   {
+    "id": "ef47fee4-22f9-4b32-815c-47d76de5cad0",
+    "size": "28",
+    "stock": 9
+   },
+   {
+    "id": "4db5a467-a9db-4d5c-9cb1-7d2cb052ad36",
+    "size": "29",
+    "stock": 24
+   },
+   {
+    "id": "3ec6528f-1245-42f8-9958-2c713cbab491",
+    "size": "30",
+    "stock": 18
+   }
+  ]
+ },
+ {
+  "slug": "jigarrang-charm-kurtka",
+  "title": {
+   "uz": "Konyak rang charm kurtka",
+   "uz-Cyrl": "Коняк ранг чарм куртка",
+   "ru": "Кожаная косуха цвета коньяк",
+   "en": "Cognac leather biker jacket"
+  },
+  "description": {
+   "uz": "Kumush zamokli, yumshoq tabiiy charmdan klassik kosuha.",
+   "uz-Cyrl": "Кумуш замокли, юмшоқ табиий чармдан классик косуҳа.",
+   "ru": "Классическая косуха из мягкой натуральной кожи с серебристой фурнитурой.",
+   "en": "A classic biker jacket in soft leather with silver zips."
+  },
+  "material": {
+   "uz": "Tabiiy charm",
+   "uz-Cyrl": "Табиий чарм",
+   "ru": "Натуральная кожа",
+   "en": "Genuine leather"
+  },
+  "color": {
+   "uz": "Konyak",
+   "uz-Cyrl": "Коняк",
+   "ru": "Коньячный",
+   "en": "Cognac"
+  },
+  "category": "outer",
+  "gender": "women",
+  "price": 1890000,
+  "compare": null,
+  "image": "/catalog/w-leather-jacket.webp",
+  "variants": [
+   {
+    "id": "f99acb9d-d8c8-4b7e-a228-f97aa9fa65c5",
+    "size": "XS",
+    "stock": 11
+   },
+   {
+    "id": "2f9aa90a-6f78-4a4a-818f-092d28c03d1f",
+    "size": "S",
+    "stock": 18
+   },
+   {
+    "id": "3ba982ea-59e6-48d1-a7e3-bf27bd44f302",
+    "size": "M",
+    "stock": 18
+   },
+   {
+    "id": "116a8c38-f31c-487c-87ce-e93dbb9fc8ec",
+    "size": "L",
+    "stock": 2
+   },
+   {
+    "id": "53d21ed0-aedf-4e77-8225-b29d85ae6aa3",
+    "size": "XL",
+    "stock": 2
+   }
+  ]
+ },
+ {
+  "slug": "bej-qisqa-puxovik",
+  "title": {
+   "uz": "Bej qisqa puxovik",
+   "uz-Cyrl": "Беж қисқа пуховик",
+   "ru": "Короткий бежевый пуховик",
+   "en": "Beige cropped puffer jacket"
+  },
+  "description": {
+   "uz": "Baland yoqali, mat matodan yengil va issiq qisqa puxovik.",
+   "uz-Cyrl": "Баланд ёқали, мат матодан енгил ва иссиқ қисқа пуховик.",
+   "ru": "Короткий пуховик из матовой ткани с высоким воротником.",
+   "en": "A light, warm cropped puffer with a high collar."
+  },
+  "material": {
+   "uz": "Neylon, parr-pat",
+   "uz-Cyrl": "Нейлон, парр-пат",
+   "ru": "Нейлон, пух-перо",
+   "en": "Nylon, down fill"
+  },
+  "color": {
+   "uz": "Bej",
+   "uz-Cyrl": "Беж",
+   "ru": "Бежевый",
+   "en": "Beige"
+  },
+  "category": "outer",
+  "gender": "women",
+  "price": 899000,
+  "compare": 1090000,
+  "image": "/catalog/w-beige-puffer.webp",
+  "variants": [
+   {
+    "id": "1f34226b-c3b6-4744-ada9-25b882bc281a",
+    "size": "XS",
+    "stock": 8
+   },
+   {
+    "id": "beb8b934-caa5-43c9-a63b-6e07ef2c416f",
+    "size": "S",
+    "stock": 2
+   },
+   {
+    "id": "ff541e1e-6079-4094-b72b-3611b788fe35",
+    "size": "M",
+    "stock": 0
+   },
+   {
+    "id": "1392f92f-7fbd-491a-8213-5ff486df3f23",
+    "size": "L",
+    "stock": 9
+   },
+   {
+    "id": "499e319d-b695-4759-a034-bc993ad0e67f",
+    "size": "XL",
+    "stock": 18
+   }
+  ]
+ },
+ {
+  "slug": "oq-oksford-koylak",
+  "title": {
+   "uz": "Oq oksford ko'ylak",
+   "uz-Cyrl": "Оқ оксфорд кўйлак",
+   "ru": "Белая оксфордская рубашка",
+   "en": "White oxford shirt"
+  },
+  "description": {
+   "uz": "Tugmali yoqali klassik oksford ko'ylak — har kunga va ofisga.",
+   "uz-Cyrl": "Тугмали ёқали классик оксфорд кўйлак — ҳар кунга ва офисга.",
+   "ru": "Классическая оксфордская рубашка с воротником на пуговицах.",
+   "en": "A classic button-down oxford shirt for every day."
+  },
+  "material": {
+   "uz": "100% paxta oksford",
+   "uz-Cyrl": "100% пахта оксфорд",
+   "ru": "100% хлопок оксфорд",
+   "en": "100% cotton oxford"
+  },
+  "color": {
+   "uz": "Oq",
+   "uz-Cyrl": "Оқ",
+   "ru": "Белый",
+   "en": "White"
+  },
+  "category": "shirts",
+  "gender": "men",
+  "price": 379000,
+  "compare": null,
+  "image": "/catalog/m-white-oxford.webp",
+  "variants": [
+   {
+    "id": "95118637-ddc7-4ad7-b548-fe9b2cc23b82",
+    "size": "S",
+    "stock": 11
+   },
+   {
+    "id": "e929a82c-433c-46ab-bc5b-de28e436adb3",
+    "size": "M",
+    "stock": 15
+   },
+   {
+    "id": "852779e7-6940-45c0-b2d5-bf31460db824",
+    "size": "L",
+    "stock": 12
+   },
+   {
+    "id": "5782b277-bff9-4947-8c86-04ac4d2f9ed0",
+    "size": "XL",
+    "stock": 0
+   },
+   {
+    "id": "23653056-6e64-4c0e-a136-991407f111cf",
+    "size": "XXL",
+    "stock": 18
+   }
+  ]
+ },
+ {
+  "slug": "toq-kok-polo",
+  "title": {
+   "uz": "To'q ko'k polo",
+   "uz-Cyrl": "Тўқ кўк поло",
+   "ru": "Тёмно-синее поло",
+   "en": "Navy piqué polo"
+  },
+  "description": {
+   "uz": "Pike paxtadan, qisqa yengli klassik polo.",
+   "uz-Cyrl": "Пике пахтадан, қисқа енгли классик поло.",
+   "ru": "Классическое поло из хлопкового пике.",
+   "en": "A classic short-sleeve polo in cotton piqué."
+  },
+  "material": {
+   "uz": "Paxta pike",
+   "uz-Cyrl": "Пахта пике",
+   "ru": "Хлопок пике",
+   "en": "Cotton piqué"
+  },
+  "color": {
+   "uz": "To'q ko'k",
+   "uz-Cyrl": "Тўқ кўк",
+   "ru": "Тёмно-синий",
+   "en": "Navy"
+  },
+  "category": "shirts",
+  "gender": "men",
+  "price": 289000,
+  "compare": 339000,
+  "image": "/catalog/m-navy-polo.webp",
+  "variants": [
+   {
+    "id": "6d6334c7-ba12-4393-9605-cc6c08b0aa3b",
+    "size": "S",
+    "stock": 4
+   },
+   {
+    "id": "0a62eaab-db9a-45bb-94ff-973bfb7fe247",
+    "size": "M",
+    "stock": 2
+   },
+   {
+    "id": "3f4e38a5-9f93-4fda-b384-5c4bf4e32903",
+    "size": "L",
+    "stock": 18
+   },
+   {
+    "id": "346a75c4-d362-42df-b692-e1b242ae97a5",
+    "size": "XL",
+    "stock": 0
+   },
+   {
+    "id": "26f4cbde-8646-4891-a2da-2b714f41f9cf",
+    "size": "XXL",
+    "stock": 6
+   }
+  ]
+ },
+ {
+  "slug": "kulrang-qalin-futbolka",
+  "title": {
+   "uz": "Kulrang qalin futbolka",
+   "uz-Cyrl": "Кулранг қалин футболка",
+   "ru": "Плотная серая футболка",
+   "en": "Heavyweight grey tee"
+  },
+  "description": {
+   "uz": "Qalin paxtadan, shaklini yo'qotmaydigan asosiy futbolka.",
+   "uz-Cyrl": "Қалин пахтадан, шаклини йўқотмайдиган асосий футболка.",
+   "ru": "Базовая футболка из плотного хлопка, держит форму.",
+   "en": "A heavyweight cotton tee that keeps its shape."
+  },
+  "material": {
+   "uz": "240 g/m² paxta",
+   "uz-Cyrl": "240 г/м² пахта",
+   "ru": "Хлопок 240 г/м²",
+   "en": "240 gsm cotton"
+  },
+  "color": {
+   "uz": "Kulrang melanj",
+   "uz-Cyrl": "Кулранг меланж",
+   "ru": "Серый меланж",
+   "en": "Heather grey"
+  },
+  "category": "shirts",
+  "gender": "men",
+  "price": 179000,
+  "compare": null,
+  "image": "/catalog/m-grey-tee.webp",
+  "variants": [
+   {
+    "id": "09f90c04-2f71-4450-a4ae-0fe393d68751",
+    "size": "S",
+    "stock": 4
+   },
+   {
+    "id": "2cc0b6ee-7b06-4fe4-a87c-c7360a8de700",
+    "size": "M",
+    "stock": 6
+   },
+   {
+    "id": "d4bcf380-53f8-42ae-a116-ddb9f3da7986",
+    "size": "L",
+    "stock": 15
+   },
+   {
+    "id": "95f656a4-898f-48d0-bc87-8bcc7c574b9d",
+    "size": "XL",
+    "stock": 15
+   },
+   {
+    "id": "4bd41f46-5654-4862-8633-6ae5b0b5a74d",
+    "size": "XXL",
+    "stock": 18
+   }
+  ]
+ },
+ {
+  "slug": "krem-orma-sviter",
+  "title": {
+   "uz": "Krem rang o'rma sviter",
+   "uz-Cyrl": "Крем ранг ўрма свитер",
+   "ru": "Кремовый свитер с косами",
+   "en": "Cream cable-knit sweater"
+  },
+  "description": {
+   "uz": "Yirik o'rma naqshli issiq jun sviter.",
+   "uz-Cyrl": "Йирик ўрма нақшли иссиқ жун свитер.",
+   "ru": "Тёплый шерстяной свитер с крупными косами.",
+   "en": "A warm wool sweater with a chunky cable pattern."
+  },
+  "material": {
+   "uz": "100% jun",
+   "uz-Cyrl": "100% жун",
+   "ru": "100% шерсть",
+   "en": "100% wool"
+  },
+  "color": {
+   "uz": "Krem",
+   "uz-Cyrl": "Крем",
+   "ru": "Кремовый",
+   "en": "Cream"
+  },
+  "category": "knit",
+  "gender": "men",
+  "price": 649000,
+  "compare": null,
+  "image": "/catalog/m-cable-knit.webp",
+  "variants": [
+   {
+    "id": "3476c760-4146-4ceb-8848-a8965cc13ca0",
+    "size": "S",
+    "stock": 4
+   },
+   {
+    "id": "60bde123-35a6-4158-9631-940903be0eeb",
+    "size": "M",
+    "stock": 18
+   },
+   {
+    "id": "6619bea2-dd2a-4946-8018-ff877aec4491",
+    "size": "L",
+    "stock": 15
+   },
+   {
+    "id": "4d637b73-e592-44e2-8690-d680d2d6d67e",
+    "size": "XL",
+    "stock": 24
+   },
+   {
+    "id": "70a63fed-2f77-4347-b973-44e0020f2cd1",
+    "size": "XXL",
+    "stock": 9
+   }
+  ]
+ },
+ {
+  "slug": "toq-kok-chinos",
+  "title": {
+   "uz": "To'q ko'k chinos",
+   "uz-Cyrl": "Тўқ кўк чинос",
+   "ru": "Тёмно-синие чиносы",
+   "en": "Navy slim chinos"
+  },
+  "description": {
+   "uz": "Tor bichimli, ozgina cho'ziluvchan paxta chinos shim.",
+   "uz-Cyrl": "Тор бичимли, озгина чўзилувчан пахта чинос шим.",
+   "ru": "Зауженные чиносы из хлопка с небольшой эластичностью.",
+   "en": "Slim cotton chinos with a touch of stretch."
+  },
+  "material": {
+   "uz": "Paxta, 2% elastan",
+   "uz-Cyrl": "Пахта, 2% эластан",
+   "ru": "Хлопок, 2% эластан",
+   "en": "Cotton, 2% elastane"
+  },
+  "color": {
+   "uz": "To'q ko'k",
+   "uz-Cyrl": "Тўқ кўк",
+   "ru": "Тёмно-синий",
+   "en": "Navy"
+  },
+  "category": "bottoms",
+  "gender": "men",
+  "price": 399000,
+  "compare": null,
+  "image": "/catalog/m-navy-chinos.webp",
+  "variants": [
+   {
+    "id": "c40ad328-f235-4381-8069-537bbd47833e",
+    "size": "30",
+    "stock": 8
+   },
+   {
+    "id": "6fac2e3e-3053-42bd-aa9d-577b78c9b3df",
+    "size": "31",
+    "stock": 24
+   },
+   {
+    "id": "c0aa3ee9-59bb-416a-b365-1b5e37073b0b",
+    "size": "32",
+    "stock": 9
+   },
+   {
+    "id": "0d554fe3-4f2b-4346-9ad9-11ba19b600eb",
+    "size": "33",
+    "stock": 15
+   },
+   {
+    "id": "9d35baa5-0aa2-4e7e-8745-72a9df654c15",
+    "size": "34",
+    "stock": 12
+   },
+   {
+    "id": "135a45c8-7f6c-4ff4-aff9-0181108f1733",
+    "size": "36",
+    "stock": 15
+   }
+  ]
+ },
+ {
+  "slug": "zaytun-kargo-shim",
+  "title": {
+   "uz": "Zaytun rang kargo shim",
+   "uz-Cyrl": "Зайтун ранг карго шим",
+   "ru": "Карго брюки оливкового цвета",
+   "en": "Olive relaxed cargo trousers"
+  },
+  "description": {
+   "uz": "Yon cho'ntakli, erkin bichimli kargo shim.",
+   "uz-Cyrl": "Ён чўнтакли, эркин бичимли карго шим.",
+   "ru": "Свободные брюки карго с боковыми карманами.",
+   "en": "Relaxed cargo trousers with side pockets."
+  },
+  "material": {
+   "uz": "100% paxta tvil",
+   "uz-Cyrl": "100% пахта твил",
+   "ru": "100% хлопок твил",
+   "en": "100% cotton twill"
+  },
+  "color": {
+   "uz": "Zaytun",
+   "uz-Cyrl": "Зайтун",
+   "ru": "Оливковый",
+   "en": "Olive"
+  },
+  "category": "bottoms",
+  "gender": "men",
+  "price": 429000,
+  "compare": 499000,
+  "image": "/catalog/m-olive-cargo.webp",
+  "variants": [
+   {
+    "id": "f9727d5d-79a6-4d1e-89c2-c504fc1f446d",
+    "size": "30",
+    "stock": 4
+   },
+   {
+    "id": "46a51a7c-b5ab-4e00-b6dd-28f33e830a22",
+    "size": "31",
+    "stock": 2
+   },
+   {
+    "id": "e22580e9-2481-4543-8859-c842aaffef08",
+    "size": "32",
+    "stock": 3
+   },
+   {
+    "id": "248fe842-6d96-4aa5-b40d-e89ab991d3c4",
+    "size": "33",
+    "stock": 3
+   },
+   {
+    "id": "229a9fac-d3f4-446f-b1b4-cd89b5799509",
+    "size": "34",
+    "stock": 6
+   },
+   {
+    "id": "46e03895-f3ad-4356-96f7-61dedcd0a1a1",
+    "size": "36",
+    "stock": 6
+   }
+  ]
+ },
+ {
+  "slug": "toq-kok-bushlat",
+  "title": {
+   "uz": "To'q ko'k jun bushlat",
+   "uz-Cyrl": "Тўқ кўк жун бушлат",
+   "ru": "Тёмно-синий шерстяной бушлат",
+   "en": "Navy wool peacoat"
+  },
+  "description": {
+   "uz": "Dengizchilar uslubidagi ikki qatorli qalin jun bushlat.",
+   "uz-Cyrl": "Денгизчилар услубидаги икки қаторли қалин жун бушлат.",
+   "ru": "Двубортный бушлат из плотной шерсти в морском стиле.",
+   "en": "A double-breasted peacoat in dense wool."
+  },
+  "material": {
+   "uz": "80% jun",
+   "uz-Cyrl": "80% жун",
+   "ru": "80% шерсть",
+   "en": "80% wool"
+  },
+  "color": {
+   "uz": "To'q ko'k",
+   "uz-Cyrl": "Тўқ кўк",
+   "ru": "Тёмно-синий",
+   "en": "Navy"
+  },
+  "category": "outer",
+  "gender": "men",
+  "price": 1590000,
+  "compare": null,
+  "image": "/catalog/m-navy-peacoat.webp",
+  "variants": [
+   {
+    "id": "362c079f-858b-46d3-8ce1-02cc4b879604",
+    "size": "S",
+    "stock": 8
+   },
+   {
+    "id": "22c2ff47-e56d-4b61-a0e4-9ffa4c5013af",
+    "size": "M",
+    "stock": 3
+   },
+   {
+    "id": "4de9204d-ac36-4794-928a-3f975e83b007",
+    "size": "L",
+    "stock": 9
+   },
+   {
+    "id": "253d13c3-04b5-4c8c-9f5c-b4fd209aecc6",
+    "size": "XL",
+    "stock": 9
+   },
+   {
+    "id": "f09b4767-8ecd-4e00-9ed3-f82016cccb7f",
+    "size": "XXL",
+    "stock": 0
+   }
+  ]
+ },
+ {
+  "slug": "zamsh-bomber",
+  "title": {
+   "uz": "Zamsh bomber kurtka",
+   "uz-Cyrl": "Замш бомбер куртка",
+   "ru": "Замшевый бомбер",
+   "en": "Tan suede bomber jacket"
+  },
+  "description": {
+   "uz": "Rezinka yoqa va yengli, yumshoq tabiiy zamsh bomber.",
+   "uz-Cyrl": "Резинка ёқа ва енгли, юмшоқ табиий замш бомбер.",
+   "ru": "Бомбер из мягкой натуральной замши с трикотажными манжетами.",
+   "en": "A soft suede bomber with ribbed cuffs and hem."
+  },
+  "material": {
+   "uz": "Tabiiy zamsh",
+   "uz-Cyrl": "Табиий замш",
+   "ru": "Натуральная замша",
+   "en": "Genuine suede"
+  },
+  "color": {
+   "uz": "Qum",
+   "uz-Cyrl": "Қум",
+   "ru": "Песочный",
+   "en": "Tan"
+  },
+  "category": "outer",
+  "gender": "men",
+  "price": 1390000,
+  "compare": 1590000,
+  "image": "/catalog/m-suede-bomber.webp",
+  "variants": [
+   {
+    "id": "b1919d15-38e7-499c-9ce2-842060d9f652",
+    "size": "S",
+    "stock": 8
+   },
+   {
+    "id": "0cdabf10-2dba-421e-9f31-41d26b5a25b7",
+    "size": "L",
+    "stock": 11
+   },
+   {
+    "id": "9df42c32-8e9e-4360-aa24-4af3019379ad",
+    "size": "XL",
+    "stock": 12
+   },
+   {
+    "id": "8e41deba-3e4e-4cdd-a120-6eb586c5fb5f",
+    "size": "XXL",
+    "stock": 3
+   },
+   {
+    "id": "2cee25b8-289e-4f57-ac75-25fbcd7906dc",
+    "size": "M",
+    "stock": 22
+   }
+  ]
+ },
+ {
+  "slug": "sariq-bolalar-yomgirpush",
+  "title": {
+   "uz": "Bolalar uchun sariq yomg'irpo'sh",
+   "uz-Cyrl": "Болалар учун сариқ ёмғирпўш",
+   "ru": "Детский жёлтый дождевик",
+   "en": "Kids' yellow hooded raincoat"
+  },
+  "description": {
+   "uz": "Kapyushonli, tugmachalari qulay, suv o'tkazmaydigan yomg'irpo'sh.",
+   "uz-Cyrl": "Капюшонли, тугмачалари қулай, сув ўтказмайдиган ёмғирпўш.",
+   "ru": "Непромокаемый дождевик с капюшоном и удобными застёжками-тогл.",
+   "en": "A hooded, water-repellent raincoat with easy toggle fastening."
+  },
+  "material": {
+   "uz": "Suv o'tkazmaydigan paxta",
+   "uz-Cyrl": "Сув ўтказмайдиган пахта",
+   "ru": "Водоотталкивающий хлопок",
+   "en": "Water-repellent cotton"
+  },
+  "color": {
+   "uz": "Xantal sariq",
+   "uz-Cyrl": "Хантал сариқ",
+   "ru": "Горчичный",
+   "en": "Mustard"
+  },
+  "category": "outer",
+  "gender": "kids",
+  "price": 349000,
+  "compare": null,
+  "image": "/catalog/k-yellow-raincoat.webp",
+  "variants": [
+   {
+    "id": "e71368be-e289-4e80-89de-b075b8d905ca",
+    "size": "2-3",
+    "stock": 11
+   },
+   {
+    "id": "1ddee4c6-be13-4ed8-be88-530b0f3a811e",
+    "size": "4-5",
+    "stock": 0
+   },
+   {
+    "id": "eee4eba0-8454-453b-848c-ac8341f7e595",
+    "size": "6-7",
+    "stock": 18
+   },
+   {
+    "id": "f68d61be-fb9c-48ad-bcec-b19d764c3b9c",
+    "size": "8-9",
+    "stock": 24
+   },
+   {
+    "id": "068aeb3d-b205-47a6-9332-5cd5d62a99fb",
+    "size": "10-11",
+    "stock": 15
+   }
+  ]
+ },
+ {
+  "slug": "bolalar-chiziqli-futbolka",
+  "title": {
+   "uz": "Bolalar chiziqli futbolkasi",
+   "uz-Cyrl": "Болалар чизиқли футболкаси",
+   "ru": "Детский лонгслив в полоску",
+   "en": "Kids' breton stripe tee"
+  },
+  "description": {
+   "uz": "Organik paxtadan uzun yengli, yumshoq chiziqli futbolka.",
+   "uz-Cyrl": "Органик пахтадан узун енгли, юмшоқ чизиқли футболка.",
+   "ru": "Мягкий лонгслив в полоску из органического хлопка.",
+   "en": "A soft long-sleeve stripe tee in organic cotton."
+  },
+  "material": {
+   "uz": "100% organik paxta",
+   "uz-Cyrl": "100% органик пахта",
+   "ru": "100% органический хлопок",
+   "en": "100% organic cotton"
+  },
+  "color": {
+   "uz": "Ko'k-oq chiziq",
+   "uz-Cyrl": "Кўк-оқ чизиқ",
+   "ru": "Синяя полоска",
+   "en": "Navy stripe"
+  },
+  "category": "shirts",
+  "gender": "kids",
+  "price": 129000,
+  "compare": 159000,
+  "image": "/catalog/k-striped-tee.webp",
+  "variants": [
+   {
+    "id": "f13d224a-382e-441f-a6a0-a63d5f7e6253",
+    "size": "2-3",
+    "stock": 8
+   },
+   {
+    "id": "2de0713d-0658-4e48-92c9-2bb56f2b9ec8",
+    "size": "4-5",
+    "stock": 15
+   },
+   {
+    "id": "bf3372e8-bda5-42e4-a542-36efecdc4976",
+    "size": "6-7",
+    "stock": 2
+   },
+   {
+    "id": "7f5b0148-eea7-455f-8ce2-516ba24a9bb7",
+    "size": "8-9",
+    "stock": 18
+   },
+   {
+    "id": "bb80bc8a-159c-4c24-a573-c9f9f83099b3",
+    "size": "10-11",
+    "stock": 15
+   }
+  ]
+ },
+ {
+  "slug": "bolalar-jinsi-kombinezon",
+  "title": {
+   "uz": "Bolalar jinsi kombinezoni",
+   "uz-Cyrl": "Болалар жинси комбинезони",
+   "ru": "Детский джинсовый комбинезон",
+   "en": "Kids' denim dungarees"
+  },
+  "description": {
+   "uz": "Sozlanadigan bog'ichli, mustahkam jinsi kombinezon.",
+   "uz-Cyrl": "Созланадиган боғичли, мустаҳкам жинси комбинезон.",
+   "ru": "Прочный джинсовый комбинезон с регулируемыми лямками.",
+   "en": "Sturdy denim dungarees with adjustable straps."
+  },
+  "material": {
+   "uz": "100% paxta denim",
+   "uz-Cyrl": "100% пахта деним",
+   "ru": "100% хлопковый деним",
+   "en": "100% cotton denim"
+  },
+  "color": {
+   "uz": "Och ko'k",
+   "uz-Cyrl": "Оч кўк",
+   "ru": "Голубой",
+   "en": "Light blue"
+  },
+  "category": "bottoms",
+  "gender": "kids",
+  "price": 259000,
+  "compare": null,
+  "image": "/catalog/k-denim-overalls.webp",
+  "variants": [
+   {
+    "id": "4043409f-a60c-40f9-add0-e5161105b8ce",
+    "size": "2-3",
+    "stock": 4
+   },
+   {
+    "id": "4064d2d3-c89f-4b6a-8621-6bd49e1a6df1",
+    "size": "4-5",
+    "stock": 2
+   },
+   {
+    "id": "73929317-fdf1-42e2-a872-65c76eb9b379",
+    "size": "6-7",
+    "stock": 6
+   },
+   {
+    "id": "6ca8ffd9-5dd8-4ea1-9004-62a7327f745d",
+    "size": "8-9",
+    "stock": 18
+   },
+   {
+    "id": "857acf41-1cc2-432b-a8fc-a3f99a0c5a60",
+    "size": "10-11",
+    "stock": 3
+   }
+  ]
+ },
+ {
+  "slug": "bolalar-lavanda-xudi",
+  "title": {
+   "uz": "Bolalar lavanda xudisi",
+   "uz-Cyrl": "Болалар лаванда худиси",
+   "ru": "Детское худи лавандового цвета",
+   "en": "Kids' lilac fleece hoodie"
+  },
+  "description": {
+   "uz": "Ichi yumshoq flisli, kenguru cho'ntakli xudi.",
+   "uz-Cyrl": "Ичи юмшоқ флисли, кенгуру чўнтакли худи.",
+   "ru": "Худи с мягким начёсом и карманом-кенгуру.",
+   "en": "A cosy fleece hoodie with a kangaroo pocket."
+  },
+  "material": {
+   "uz": "Paxta flis",
+   "uz-Cyrl": "Пахта флис",
+   "ru": "Хлопковый флис",
+   "en": "Cotton fleece"
+  },
+  "color": {
+   "uz": "Lavanda",
+   "uz-Cyrl": "Лаванда",
+   "ru": "Лавандовый",
+   "en": "Lilac"
+  },
+  "category": "knit",
+  "gender": "kids",
+  "price": 189000,
+  "compare": null,
+  "image": "/catalog/k-lilac-hoodie.webp",
+  "variants": [
+   {
+    "id": "e5ab500e-f3a5-4ffd-b3f9-6cb204c887d5",
+    "size": "2-3",
+    "stock": 8
+   },
+   {
+    "id": "bf266b02-329e-476e-90e8-71ab4f707be5",
+    "size": "4-5",
+    "stock": 0
+   },
+   {
+    "id": "c4b98a2b-1a15-48aa-8df9-0ebb776aef17",
+    "size": "6-7",
+    "stock": 2
+   },
+   {
+    "id": "50b9f229-9d82-432d-bea1-eb34a5875e09",
+    "size": "8-9",
+    "stock": 0
+   },
+   {
+    "id": "716da6a8-8cfb-4529-85a8-b3ebdf2f6d4c",
+    "size": "10-11",
+    "stock": 3
+   }
+  ]
+ },
+ {
+  "slug": "chaqaloq-shalfey-kombinezon",
+  "title": {
+   "uz": "Chaqaloq uchun organik kombinezon",
+   "uz-Cyrl": "Чақалоқ учун органик комбинезон",
+   "ru": "Слип для малышей из органического хлопка",
+   "en": "Baby organic cotton romper"
+  },
+  "description": {
+   "uz": "Knopkali, nozik teriga mos organik paxtadan kombinezon.",
+   "uz-Cyrl": "Кнопкали, нозик терига мос органик пахтадан комбинезон.",
+   "ru": "Слип на кнопках из органического хлопка для нежной кожи.",
+   "en": "A snap-front romper in organic cotton, gentle on skin."
+  },
+  "material": {
+   "uz": "100% organik paxta",
+   "uz-Cyrl": "100% органик пахта",
+   "ru": "100% органический хлопок",
+   "en": "100% organic cotton"
+  },
+  "color": {
+   "uz": "Shalfey",
+   "uz-Cyrl": "Шалфей",
+   "ru": "Шалфей",
+   "en": "Sage"
+  },
+  "category": "knit",
+  "gender": "kids",
+  "price": 159000,
+  "compare": null,
+  "image": "/catalog/k-sage-romper.webp",
+  "variants": [
+   {
+    "id": "39184324-6776-4a82-bcdd-11a4f7b9341d",
+    "size": "0-3m",
+    "stock": 4
+   },
+   {
+    "id": "abf1b5ea-12b4-4e24-8702-d46d34b18f91",
+    "size": "3-6m",
+    "stock": 12
+   },
+   {
+    "id": "43511b1a-ee39-4aa4-a981-938094d0e649",
+    "size": "6-12m",
+    "stock": 0
+   },
+   {
+    "id": "41b598f4-7614-4d5d-a418-db4a0ad8aaa6",
+    "size": "12-18m",
+    "stock": 2
+   }
+  ]
+ },
+ {
+  "slug": "qizcha-tyul-koylak",
+  "title": {
+   "uz": "Qizchalar uchun tyul ko'ylak",
+   "uz-Cyrl": "Қизчалар учун тюл кўйлак",
+   "ru": "Нарядное платье из фатина для девочек",
+   "en": "Girls' blush tulle party dress"
+  },
+  "description": {
+   "uz": "Paxta astarli, bayram uchun yengil tyul ko'ylak.",
+   "uz-Cyrl": "Пахта астарли, байрам учун енгил тюл кўйлак.",
+   "ru": "Праздничное платье из фатина на хлопковой подкладке.",
+   "en": "A party dress in soft tulle with a cotton lining."
+  },
+  "material": {
+   "uz": "Tyul, paxta astar",
+   "uz-Cyrl": "Тюл, пахта астар",
+   "ru": "Фатин, хлопковая подкладка",
+   "en": "Tulle, cotton lining"
+  },
+  "color": {
+   "uz": "Och pushti",
+   "uz-Cyrl": "Оч пушти",
+   "ru": "Пудрово-розовый",
+   "en": "Blush"
+  },
+  "category": "shirts",
+  "gender": "kids",
+  "price": 299000,
+  "compare": 359000,
+  "image": "/catalog/k-tulle-dress.webp",
+  "variants": [
+   {
+    "id": "43cd75fb-3402-42b8-b004-cc1f8f188c03",
+    "size": "2-3",
+    "stock": 11
+   },
+   {
+    "id": "0d919a95-a5fd-4729-9077-aa3abbe14747",
+    "size": "4-5",
+    "stock": 15
+   },
+   {
+    "id": "952bebea-3016-4c83-bbc2-1f057d61cdc3",
+    "size": "6-7",
+    "stock": 3
+   },
+   {
+    "id": "8212ace7-691e-4091-b90f-2ba01af54747",
+    "size": "8-9",
+    "stock": 9
+   },
+   {
+    "id": "463a930c-1d82-4b20-a293-4419ae7ef0cd",
+    "size": "10-11",
+    "stock": 12
+   }
+  ]
+ },
+ {
+  "slug": "bolalar-toq-kok-puxovik",
+  "title": {
+   "uz": "Bolalar kapyushonli puxovigi",
+   "uz-Cyrl": "Болалар капюшонли пуховиги",
+   "ru": "Детский пуховик с капюшоном",
+   "en": "Kids' navy hooded puffer"
+  },
+  "description": {
+   "uz": "Qishki sovuqqa chidamli, kapyushonli issiq puxovik.",
+   "uz-Cyrl": "Қишки совуққа чидамли, капюшонли иссиқ пуховик.",
+   "ru": "Тёплый пуховик с капюшоном для холодной зимы.",
+   "en": "A warm hooded puffer for cold winter days."
+  },
+  "material": {
+   "uz": "Neylon, eko-pux",
+   "uz-Cyrl": "Нейлон, эко-пух",
+   "ru": "Нейлон, эко-пух",
+   "en": "Nylon, eco down"
+  },
+  "color": {
+   "uz": "To'q ko'k",
+   "uz-Cyrl": "Тўқ кўк",
+   "ru": "Тёмно-синий",
+   "en": "Navy"
+  },
+  "category": "outer",
+  "gender": "kids",
+  "price": 459000,
+  "compare": null,
+  "image": "/catalog/k-navy-puffer.webp",
+  "variants": [
+   {
+    "id": "afb47a98-a916-488a-9d2c-f15f53f475dc",
+    "size": "2-3",
+    "stock": 8
+   },
+   {
+    "id": "66dc6807-376a-44fe-ad39-28953f3d339e",
+    "size": "4-5",
+    "stock": 18
+   },
+   {
+    "id": "c62ccd4d-3606-4c5f-a490-52ac9ff16260",
+    "size": "6-7",
+    "stock": 2
+   },
+   {
+    "id": "33d78558-27fd-419d-b65e-36123fecf6a0",
+    "size": "8-9",
+    "stock": 2
+   },
+   {
+    "id": "8b5eb260-54bf-4897-b85f-3e08510231f6",
+    "size": "10-11",
+    "stock": 18
+   }
+  ]
+ },
+ {
+  "slug": "bolalar-oq-krossovka",
+  "title": {
+   "uz": "Bolalar oq krossovkasi",
+   "uz-Cyrl": "Болалар оқ кроссовкаси",
+   "ru": "Детские белые кеды на липучках",
+   "en": "Kids' white velcro sneakers"
+  },
+  "description": {
+   "uz": "Lipuchkali, bola o'zi kiya oladigan charm krossovka.",
+   "uz-Cyrl": "Липучкали, бола ўзи кия оладиган чарм кроссовка.",
+   "ru": "Кожаные кеды на липучках — ребёнок наденет сам.",
+   "en": "Leather sneakers with velcro straps kids can put on alone."
+  },
+  "material": {
+   "uz": "Tabiiy charm",
+   "uz-Cyrl": "Табиий чарм",
+   "ru": "Натуральная кожа",
+   "en": "Leather"
+  },
+  "color": {
+   "uz": "Oq",
+   "uz-Cyrl": "Оқ",
+   "ru": "Белый",
+   "en": "White"
+  },
+  "category": "acc",
+  "gender": "kids",
+  "price": 239000,
+  "compare": null,
+  "image": "/catalog/k-white-sneakers.webp",
+  "variants": [
+   {
+    "id": "315f62f4-4b16-4c83-8f85-05acbb44a1d5",
+    "size": "26",
+    "stock": 8
+   },
+   {
+    "id": "fe4dfa74-2e6d-408b-afd5-493e7c00d996",
+    "size": "27",
+    "stock": 18
+   },
+   {
+    "id": "b615c119-f833-42d6-b27b-8da50ea9491c",
+    "size": "28",
+    "stock": 9
+   },
+   {
+    "id": "5bbb0ca4-41da-46fc-8b65-13c966b9efef",
+    "size": "29",
+    "stock": 2
+   },
+   {
+    "id": "29d9f5a2-4ca2-4640-a61b-724bd853677b",
+    "size": "30",
+    "stock": 3
+   },
+   {
+    "id": "f38676d5-faeb-4f19-bc5e-327dba2f4d46",
+    "size": "31",
+    "stock": 2
+   }
+  ]
+ },
+ {
+  "slug": "merinos-kardigan-chontakli",
+  "title": {
+   "uz": "Cho'ntakli merinos kardigan",
+   "uz-Cyrl": "Чўнтакли меринос кардиган",
+   "ru": "Кардиган из мериноса с карманами",
+   "en": "Merino patch-pocket cardigan"
+  },
+  "description": {
+   "uz": "Erkin bichimli, katta tugmali va ikki cho'ntakli issiq kardigan. Kiyish va yechish oson.",
+   "uz-Cyrl": "Эркин бичимли, катта тугмали ва икки чўнтакли иссиқ кардиган. Кийиш ва ечиш осон.",
+   "ru": "Свободный кардиган с крупными пуговицами и двумя карманами — легко надевать.",
+   "en": "A relaxed cardigan with large buttons and two pockets, easy to put on."
+  },
+  "material": {
+   "uz": "100% merinos",
+   "uz-Cyrl": "100% меринос",
+   "ru": "100% меринос",
+   "en": "100% merino"
+  },
+  "color": {
+   "uz": "Suli melanj",
+   "uz-Cyrl": "Сули меланж",
+   "ru": "Овсяный меланж",
+   "en": "Oatmeal heather"
+  },
+  "category": "knit",
+  "gender": null,
+  "price": 549000,
+  "compare": null,
+  "image": "/catalog/s-merino-cardigan.webp",
+  "variants": [
+   {
+    "id": "431afdad-6747-45c7-81f5-964d56c1381a",
+    "size": "M",
+    "stock": 11
+   },
+   {
+    "id": "48d9104f-aabe-4da0-807b-dfe5b5e2d22c",
+    "size": "L",
+    "stock": 8
+   },
+   {
+    "id": "2594732b-cfbc-4c38-82fb-ab72c08add6a",
+    "size": "XL",
+    "stock": 18
+   },
+   {
+    "id": "fd18741e-1aff-4efc-93e7-0fcde7226485",
+    "size": "XXL",
+    "stock": 3
+   }
+  ]
+ },
+ {
+  "slug": "issiq-flis-kurtka",
+  "title": {
+   "uz": "Issiq flis kurtka",
+   "uz-Cyrl": "Иссиқ флис куртка",
+   "ru": "Тёплая флисовая кофта на молнии",
+   "en": "Warm full-zip fleece jacket"
+  },
+  "description": {
+   "uz": "Tik yoqali, to'liq zamokli yengil va issiq flis.",
+   "uz-Cyrl": "Тик ёқали, тўлиқ замокли енгил ва иссиқ флис.",
+   "ru": "Лёгкий тёплый флис на молнии с воротником-стойкой.",
+   "en": "A light, warm full-zip fleece with a stand collar."
+  },
+  "material": {
+   "uz": "Polar flis",
+   "uz-Cyrl": "Полар флис",
+   "ru": "Полар-флис",
+   "en": "Polar fleece"
+  },
+  "color": {
+   "uz": "Kulrang",
+   "uz-Cyrl": "Кулранг",
+   "ru": "Серый",
+   "en": "Grey"
+  },
+  "category": "outer",
+  "gender": null,
+  "price": 389000,
+  "compare": 449000,
+  "image": "/catalog/s-fleece-jacket.webp",
+  "variants": [
+   {
+    "id": "0daea537-5e2d-4ee0-ac48-a88933c04bff",
+    "size": "M",
+    "stock": 4
+   },
+   {
+    "id": "41adf4f9-1ddf-406a-ba1d-1365cd41870f",
+    "size": "L",
+    "stock": 6
+   },
+   {
+    "id": "a98ad7f5-bbd0-49d9-96bf-9c1b2d78bb5f",
+    "size": "XL",
+    "stock": 23
+   },
+   {
+    "id": "f0119404-fc2d-457f-bb30-c281c40fc422",
+    "size": "XXL",
+    "stock": 12
+   }
+  ]
+ },
+ {
+  "slug": "rezinkali-qulay-shim",
+  "title": {
+   "uz": "Rezinkali qulay shim",
+   "uz-Cyrl": "Резинкали қулай шим",
+   "ru": "Удобные брюки на резинке",
+   "en": "Elastic-waist comfort trousers"
+  },
+  "description": {
+   "uz": "Beli yumshoq rezinkali, erkin bichimli kundalik shim.",
+   "uz-Cyrl": "Бели юмшоқ резинкали, эркин бичимли кундалик шим.",
+   "ru": "Свободные брюки на мягкой резинке на каждый день.",
+   "en": "Relaxed everyday trousers with a soft elastic waist."
+  },
+  "material": {
+   "uz": "Paxta, elastan",
+   "uz-Cyrl": "Пахта, эластан",
+   "ru": "Хлопок, эластан",
+   "en": "Cotton, elastane"
+  },
+  "color": {
+   "uz": "Grafit",
+   "uz-Cyrl": "Графит",
+   "ru": "Графит",
+   "en": "Charcoal"
+  },
+  "category": "bottoms",
+  "gender": null,
+  "price": 299000,
+  "compare": null,
+  "image": "/catalog/s-comfort-trousers.webp",
+  "variants": [
+   {
+    "id": "e8ef8157-0e9d-42fc-a507-73b674ff8ebf",
+    "size": "M",
+    "stock": 11
+   },
+   {
+    "id": "347f4c53-4828-4422-b51b-aa6d175ef597",
+    "size": "L",
+    "stock": 24
+   },
+   {
+    "id": "4f9ce964-9c7c-4b21-b4cf-a6223da797ae",
+    "size": "XL",
+    "stock": 0
+   },
+   {
+    "id": "b53f62a9-d974-4aa0-8835-d83c8628d19d",
+    "size": "XXL",
+    "stock": 24
+   }
+  ]
+ },
+ {
+  "slug": "ortopedik-charm-tufli",
+  "title": {
+   "uz": "Lipuchkali ortopedik tufli",
+   "uz-Cyrl": "Липучкали ортопедик туфли",
+   "ru": "Ортопедические туфли на липучках",
+   "en": "Velcro comfort walking shoes"
+  },
+  "description": {
+   "uz": "Keng tumshuqli, amortizatsiyali taglikli yumshoq charm tufli.",
+   "uz-Cyrl": "Кенг тумшуқли, амортизатсияли тагликли юмшоқ чарм туфли.",
+   "ru": "Мягкие кожаные туфли с широким носком и амортизирующей подошвой.",
+   "en": "Soft leather shoes with a wide toe and cushioned sole."
+  },
+  "material": {
+   "uz": "Yumshoq charm",
+   "uz-Cyrl": "Юмшоқ чарм",
+   "ru": "Мягкая кожа",
+   "en": "Soft leather"
+  },
+  "color": {
+   "uz": "To'q jigarrang",
+   "uz-Cyrl": "Тўқ жигарранг",
+   "ru": "Тёмно-коричневый",
+   "en": "Dark brown"
+  },
+  "category": "acc",
+  "gender": null,
+  "price": 549000,
+  "compare": null,
+  "image": "/catalog/s-comfort-shoes.webp",
+  "variants": [
+   {
+    "id": "6254e8d3-db7a-4a57-b12c-e6be9bae47fe",
+    "size": "40",
+    "stock": 11
+   },
+   {
+    "id": "d2aadf90-55ed-4609-b355-18ad70bfb8d1",
+    "size": "41",
+    "stock": 2
+   },
+   {
+    "id": "84a161e9-8637-4d31-9726-a14faa48fc14",
+    "size": "42",
+    "stock": 9
+   },
+   {
+    "id": "4fc5b4de-78e3-4d8d-8b42-c5b3ce0b290b",
+    "size": "43",
+    "stock": 24
+   },
+   {
+    "id": "b046a5f6-ef3f-4fc3-8687-80e49ef460a0",
+    "size": "44",
+    "stock": 12
+   },
+   {
+    "id": "d5bf592d-0666-4b50-98fa-1c903bcfa75f",
+    "size": "45",
+    "stock": 3
+   }
+  ]
+ },
+ {
+  "slug": "jun-kepka",
+  "title": {
+   "uz": "Jun tvid kepka",
+   "uz-Cyrl": "Жун твид кепка",
+   "ru": "Твидовая кепка",
+   "en": "Herringbone wool flat cap"
+  },
+  "description": {
+   "uz": "Archa naqshli tviddan klassik kepka.",
+   "uz-Cyrl": "Арча нақшли твиддан классик кепка.",
+   "ru": "Классическая кепка из твида в ёлочку.",
+   "en": "A classic flat cap in herringbone tweed."
+  },
+  "material": {
+   "uz": "Jun tvid",
+   "uz-Cyrl": "Жун твид",
+   "ru": "Шерстяной твид",
+   "en": "Wool tweed"
+  },
+  "color": {
+   "uz": "Kulrang \"archa\"",
+   "uz-Cyrl": "Кулранг \"арча\"",
+   "ru": "Серая ёлочка",
+   "en": "Grey herringbone"
+  },
+  "category": "acc",
+  "gender": null,
+  "price": 219000,
+  "compare": null,
+  "image": "/catalog/s-flat-cap.webp",
+  "variants": [
+   {
+    "id": "cdd2d42c-3698-4eb5-98fa-b7f4bc134b5c",
+    "size": "57",
+    "stock": 4
+   },
+   {
+    "id": "8974e0dd-979c-4d28-b349-4de7baf59939",
+    "size": "58",
+    "stock": 24
+   },
+   {
+    "id": "683b1395-f7dd-4f86-bf54-a91136e63e9c",
+    "size": "59",
+    "stock": 24
+   },
+   {
+    "id": "c283407b-2e67-484b-8f1d-3a1215837aa4",
+    "size": "60",
+    "stock": 24
+   }
+  ]
+ },
+ {
+  "slug": "charm-qolqop",
+  "title": {
+   "uz": "Charm qo'lqop",
+   "uz-Cyrl": "Чарм қўлқоп",
+   "ru": "Кожаные перчатки",
+   "en": "Brown leather gloves"
+  },
+  "description": {
+   "uz": "Ichi jun astarli, yumshoq tabiiy charm qo'lqop.",
+   "uz-Cyrl": "Ичи жун астарли, юмшоқ табиий чарм қўлқоп.",
+   "ru": "Мягкие кожаные перчатки на шерстяной подкладке.",
+   "en": "Soft leather gloves with a wool lining."
+  },
+  "material": {
+   "uz": "Tabiiy charm, jun astar",
+   "uz-Cyrl": "Табиий чарм, жун астар",
+   "ru": "Кожа, шерстяная подкладка",
+   "en": "Leather, wool lining"
+  },
+  "color": {
+   "uz": "Jigarrang",
+   "uz-Cyrl": "Жигарранг",
+   "ru": "Коричневый",
+   "en": "Brown"
+  },
+  "category": "acc",
+  "gender": null,
+  "price": 259000,
+  "compare": null,
+  "image": "/catalog/s-leather-gloves.webp",
+  "variants": [
+   {
+    "id": "06fe98e1-f11b-488b-a582-719eb9c45bb1",
+    "size": "S",
+    "stock": 11
+   },
+   {
+    "id": "c9623251-da92-403a-95e8-212c43fe6f97",
+    "size": "M",
+    "stock": 6
+   },
+   {
+    "id": "45902700-2450-4d92-b90b-addfa53ce66f",
+    "size": "L",
+    "stock": 6
+   },
+   {
+    "id": "b636ccbd-9a34-45e3-a016-9defc98ab1c0",
+    "size": "XL",
+    "stock": 6
+   }
+  ]
+ },
+ {
+  "slug": "charm-tout-sumka",
+  "title": {
+   "uz": "Charm tout sumka",
+   "uz-Cyrl": "Чарм тоут сумка",
+   "ru": "Кожаная сумка-тоут",
+   "en": "Tan leather tote bag"
+  },
+  "description": {
+   "uz": "Noutbuk sig'adigan, qattiq shaklli kundalik charm sumka.",
+   "uz-Cyrl": "Ноутбук сиғадиган, қаттиқ шаклли кундалик чарм сумка.",
+   "ru": "Структурная кожаная сумка на каждый день, вмещает ноутбук.",
+   "en": "A structured everyday leather tote that fits a laptop."
+  },
+  "material": {
+   "uz": "Tabiiy charm",
+   "uz-Cyrl": "Табиий чарм",
+   "ru": "Натуральная кожа",
+   "en": "Genuine leather"
+  },
+  "color": {
+   "uz": "Konyak",
+   "uz-Cyrl": "Коняк",
+   "ru": "Коньячный",
+   "en": "Tan"
+  },
+  "category": "acc",
+  "gender": "women",
+  "price": 799000,
+  "compare": 949000,
+  "image": "/catalog/a-leather-tote.webp",
+  "variants": [
+   {
+    "id": "b7c0083a-1bcd-47b2-bd64-4c2dcd49ce03",
+    "size": null,
+    "stock": 11
+   }
+  ]
+ },
+ {
+  "slug": "katak-jun-sharf",
+  "title": {
+   "uz": "Katak jun sharf",
+   "uz-Cyrl": "Катак жун шарф",
+   "ru": "Шерстяной шарф в клетку",
+   "en": "Plaid wool scarf"
+  },
+  "description": {
+   "uz": "Popukli, tuya-krem-shalfey katak naqshli issiq sharf.",
+   "uz-Cyrl": "Попукли, туя-крем-шалфей катак нақшли иссиқ шарф.",
+   "ru": "Тёплый шарф с бахромой в клетку кэмел, крем и шалфей.",
+   "en": "A warm fringed scarf in camel, cream and sage check."
+  },
+  "material": {
+   "uz": "100% jun",
+   "uz-Cyrl": "100% жун",
+   "ru": "100% шерсть",
+   "en": "100% wool"
+  },
+  "color": {
+   "uz": "Tuya katak",
+   "uz-Cyrl": "Туя катак",
+   "ru": "Клетка кэмел",
+   "en": "Camel check"
+  },
+  "category": "acc",
+  "gender": null,
+  "price": 249000,
+  "compare": null,
+  "image": "/catalog/a-plaid-scarf.webp",
+  "variants": [
+   {
+    "id": "9277cf1b-23fe-45b9-a072-473be19a5fbd",
+    "size": null,
+    "stock": 4
+   }
+  ]
+ },
+ {
+  "slug": "jun-shapka",
+  "title": {
+   "uz": "Qovurg'ali jun shapka",
+   "uz-Cyrl": "Қовурғали жун шапка",
+   "ru": "Шапка в рубчик",
+   "en": "Ribbed wool beanie"
+  },
+  "description": {
+   "uz": "Qaytarma chetli, qovurg'asimon to'qilgan issiq shapka.",
+   "uz-Cyrl": "Қайтарма четли, қовурғасимон тўқилган иссиқ шапка.",
+   "ru": "Тёплая шапка в рубчик с отворотом.",
+   "en": "A warm ribbed beanie with a turn-up cuff."
+  },
+  "material": {
+   "uz": "Jun aralash",
+   "uz-Cyrl": "Жун аралаш",
+   "ru": "Шерстяная смесь",
+   "en": "Wool blend"
+  },
+  "color": {
+   "uz": "Grafit",
+   "uz-Cyrl": "Графит",
+   "ru": "Графит",
+   "en": "Charcoal"
+  },
+  "category": "acc",
+  "gender": null,
+  "price": 149000,
+  "compare": null,
+  "image": "/catalog/a-rib-beanie.webp",
+  "variants": [
+   {
+    "id": "a5a2f3cb-4b98-448e-b50c-f9752bcd02cd",
+    "size": null,
+    "stock": 8
+   }
+  ]
+ },
+ {
+  "slug": "qora-charm-kamar",
+  "title": {
+   "uz": "Qora charm kamar",
+   "uz-Cyrl": "Қора чарм камар",
+   "ru": "Чёрный кожаный ремень",
+   "en": "Black leather belt"
+  },
+  "description": {
+   "uz": "Matlangan kumush to'qali klassik charm kamar.",
+   "uz-Cyrl": "Матланган кумуш тўқали классик чарм камар.",
+   "ru": "Классический кожаный ремень с матовой серебристой пряжкой.",
+   "en": "A classic leather belt with a brushed silver buckle."
+  },
+  "material": {
+   "uz": "Tabiiy charm",
+   "uz-Cyrl": "Табиий чарм",
+   "ru": "Натуральная кожа",
+   "en": "Genuine leather"
+  },
+  "color": {
+   "uz": "Qora",
+   "uz-Cyrl": "Қора",
+   "ru": "Чёрный",
+   "en": "Black"
+  },
+  "category": "acc",
+  "gender": "men",
+  "price": 189000,
+  "compare": null,
+  "image": "/catalog/a-leather-belt.webp",
+  "variants": [
+   {
+    "id": "111390d5-1a58-4a2f-8ab9-772c9c3db52a",
+    "size": "90",
+    "stock": 11
+   },
+   {
+    "id": "76029999-d88b-4eb9-873a-8e600e376218",
+    "size": "95",
+    "stock": 0
+   },
+   {
+    "id": "cf905711-9a19-4464-9a28-22d5a7d5649e",
+    "size": "100",
+    "stock": 0
+   },
+   {
+    "id": "718d40b9-5edb-42f3-bea2-8cf55e2a05d4",
+    "size": "105",
+    "stock": 9
+   }
+  ]
+ },
+ {
+  "slug": "oltin-halqa-zirak",
+  "title": {
+   "uz": "Oltin rang halqa zirak",
+   "uz-Cyrl": "Олтин ранг ҳалқа зирак",
+   "ru": "Серьги-кольца под золото",
+   "en": "Chunky gold hoop earrings"
+  },
+  "description": {
+   "uz": "Qalin, yaltiroq halqa zirak — kundalik va bayram uchun.",
+   "uz-Cyrl": "Қалин, ялтироқ ҳалқа зирак — кундалик ва байрам учун.",
+   "ru": "Объёмные глянцевые серьги-кольца на каждый день и праздник.",
+   "en": "Chunky polished hoops for every day and occasions."
+  },
+  "material": {
+   "uz": "Zanglamas po'lat, oltin qoplama",
+   "uz-Cyrl": "Зангламас пўлат, олтин қоплама",
+   "ru": "Сталь с позолотой",
+   "en": "Gold-plated steel"
+  },
+  "color": {
+   "uz": "Oltin",
+   "uz-Cyrl": "Олтин",
+   "ru": "Золото",
+   "en": "Gold"
+  },
+  "category": "acc",
+  "gender": "women",
+  "price": 229000,
+  "compare": 279000,
+  "image": "/catalog/a-gold-hoops.webp",
+  "variants": [
+   {
+    "id": "987cd51c-8f37-4de1-847e-3949f657b9db",
+    "size": null,
+    "stock": 8
+   }
+  ]
+ },
+ {
+  "slug": "kumush-qol-soati",
+  "title": {
+   "uz": "Kumush rang qo'l soati",
+   "uz-Cyrl": "Кумуш ранг қўл соати",
+   "ru": "Наручные часы серебристого цвета",
+   "en": "Minimal silver steel watch"
+  },
+  "description": {
+   "uz": "Oq siferblatli, po'lat bilakuzukli minimal soat. 5 ATM.",
+   "uz-Cyrl": "Оқ сиферблатли, пўлат билакузукли минимал соат. 5 АТМ.",
+   "ru": "Минималистичные часы с белым циферблатом и стальным браслетом. 5 ATM.",
+   "en": "A minimal watch with a white dial and steel bracelet. 5 ATM."
+  },
+  "material": {
+   "uz": "Zanglamas po'lat",
+   "uz-Cyrl": "Зангламас пўлат",
+   "ru": "Нержавеющая сталь",
+   "en": "Stainless steel"
+  },
+  "color": {
+   "uz": "Kumush",
+   "uz-Cyrl": "Кумуш",
+   "ru": "Серебристый",
+   "en": "Silver"
+  },
+  "category": "acc",
+  "gender": "men",
+  "price": 1290000,
+  "compare": null,
+  "image": "/catalog/a-silver-watch.webp",
+  "variants": [
+   {
+    "id": "11f895f5-3b3e-492e-915a-70c061c6a96c",
+    "size": null,
+    "stock": 11
+   }
+  ]
+ },
+ {
+  "slug": "toshbaqa-quyosh-kozoynak",
+  "title": {
+   "uz": "Dumaloq quyosh ko'zoynagi",
+   "uz-Cyrl": "Думалоқ қуёш кўзойнаги",
+   "ru": "Круглые солнцезащитные очки",
+   "en": "Tortoise round sunglasses"
+  },
+  "description": {
+   "uz": "Toshbaqa rang atsetat ramkali, UV400 himoyali ko'zoynak.",
+   "uz-Cyrl": "Тошбақа ранг атсетат рамкали, УВ400 ҳимояли кўзойнак.",
+   "ru": "Очки в черепаховой оправе из ацетата с защитой UV400.",
+   "en": "Round tortoiseshell acetate frames with UV400 lenses."
+  },
+  "material": {
+   "uz": "Atsetat, UV400",
+   "uz-Cyrl": "Атсетат, УВ400",
+   "ru": "Ацетат, UV400",
+   "en": "Acetate, UV400"
+  },
+  "color": {
+   "uz": "Toshbaqa",
+   "uz-Cyrl": "Тошбақа",
+   "ru": "Черепаховый",
+   "en": "Tortoise"
+  },
+  "category": "acc",
+  "gender": null,
+  "price": 279000,
+  "compare": null,
+  "image": "/catalog/a-tortoise-sunglasses.webp",
+  "variants": [
+   {
+    "id": "e8e1f5bb-3618-478a-8739-d25676537938",
+    "size": null,
+    "stock": 8
+   }
+  ]
+ },
+ {
+  "slug": "qora-kichik-sumka",
+  "title": {
+   "uz": "Qora kichik charm sumka",
+   "uz-Cyrl": "Қора кичик чарм сумка",
+   "ru": "Маленькая чёрная кожаная сумка",
+   "en": "Black leather crossbody bag"
+  },
+  "description": {
+   "uz": "Oltin rang qulfli, uzun bog'ichli kichik charm sumka.",
+   "uz-Cyrl": "Олтин ранг қулфли, узун боғичли кичик чарм сумка.",
+   "ru": "Маленькая кожаная сумка с золотистой застёжкой и длинным ремнём.",
+   "en": "A small leather bag with a gold clasp and long strap."
+  },
+  "material": {
+   "uz": "Tabiiy charm",
+   "uz-Cyrl": "Табиий чарм",
+   "ru": "Натуральная кожа",
+   "en": "Genuine leather"
+  },
+  "color": {
+   "uz": "Qora",
+   "uz-Cyrl": "Қора",
+   "ru": "Чёрный",
+   "en": "Black"
+  },
+  "category": "acc",
+  "gender": "women",
+  "price": 689000,
+  "compare": null,
+  "image": "/catalog/a-crossbody-bag.webp",
+  "variants": [
+   {
+    "id": "ab8635e2-c802-47d5-a25c-c34125394bb6",
+    "size": null,
+    "stock": 11
+   }
+  ]
+ },
+ {
+  "slug": "oq-charm-kedlar",
+  "title": {
+   "uz": "Oq charm kedlar",
+   "uz-Cyrl": "Оқ чарм кедлар",
+   "ru": "Белые кожаные кеды",
+   "en": "White leather sneakers"
+  },
+  "description": {
+   "uz": "Minimal dizaynli, har qanday obrazga mos oq charm kedlar.",
+   "uz-Cyrl": "Минимал дизайнли, ҳар қандай образга мос оқ чарм кедлар.",
+   "ru": "Минималистичные белые кожаные кеды к любому образу.",
+   "en": "Minimal white leather sneakers that go with everything."
+  },
+  "material": {
+   "uz": "Tabiiy charm",
+   "uz-Cyrl": "Табиий чарм",
+   "ru": "Натуральная кожа",
+   "en": "Genuine leather"
+  },
+  "color": {
+   "uz": "Oq",
+   "uz-Cyrl": "Оқ",
+   "ru": "Белый",
+   "en": "White"
+  },
+  "category": "acc",
+  "gender": null,
+  "price": 599000,
+  "compare": 699000,
+  "image": "/catalog/sh-white-sneakers.webp",
+  "variants": [
+   {
+    "id": "596a1e56-532d-4f09-b8d4-4d3ab2507652",
+    "size": "37",
+    "stock": 8
+   },
+   {
+    "id": "d00e0cda-6146-4358-b23d-a77e5ccae278",
+    "size": "38",
+    "stock": 2
+   },
+   {
+    "id": "79dda99b-6533-4dd7-b071-9e7809d5a05a",
+    "size": "39",
+    "stock": 6
+   },
+   {
+    "id": "24490303-b2e5-42eb-bb26-4a7c99385b51",
+    "size": "40",
+    "stock": 2
+   },
+   {
+    "id": "add2ce1e-c5de-43c0-ab42-4a82880b7757",
+    "size": "41",
+    "stock": 6
+   },
+   {
+    "id": "b068ed8b-bfe9-4f7b-9398-3e8f78fe16d4",
+    "size": "42",
+    "stock": 18
+   },
+   {
+    "id": "b68922ea-0e75-41d4-9c04-7c4dc8f6e5db",
+    "size": "43",
+    "stock": 6
+   },
+   {
+    "id": "f049af45-7488-4c0f-90df-0ab500ad85a6",
+    "size": "44",
+    "stock": 12
+   }
+  ]
+ },
+ {
+  "slug": "zamsh-chelsi-etik",
+  "title": {
+   "uz": "Zamsh chelsi etik",
+   "uz-Cyrl": "Замш челси этик",
+   "ru": "Замшевые челси",
+   "en": "Brown suede chelsea boots"
+  },
+  "description": {
+   "uz": "Rezinka yonli, klassik zamsh chelsi etiklar.",
+   "uz-Cyrl": "Резинка ёнли, классик замш челси этиклар.",
+   "ru": "Классические замшевые ботинки челси с эластичными вставками.",
+   "en": "Classic suede chelsea boots with elastic side panels."
+  },
+  "material": {
+   "uz": "Tabiiy zamsh",
+   "uz-Cyrl": "Табиий замш",
+   "ru": "Натуральная замша",
+   "en": "Genuine suede"
+  },
+  "color": {
+   "uz": "To'q jigarrang",
+   "uz-Cyrl": "Тўқ жигарранг",
+   "ru": "Тёмно-коричневый",
+   "en": "Dark brown"
+  },
+  "category": "acc",
+  "gender": "men",
+  "price": 899000,
+  "compare": null,
+  "image": "/catalog/sh-chelsea-boots.webp",
+  "variants": [
+   {
+    "id": "bc231129-2546-470e-b845-985859aa5030",
+    "size": "40",
+    "stock": 8
+   },
+   {
+    "id": "98bdd73e-6a81-4ec7-8bbe-c9f34853b6f8",
+    "size": "41",
+    "stock": 0
+   },
+   {
+    "id": "82713028-aca6-48d1-89b4-79e859606be4",
+    "size": "42",
+    "stock": 18
+   },
+   {
+    "id": "d9a72fbd-4a85-4620-92c5-2815285a5d4a",
+    "size": "43",
+    "stock": 11
+   },
+   {
+    "id": "4a12f29e-b611-441e-a9c6-5ebcca6de45a",
+    "size": "44",
+    "stock": 2
+   },
+   {
+    "id": "f7b92319-abbb-4acd-8716-b1a0699443ff",
+    "size": "45",
+    "stock": 2
+   }
+  ]
+ },
+ {
+  "slug": "qora-charm-lofer",
+  "title": {
+   "uz": "Qora charm loferlar",
+   "uz-Cyrl": "Қора чарм лоферлар",
+   "ru": "Чёрные кожаные лоферы",
+   "en": "Black penny loafers"
+  },
+  "description": {
+   "uz": "Yaltiroq charmdan klassik loferlar — ofis va tadbirlar uchun.",
+   "uz-Cyrl": "Ялтироқ чармдан классик лоферлар — офис ва тадбирлар учун.",
+   "ru": "Классические лоферы из полированной кожи.",
+   "en": "Classic penny loafers in polished leather."
+  },
+  "material": {
+   "uz": "Laklangan charm",
+   "uz-Cyrl": "Лакланган чарм",
+   "ru": "Полированная кожа",
+   "en": "Polished leather"
+  },
+  "color": {
+   "uz": "Qora",
+   "uz-Cyrl": "Қора",
+   "ru": "Чёрный",
+   "en": "Black"
+  },
+  "category": "acc",
+  "gender": "men",
+  "price": 749000,
+  "compare": null,
+  "image": "/catalog/sh-black-loafers.webp",
+  "variants": [
+   {
+    "id": "c32bd846-3773-46f6-9087-68061888b7aa",
+    "size": "40",
+    "stock": 11
+   },
+   {
+    "id": "eff4ba2a-912b-47f4-a7d7-91e96476c5ba",
+    "size": "41",
+    "stock": 6
+   },
+   {
+    "id": "567941c0-0077-43b3-a194-8ac9462541a0",
+    "size": "42",
+    "stock": 18
+   },
+   {
+    "id": "805b9bb8-2130-438f-8249-107e517a0129",
+    "size": "43",
+    "stock": 3
+   },
+   {
+    "id": "4e2858c9-1790-4ae6-b599-6f05608b96ee",
+    "size": "44",
+    "stock": 15
+   },
+   {
+    "id": "42773905-9d54-4091-a046-76ecc314b6f7",
+    "size": "45",
+    "stock": 12
+   }
+  ]
+ },
+ {
+  "slug": "bej-kabluk-sandal",
+  "title": {
+   "uz": "Bej kablukli sandal",
+   "uz-Cyrl": "Беж каблукли сандал",
+   "ru": "Бежевые босоножки на каблуке",
+   "en": "Nude block-heel sandals"
+  },
+  "description": {
+   "uz": "Barqaror kvadrat kablukli, ingichka bog'ichli charm sandal.",
+   "uz-Cyrl": "Барқарор квадрат каблукли, ингичка боғичли чарм сандал.",
+   "ru": "Кожаные босоножки на устойчивом каблуке с тонкими ремешками.",
+   "en": "Strappy leather sandals on a stable block heel."
+  },
+  "material": {
+   "uz": "Tabiiy charm",
+   "uz-Cyrl": "Табиий чарм",
+   "ru": "Натуральная кожа",
+   "en": "Genuine leather"
+  },
+  "color": {
+   "uz": "Bej",
+   "uz-Cyrl": "Беж",
+   "ru": "Бежевый",
+   "en": "Nude"
+  },
+  "category": "acc",
+  "gender": "women",
+  "price": 559000,
+  "compare": 649000,
+  "image": "/catalog/sh-block-sandals.webp",
+  "variants": [
+   {
+    "id": "b0067642-d5aa-4a8b-bd88-b0c52cedbea1",
+    "size": "36",
+    "stock": 11
+   },
+   {
+    "id": "fb179653-5217-4f41-8a1c-7ecd68db6f7a",
+    "size": "37",
+    "stock": 15
+   },
+   {
+    "id": "ed9cb6aa-cac0-4167-861e-99876e4eb177",
+    "size": "38",
+    "stock": 18
+   },
+   {
+    "id": "3e52033a-e33c-4de9-a3d0-f0c9af9ddbe1",
+    "size": "39",
+    "stock": 15
+   },
+   {
+    "id": "5db94ab1-465a-4d0b-a6d2-acf5a647999f",
+    "size": "40",
+    "stock": 2
+   }
+  ]
+ }
+]

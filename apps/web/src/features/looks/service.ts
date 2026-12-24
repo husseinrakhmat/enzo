@@ -27,7 +27,7 @@ export async function buildLook(query: string, shop: ShopItem[], locale: Locale,
   if (!process.env.AI_GATEWAY_API_KEY && !process.env.VERCEL_OIDC_TOKEN) return fallback(query, pool);
   const catalog = pool.map((i) => ({ slug: i.slug, title: i.title, layer: slotOf(i.cat), color: i.color, material: i.material, gender: i.gender, price: i.price }));
   const { output } = await generateText({
-    model: process.env.AI_MODEL ?? "anthropic/claude-sonnet-5-5",
+    model: process.env.AI_MODEL ?? "anthropic/claude-sonnet-5.5",
     output: Output.object({ schema }),
     system: `You are a stylist for the ENZO clothing store. Build ONE complete outfit only from the catalog: exactly one "top", exactly one "bottom", optionally one "outer" layer and up to two "acc". Colors must work together and suit the occasion. Use only slugs from the catalog. Give the look a short catchy name and a brief reason per item, both in ${language[locale]}.`,
     prompt: `Occasion / wish: ${query}\nCatalog: ${JSON.stringify(catalog)}`,
