@@ -22,6 +22,28 @@ const CATEGORY_WORDS: Record<Category, string> = {
 };
 const GENDER_WORDS = { men: "erkak erkaklar uchun мужской мужчин men mens", women: "ayol ayollar uchun женский женщин women womens", kids: "bola bolalar детский дети kids" };
 
+// Mavsum: bazada fasl ko'pincha yozilmagan, shuning uchun uni material va tavsifdan aniqlaymiz.
+// "qishga issiq kurtka" so'rovida bahorgi denim kurtka emas, flis yoki puxovik chiqishi kerak.
+// Yengil mato yoki yomg'irga mo'ljallangan kiyim "issiq rang" kabi so'zlardan qat'i nazar qishga mos emas.
+const LIGHT_MATERIAL_STEMS = ["denim", "dzhins", "jinsi", "zigir", "linen", "lyon", "ipak", "silk", "shyolk", "shelk",
+  "trench", "trenc", "yomgir", "rain", "plash"];
+const WARM_STEMS = ["jun", "wool", "sherst", "flis", "fleece", "polar", "puxovik", "puffer", "pux", "parr", "kashemir",
+  "cashmere", "mohair", "merinos", "issiq", "tepl", "tyopl", "warm", "uteplen", "bushlat", "peacoat", "palto", "palt", "parka"];
+const LIGHT_STEMS = ["yozgi", "summer", "letn", "yengil", "legk", "lyogk", "bahor", "spring", "vesen"];
+const WINTER_QUERY = ["qish", "zimn", "zima", "tepl", "tyopl", "winter", "warm", "issiq", "sovuq", "xolod", "cold"];
+const WARM_WORDS = "qish qishki qishga qishda issiq zimn tepl tyopl winter warm";
+const LIGHT_WORDS = "bahor bahorgi yoz yozgi yengil vesen letn legk spring summer light";
+
+/** Kiyim issiqmi, yengilmi (yoki noma'lum): nom, tavsif va material so'zlari bo'yicha. Issiq belgisi ustun. */
+export function warmthOf(item: AgentItem): "warm" | "light" | null {
+  const words = tokens([...Object.values(item.title), ...Object.values(item.description), ...Object.values(item.material)].join(" "));
+  const has = (stems: string[]) => words.some((w) => stems.some((s) => w.startsWith(s)));
+  if (has(LIGHT_MATERIAL_STEMS)) return "light";
+  if (has(WARM_STEMS)) return "warm";
+  if (has(LIGHT_STEMS)) return "light";
+  return null;
+}
+
 /** Bitta mahsulotni qidiruv matniga aylantiradi (embedding va kalit so'z uchun bir xil). */
 export function documentOf(item: AgentItem): string {
   const parts = [
@@ -30,6 +52,7 @@ export function documentOf(item: AgentItem): string {
     ...new Set(Object.values(item.color)), ...new Set(Object.values(item.material)),
     CATEGORY_WORDS[item.category],
     item.gender ? GENDER_WORDS[item.gender] : "uniseks унисекс unisex",
+    { warm: WARM_WORDS, light: LIGHT_WORDS, none: "" }[warmthOf(item) ?? "none"],
   ];
   return parts.filter(Boolean).join(" | ");
 }
@@ -89,20 +112,29 @@ export class CatalogIndex {
     }
   }
 
-  async search(items: AgentItem[], query: string, filters: SearchFilters = {}, limit = 5): Promise<AgentItem[]> {
+  /**
+   * sort "price_asc": mijoz "arzonrog'i" desa — avval eng mos nomzodlar olinadi (eng yaxshi ballning 60% idan yuqori),
+   * keyin ular narx bo'yicha saralanadi. Shunda arzon, lekin mos kelmaydigan narsa chiqmaydi.
+   */
+  async search(items: AgentItem[], query: string, filters: SearchFilters = {}, limit = 5, sort: "relevance" | "price_asc" = "relevance"): Promise<AgentItem[]> {
     await this.sync(items);
     const pool = items.filter((i) => matchesFilters(i, filters));
     if (!pool.length) return [];
     const q = tokens(query);
+    // Qishki so'rovda yengil kiyim (denim, zig'ir, trench) pastga tushadi — o'chirilmaydi, boshqa variant bo'lmasa ham chiqadi.
+    const wantsWarm = q.some((t) => WINTER_QUERY.some((w) => sameStem(t, w)));
     const qVector = normalize(query) ? ((await this.tryEmbed([query]))?.[0] ?? null) : null;
     return pool
       .map((item) => {
         const doc = this.docs.get(item.slug);
         const kw = doc ? keywordScore(q, doc.tokens) : 0;
         const sem = qVector && doc?.vector ? cosineSimilarity(qVector, doc.vector) : 0;
-        return { item, score: qVector ? 0.7 * sem + 0.3 * kw : kw };
+        const score = qVector ? 0.7 * sem + 0.3 * kw : kw;
+        return { item, score: wantsWarm && warmthOf(item) === "light" ? score * 0.5 : score };
       })
       .sort((a, b) => b.score - a.score)
+      .filter((x, k, all) => sort === "relevance" || (k < Math.max(limit * 2, 8) && x.score >= 0.6 * all[0].score))
+      .sort((a, b) => (sort === "price_asc" ? a.item.price - b.item.price : 0))
       .slice(0, limit)
       .map((x) => x.item);
   }

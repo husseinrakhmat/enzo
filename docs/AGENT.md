@@ -77,11 +77,13 @@ Natija `evals/results/<model>.json` fayliga yoziladi: umumiy o'tish foizi, har b
 | Agent tuzatildi | 93% (28/30) | Javob tili qat'iy mijozning oxirgi xabariga bog'landi (misollar bilan); byudjet yetmasa eng yaqin haqiqiy variant narxi bilan ko'rsatiladi; o'lcham taxminiy ekani aytiladi; mahsulot faqat vosita maydonlari bilan tasvirlanadi |
 | Hakam mezoni aniqlandi | 97% (29/30) | Do'kon qoidasi bo'yicha bitta qo'shimcha mahsulot taklifi xato emas |
 | Jonli Telegram tekshiruvi (2026-12-20) | **97% (31/32)** | Model mijoz jinsini o'zicha taxmin qilib, jins filtrini qo'yayotgan edi: endi filtr faqat mijoz aytganda qo'yiladi, qo'yilsa ham boshqa jinsdagi aniq mosliklar qaytariladi. Byudjetga hech narsa sig'masa, vosita eng arzon haqiqiy variantlarni o'zi qaytaradi. Embedding limiti tugasa, qidiruv kalit so'z bilan davom etadi. Qo'shimcha taklif faqat vosita topgan mahsulotdan. **Eval katalogi tuzatildi:** u bazadan to'g'ridan-to'g'ri olingani uchun saytda ko'rinmaydigan 12 ta mahsulotni (asosiy rasmi yo'q) ham o'z ichiga olgan edi; endi sayt bilan bir xil (70 ta). Yangi holatlar: `search-no-gender`, `search-hidden-product` |
+| Qishki kurtka va o'lcham (2026-12-26) | **94% (31/33)**, keyin ikkala xato ham alohida qayta yugurishda o'tdi | Qidiruv kiyim issiq yoki yengilligini material va nomdan aniqlaydi (jun, flis, puxovik — issiq; denim, zig'ir, ipak, trench — yengil): qishki so'rovda yengil kiyim pastga tushadi, kartada `warmth` maydoni bor. `search_products` ga `sort: "price_asc"` qo'shildi ("arzonrog'i"). O'lchov berilsa, agent mahsulot so'ramasdan darhol `recommend_size` ni chaqiradi. Katalogga 12 ta mahsulot rasmi qo'shildi (82 ta) |
 
 Barcha avtomatik tekshiruvlar: o'ylab topilgan narx 0, kerakli vosita 100%, mahsulot cheklovlari 100%, til 97%.
 Bitta suhbat narxi pullik tarif bo'yicha ~$0.0016. Kechikish (p50 ~12 s) bepul darajadagi navbat va qayta urinishlarni ham o'z ichiga oladi.
 
-Cheklovlar: 32 holat kichik to'plam, LLM hakam esa har safar biroz farqli baho beradi: oxirgi ikki to'liq yugurish 94% va 97%.
+Cheklovlar: 33 holat kichik to'plam, LLM hakam esa har safar biroz farqli baho beradi. Oxirgi to'liq yugurish 94% (31/33): bitta holat bepul limit tufayli ishlamadi, bittasi (`size-ru-measure`) agent ko'rsatmasi bilan tuzatildi va o'lcham guruhi qayta yugurishda 3/3 o'tdi.
+Gemini bepul darajasida kuniga 500 ta generatsiya so'rovi bor va u saytdagi bot bilan umumiy: to'liq eval ~140 so'rov sarflaydi.
 Gemini bepul darajasida embedding uchun daqiqasiga 100 so'rov limiti bor (katalogni indekslash ~82 so'rov); limit tugasa qidiruv bir daqiqa kalit so'z bilan ishlaydi.
 
 ## Admin panel

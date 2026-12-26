@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { normalize } from "./normalize";
-import { CatalogIndex } from "./search";
+import { CatalogIndex, warmthOf } from "./search";
 import { adviseSize, nearestAvailable } from "./size";
 import type { AgentItem } from "./types";
 
@@ -77,4 +77,28 @@ test("CatalogIndex: embedding xatosida kalit so'z bilan qidiradi", async () => {
   assert.equal(found[0].slug, "qora-slim-jinsi");
   await index.search(items, "oq ko'ylak");
   assert.equal(calls, 1, "limit tugaganda har so'rovda qayta urinmaydi");
+});
+
+const outer = [
+  item("denim-kurtka", { title: l4("Denim kurtka", "Деним куртка", "Джинсовая куртка", "Denim jacket"), category: "outer", price: 599_000, material: l4("denim", "denim", "denim", "denim") }),
+  item("issiq-flis-kurtka", { title: l4("Issiq flis kurtka", "Иссиқ флис куртка", "Тёплая флисовая куртка", "Warm fleece jacket"), category: "outer", price: 389_000, material: l4("Polar flis", "Полар флис", "Полар-флис", "Polar fleece") }),
+  item("jun-palto", { title: l4("Jun palto", "Жун пальто", "Шерстяное пальто", "Wool coat"), category: "outer", gender: "men", price: 1_290_000 }),
+  item("klassik-trench", { title: l4("Klassik trench", "Классик тренч", "Классический тренч", "Classic trench coat"), category: "outer", price: 1_490_000 }),
+];
+
+test("warmthOf: material va nom bo'yicha issiq/yengil", () => {
+  assert.deepEqual(outer.map(warmthOf), ["light", "warm", "warm", "light"]);
+});
+
+test("qishki so'rovda yengil kiyim issiqdan keyin turadi", async () => {
+  const found = await new CatalogIndex(null).search(outer, "qishga kurtka", {}, 4);
+  const pos = (s: string) => found.findIndex((i) => i.slug === s);
+  assert.ok(pos("issiq-flis-kurtka") < pos("denim-kurtka"));
+  assert.ok(pos("jun-palto") < pos("klassik-trench"));
+});
+
+test("price_asc: mos nomzodlar narx bo'yicha", async () => {
+  const found = await new CatalogIndex(null).search(outer, "qishki issiq kurtka", {}, 2, "price_asc");
+  assert.equal(found[0].slug, "issiq-flis-kurtka");
+  assert.ok(found.every((i) => warmthOf(i) === "warm"));
 });

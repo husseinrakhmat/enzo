@@ -1,7 +1,7 @@
 import { tool } from "ai";
 import { z } from "zod";
 import type { Locale } from "@enzo/core/i18n";
-import type { CatalogIndex } from "./search";
+import { warmthOf, type CatalogIndex } from "./search";
 import { adviseSize, nearestAvailable, SIZES } from "./size";
 import type { AgentItem, OrderSummary, StoreInfo } from "./types";
 
@@ -34,6 +34,7 @@ export function card(item: AgentItem, deps: Pick<AgentDeps, "siteUrl" | "locale"
     material: item.material.en || item.material.uz,
     category: item.category,
     gender: item.gender ?? "unisex",
+    warmth: warmthOf(item) ?? "unknown", // warm = qishga mos; light = bahor/yoz
     sizesInStock: item.variants.filter((v) => v.stock > 0).map((v) => v.size ?? "one-size"),
     url: `${deps.siteUrl}/${deps.locale}/p/${item.slug}`,
     image: absolute(deps.siteUrl, item.image),
@@ -56,11 +57,13 @@ export function createTools(deps: AgentDeps) {
         minPrice: z.number().int().nonnegative().optional().describe("In UZS (so'm)"),
         maxPrice: z.number().int().positive().optional().describe("In UZS (so'm). 1 mln = 1000000"),
         size: z.enum(SIZES).optional(),
+        sort: z.enum(["relevance", "price_asc"]).default("relevance")
+          .describe("price_asc when the customer asks for cheap or cheaper options (arzon, arzonrog'i, дешевле, cheapest)"),
         limit: z.number().int().min(1).max(8).default(4),
       }),
-      execute: async ({ query, limit, ...filters }) => {
+      execute: async ({ query, limit, sort, ...filters }) => {
         const items = await deps.items();
-        const found = await deps.index.search(items, query, filters, limit);
+        const found = await deps.index.search(items, query, filters, limit, sort);
         if (!found.length && filters.maxPrice) {
           // Byudjetga hech narsa sig'masa: shu so'rovga mos eng arzon haqiqiy variantlarni narxi bilan qaytaramiz.
           const above = await deps.index.search(items, query, { ...filters, maxPrice: undefined }, 8);
@@ -73,7 +76,7 @@ export function createTools(deps: AgentDeps) {
         if (!filters.gender) return { count: found.length, products: found.map((i) => card(i, deps)) };
         // Model jinsni noto'g'ri taxmin qilsa, aniq mos mahsulot yo'qolmasin: boshqa jinsdagi eng yaxshi mosliklarni alohida qaytaramiz.
         const seen = new Set(found.map((i) => i.slug));
-        const broad = await deps.index.search(items, query, { ...filters, gender: undefined }, limit);
+        const broad = await deps.index.search(items, query, { ...filters, gender: undefined }, limit, sort);
         const otherGender = broad.filter((i) => !seen.has(i.slug)).slice(0, 2);
         return {
           count: found.length,
