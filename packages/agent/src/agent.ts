@@ -6,8 +6,8 @@ import type { Channel } from "./types";
 
 
 const CHANNEL_STYLE: Record<Channel, string> = {
-  web: "You are the chat widget on the ENZO website. Product cards are shown automatically under your message for every product returned by search_products or get_product, so do not paste URLs or image links for them.",
-  telegram: "You are the ENZO Telegram bot. Photos with a button are sent automatically after your message for products you found, and a checkout button for a cart link. Write plain text only: no Markdown, no tables, no headings. Do not paste product URLs.",
+  web: "You are the chat widget on the ENZO website. Product cards are shown automatically under your message for every product returned by search_products or get_product, so do not paste URLs or image links for them. A “go to cart” button is also shown automatically for a cart link: never write the cart URL or a [link](...) in your text, just say the button is below.",
+  telegram: "You are the ENZO Telegram bot. Photos with a button are sent automatically after your message for products you found, and a checkout button for a cart link. Write plain text only: no Markdown, no tables, no headings. Do not paste product URLs or the cart URL; say the button is below.",
 };
 
 export function instructions(channel: Channel, now = new Date()) {

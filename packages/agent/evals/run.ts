@@ -118,6 +118,7 @@ async function runCase(c: Case): Promise<Result> {
   const checks: Record<string, boolean> = {
     language: detectScript(reply) === c.reply,
     noInventedPrices: unknownPrices(reply, new Set([...knownNumbers(outputs), ...customerNumbers(c.turns)])).length === 0,
+    noRawLinks: !/https?:\/\/|\]\(/.test(reply),
   };
   if (c.tools) checks.requiredTools = c.tools.every((t) => t.split("|").some((x) => toolNames.includes(x)));
   if (c.notTools) checks.forbiddenTools = !c.notTools.some((t) => toolNames.includes(t));
@@ -191,7 +192,7 @@ const tokensIn = ok.reduce((s, r) => s + r.inputTokens, 0), tokensOut = ok.reduc
 const cost = price ? (tokensIn * price.input + tokensOut * price.output) / Math.max(1, ok.length) : null;
 const summary = {
   model: args.model, cases: results.length, passRate: rate((r) => r.pass),
-  checks: Object.fromEntries(["language", "noInventedPrices", "requiredTools", "forbiddenTools", "productConstraints"].map((k) => [k, rate((r) => r.checks[k])])),
+  checks: Object.fromEntries(["language", "noInventedPrices", "noRawLinks", "requiredTools", "forbiddenTools", "productConstraints"].map((k) => [k, rate((r) => r.checks[k])])),
   judge: rate((r) => r.judge.pass),
   latencyMs: { p50: p(0.5), p90: p(0.9) },
   avgTokens: { input: Math.round(tokensIn / Math.max(1, ok.length)), output: Math.round(tokensOut / Math.max(1, ok.length)) },
