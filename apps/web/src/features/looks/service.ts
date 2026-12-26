@@ -1,6 +1,7 @@
 import "server-only";
 import { generateText, Output } from "ai";
 import { z } from "zod";
+import { defaultModel, hasAi, resolveModel } from "@enzo/agent";
 import type { Locale } from "@enzo/core/i18n";
 import type { ShopItem } from "@/features/shop/data";
 import { LIMIT, slotOf, type Slot } from "./slots";
@@ -24,14 +25,17 @@ function tidy(items: Look["items"], shop: ShopItem[]): Look["items"] {
 
 export async function buildLook(query: string, shop: ShopItem[], locale: Locale, gender: "men" | "women" | null): Promise<Look> {
   const pool = shop.filter((i) => i.gender !== "kids" && (!gender || !i.gender || i.gender === gender));
-  if (!process.env.AI_GATEWAY_API_KEY && !process.env.VERCEL_OIDC_TOKEN) return fallback(query, pool);
+  if (!hasAi()) return fallback(query, pool);
   const catalog = pool.map((i) => ({ slug: i.slug, title: i.title, layer: slotOf(i.cat), color: i.color, material: i.material, gender: i.gender, price: i.price }));
-  const { output } = await generateText({
-    model: process.env.AI_MODEL ?? "anthropic/claude-sonnet-5.5",
+  // Bepul limit tugasa yoki model javob bermasa, sahifa yiqilmaydi: kalit so'z bo'yicha obraz yig'iladi.
+  const res = await generateText({
+    model: resolveModel(process.env.AI_MODEL || defaultModel()),
     output: Output.object({ schema }),
     system: `You are a stylist for the ENZO clothing store. Build ONE complete outfit only from the catalog: exactly one "top", exactly one "bottom", optionally one "outer" layer and up to two "acc". Colors must work together and suit the occasion. Use only slugs from the catalog. Give the look a short catchy name and a brief reason per item, both in ${language[locale]}.`,
     prompt: `Occasion / wish: ${query}\nCatalog: ${JSON.stringify(catalog)}`,
-  });
+  }).catch(() => null);
+  if (!res) return fallback(query, pool);
+  const { output } = res;
   const items = tidy(output.items, pool);
   return items.length ? { name: output.name, items } : fallback(query, pool);
 }

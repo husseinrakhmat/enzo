@@ -1,6 +1,7 @@
 import "server-only";
 import { generateText, Output } from "ai";
 import { z } from "zod";
+import { defaultModel, hasAi, resolveModel } from "@enzo/agent";
 import type { Locale } from "@enzo/core/i18n";
 import type { Product } from "@/features/catalog/types";
 
@@ -12,15 +13,17 @@ const schema = z.object({
 export type Recommendation = z.infer<typeof schema>["items"][number];
 
 export async function recommend(query: string, products: Product[], locale: Locale): Promise<Recommendation[]> {
-  if (!process.env.AI_GATEWAY_API_KEY && !process.env.VERCEL_OIDC_TOKEN) return fallback(query, products);
+  if (!hasAi()) return fallback(query, products);
 
   const catalog = products.map(({ id, name, price, tags }) => ({ id, name, price, tags }));
-  const { output } = await generateText({
-    model: process.env.AI_MODEL ?? "anthropic/claude-sonnet-5.5",
+  const res = await generateText({
+    model: resolveModel(process.env.AI_MODEL || defaultModel()),
     output: Output.object({ schema }),
     system: `You are a stylist for the ENZO clothing store. Use only ids from the catalog. Write each reason briefly in ${language[locale]}.`,
     prompt: `Customer request: ${query}\nCatalog: ${JSON.stringify(catalog)}`,
-  });
+  }).catch(() => null); // limit yoki tarmoq xatosida oddiy tavsiyaga qaytamiz
+  if (!res) return fallback(query, products);
+  const { output } = res;
   const ids = new Set(products.map((p) => p.id));
   return output.items.filter((i) => ids.has(i.id));
 }
