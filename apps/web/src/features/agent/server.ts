@@ -1,6 +1,6 @@
 import "server-only";
 import { createHash } from "node:crypto";
-import { aiEmbedder, CatalogIndex, defaultModel, hasAi as aiConfigured, type AgentItem, type Channel, type OrderSummary, type RunSummary, type StoreInfo } from "@enzo/agent";
+import { aiEmbedder, CatalogIndex, defaultModel, EMBEDDING_DIMENSIONS, EMBEDDING_MODEL, type VectorStore, hasAi as aiConfigured, type AgentItem, type Channel, type OrderSummary, type RunSummary, type StoreInfo } from "@enzo/agent";
 import { locales, type Locale } from "@enzo/core/i18n";
 import { listZones } from "@/features/orders/zones";
 import { RETURN_DAYS } from "@/features/returns/window";
@@ -26,8 +26,23 @@ export async function agentItems(): Promise<AgentItem[]> {
   }));
 }
 
-// Vektorlar xotirada: bitta server nusxasi ichida katalog o'zgarmaguncha qayta hisoblanmaydi.
-export const catalogIndex = new CatalogIndex(hasAi ? aiEmbedder(process.env.AI_EMBEDDING_MODEL) : null);
+// Vektorlar avval xotirada, keyin bazadagi agent_embeddings keshida: yangi deploy yoki sovuq start
+// butun katalogni qayta embedding qilmaydi — faqat matni o'zgargan mahsulotlar hisoblanadi.
+const embeddingModel = process.env.AI_EMBEDDING_MODEL || EMBEDDING_MODEL;
+const embeddingStore: VectorStore | null = canPersist ? {
+  async load(hashes) {
+    const { data, error } = await createAdminClient().from("agent_embeddings").select("hash, embedding").in("hash", hashes);
+    if (error) throw new Error(error.message);
+    return new Map((data ?? []).map((r) => [r.hash as string, r.embedding as number[]]));
+  },
+  async save(rows) {
+    const { error } = await createAdminClient().from("agent_embeddings").upsert(
+      rows.map((r) => ({ hash: r.hash, slug: r.slug, model: embeddingModel, embedding: r.vector })), { onConflict: "hash" });
+    if (error) throw new Error(error.message);
+  },
+} : null;
+export const catalogIndex = new CatalogIndex(
+  hasAi ? aiEmbedder(embeddingModel) : null, embeddingStore, `${embeddingModel}@${EMBEDDING_DIMENSIONS}`);
 
 export async function storeInfo(): Promise<StoreInfo> {
   const zones = await listZones();

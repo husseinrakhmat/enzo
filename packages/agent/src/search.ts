@@ -4,6 +4,24 @@ import type { AgentItem, Category } from "./types";
 
 export type Embedder = (values: string[]) => Promise<number[][]>;
 
+/** Embedding keshi (masalan, bazadagi jadval): matn xeshi → vektor. Xatosi qidiruvni to'xtatmaydi. */
+export type VectorStore = {
+  load(hashes: string[]): Promise<Map<string, number[]>>;
+  save(rows: { hash: string; slug: string; vector: number[] }[]): Promise<void>;
+};
+
+/** Tez, muhitga bog'liq bo'lmagan 53-bitli xesh (cyrb53): kesh kaliti uchun yetarli. */
+export function hashText(text: string): string {
+  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for (let i = 0; i < text.length; i++) {
+    const c = text.charCodeAt(i);
+    h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+}
+
 export type SearchFilters = {
   category?: Category;
   gender?: "men" | "women" | "kids";
@@ -84,17 +102,39 @@ export class CatalogIndex {
   private signature = "";
   private embedRetryAt = 0; // embedding xizmati rad etsa (masalan, bepul limit), shu vaqtgacha faqat kalit so'z bilan ishlaymiz
 
-  constructor(private embed: Embedder | null) {}
+  private memo = new Map<string, number[]>(); // xesh → vektor: bitta mahsulot o'zgarsa, faqat o'sha qayta hisoblanadi
 
-  /** Katalog o'zgarmagan bo'lsa qayta embedding qilinmaydi (imzo: slug va matnlar). */
+  /** model — kesh kalitiga qo'shiladi: model yoki o'lcham almashsa, eski vektorlar ishlatilmaydi. */
+  constructor(private embed: Embedder | null, private store: VectorStore | null = null, private model = "default") {}
+
+  /** Katalog o'zgarmagan bo'lsa hech narsa qilinmaydi; o'zgarsa, faqat keshda yo'q matnlar embedding qilinadi. */
   async sync(items: AgentItem[]): Promise<void> {
     const texts = items.map(documentOf);
     const signature = items.map((i, k) => `${i.slug}:${texts[k].length}`).join(",");
     if (signature === this.signature) return;
     if (this.docs.size && signature === this.pendingSignature && Date.now() < this.embedRetryAt) return;
-    const vectors = await this.tryEmbed(texts);
-    this.docs = new Map(items.map((item, k) => [item.slug, { tokens: tokens(texts[k]), vector: vectors?.[k] ?? null }]));
-    if (vectors || !this.embed) this.signature = signature;
+    const hashes = texts.map((t) => hashText(`${this.model}\n${t}`));
+    let vectors: (number[] | null)[] = hashes.map(() => null);
+    if (this.embed) {
+      const need = hashes.filter((h) => !this.memo.has(h));
+      if (need.length && this.store) {
+        const cached = await this.store.load(need).catch((e) => (console.warn("embedding cache read failed:", (e as Error).message), new Map<string, number[]>()));
+        for (const [h, v] of cached) this.memo.set(h, v);
+      }
+      const missing = hashes.map((h, k) => (this.memo.has(h) ? -1 : k)).filter((k) => k >= 0);
+      if (missing.length) {
+        const got = await this.tryEmbed(missing.map((k) => texts[k]));
+        if (got) {
+          missing.forEach((k, j) => this.memo.set(hashes[k], got[j]));
+          await this.store?.save(missing.map((k, j) => ({ hash: hashes[k], slug: items[k].slug, vector: got[j] })))
+            .catch((e) => console.warn("embedding cache write failed:", (e as Error).message));
+        }
+      }
+      // Hammasi bo'lsa — vektorli qidiruv; aks holda aralash ballar adolatsiz bo'ladi, shuning uchun kalit so'z.
+      if (hashes.every((h) => this.memo.has(h))) vectors = hashes.map((h) => this.memo.get(h)!);
+    }
+    this.docs = new Map(items.map((item, k) => [item.slug, { tokens: tokens(texts[k]), vector: vectors[k] }]));
+    if (vectors.every(Boolean) || !this.embed) this.signature = signature;
     else this.pendingSignature = signature; // vektorsiz indeks: keyinroq qayta urinamiz
   }
 

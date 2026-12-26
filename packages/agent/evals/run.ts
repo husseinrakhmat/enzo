@@ -1,13 +1,13 @@
 // Agent evali: har bir holatni haqiqiy model bilan o'ynaydi, avtomatik tekshiruvlar + LLM hakam.
 // Ishlatish: npm run eval -- --model anthropic/claude-sonnet-5.5 [--only checkout] [--concurrency 4]
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { generateText, Output, type ModelMessage } from "ai";
 import { z } from "zod";
-import { aiEmbedder, createSalesAgent } from "../src/agent";
-import { defaultModel, hasGateway, resolveModel } from "../src/models";
+import { aiEmbedder, createSalesAgent, EMBEDDING_DIMENSIONS } from "../src/agent";
+import { defaultModel, EMBEDDING_MODEL, hasGateway, resolveModel } from "../src/models";
 import { mentionedProducts, summarizeRun } from "../src/run";
-import { CatalogIndex } from "../src/search";
+import { CatalogIndex, type VectorStore } from "../src/search";
 import type { ProductCard } from "../src/tools";
 import type { AgentItem, StoreInfo } from "../src/types";
 import { assertFixture, cases, type Case, type Script } from "./cases";
@@ -27,7 +27,21 @@ const store: StoreInfo = {
   delivery: [{ region: "tashkent_city", fee: 25_000, freeFrom: 500_000 }, { region: "*", fee: 45_000, freeFrom: 1_000_000 }],
   returnDays: 14,
 };
-const index = new CatalogIndex(aiEmbedder());
+// Katalog vektorlari faylda keshlanadi (git'ga kirmaydi): har yugurish ~80 ta embedding so'rovini tejaydi.
+const cacheFile = new URL("./.cache/embeddings.json", import.meta.url);
+const fileStore: VectorStore = {
+  async load(hashes) {
+    const all: Record<string, number[]> = existsSync(cacheFile) ? JSON.parse(readFileSync(cacheFile, "utf8")) : {};
+    return new Map(hashes.filter((h) => all[h]).map((h) => [h, all[h]]));
+  },
+  async save(rows) {
+    const all: Record<string, number[]> = existsSync(cacheFile) ? JSON.parse(readFileSync(cacheFile, "utf8")) : {};
+    for (const r of rows) all[r.hash] = r.vector;
+    mkdirSync(new URL("./.cache/", import.meta.url), { recursive: true });
+    writeFileSync(cacheFile, JSON.stringify(all));
+  },
+};
+const index = new CatalogIndex(aiEmbedder(), fileStore, `${EMBEDDING_MODEL}@${EMBEDDING_DIMENSIONS}`);
 await index.sync(items);
 
 // — Avtomatik tekshiruvlar —

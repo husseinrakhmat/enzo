@@ -69,7 +69,11 @@ export function createSalesAgent({ channel, model = defaultModel(), maxSteps = 8
 export type SalesAgent = ReturnType<typeof createSalesAgent>;
 
 /** Embedding (Gateway yoki Gemini API orqali). Kalit yo'q bo'lsa qidiruv faqat kalit so'z bilan ishlaydi. */
+/** Vektor o'lchami: 768 sifatni deyarli yo'qotmaydi, kesh esa 4 barobar ixcham (Gemini 3072 beradi). */
+export const EMBEDDING_DIMENSIONS = 768;
+
 export function aiEmbedder(model = EMBEDDING_MODEL): Embedder {
   const m = resolveEmbeddingModel(model);
-  return async (values) => (await embedMany({ model: m, values, maxParallelCalls: 2 })).embeddings;
+  const providerOptions = { google: { outputDimensionality: EMBEDDING_DIMENSIONS } };
+  return async (values) => (await embedMany({ model: m, values, maxParallelCalls: 2, providerOptions })).embeddings;
 }

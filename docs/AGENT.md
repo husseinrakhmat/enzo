@@ -84,7 +84,7 @@ Bitta suhbat narxi pullik tarif bo'yicha ~$0.0016. Kechikish (p50 ~12 s) bepul d
 
 Cheklovlar: 33 holat kichik to'plam, LLM hakam esa har safar biroz farqli baho beradi. Oxirgi to'liq yugurish 94% (31/33): bitta holat bepul limit tufayli ishlamadi, bittasi (`size-ru-measure`) agent ko'rsatmasi bilan tuzatildi va o'lcham guruhi qayta yugurishda 3/3 o'tdi.
 Gemini bepul darajasida kuniga 500 ta generatsiya so'rovi bor va u saytdagi bot bilan umumiy: to'liq eval ~140 so'rov sarflaydi.
-Gemini bepul darajasida embedding uchun daqiqasiga 100 so'rov limiti bor (katalogni indekslash ~82 so'rov); limit tugasa qidiruv bir daqiqa kalit so'z bilan ishlaydi.
+Gemini bepul darajasida embedding uchun daqiqasiga 100 so'rov limiti bor. Shuning uchun katalog vektorlari (768 o'lchamli) bazadagi `agent_embeddings` jadvalida keshlanadi: deploy yoki sovuq start katalogni qayta embedding qilmaydi, faqat matni o'zgargan mahsulot hisoblanadi (evallarda — `evals/.cache/`). Limit baribir tugasa, qidiruv bir daqiqa kalit so'z bilan ishlaydi.
 
 ## Admin panel
 

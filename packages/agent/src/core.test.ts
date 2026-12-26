@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { normalize } from "./normalize";
-import { CatalogIndex, warmthOf } from "./search";
+import { CatalogIndex, warmthOf, type VectorStore } from "./search";
 import { adviseSize, nearestAvailable } from "./size";
 import type { AgentItem } from "./types";
 
@@ -101,4 +101,23 @@ test("price_asc: mos nomzodlar narx bo'yicha", async () => {
   const found = await new CatalogIndex(null).search(outer, "qishki issiq kurtka", {}, 2, "price_asc");
   assert.equal(found[0].slug, "issiq-flis-kurtka");
   assert.ok(found.every((i) => warmthOf(i) === "warm"));
+});
+
+test("embedding keshi: ikkinchi indeks qayta embedding qilmaydi, o'zgargan mahsulotgina hisoblanadi", async () => {
+  const saved = new Map<string, number[]>();
+  const store: VectorStore = {
+    load: async (hs) => new Map(hs.filter((h) => saved.has(h)).map((h) => [h, saved.get(h)!])),
+    save: async (rows) => rows.forEach((r) => saved.set(r.hash, r.vector)),
+  };
+  let embedded = 0;
+  const embed = async (vs: string[]) => { embedded += vs.length; return vs.map((v) => [v.length, 1]); };
+  await new CatalogIndex(embed, store, "m").search(outer, "kurtka");
+  assert.equal(embedded, outer.length + 1); // katalog + so'rov
+  embedded = 0;
+  await new CatalogIndex(embed, store, "m").search(outer, "kurtka");
+  assert.equal(embedded, 1); // faqat so'rov
+  embedded = 0;
+  const changed = outer.map((i, k) => (k === 0 ? { ...i, price: 1, description: l4("yangi", "", "", "") } : i));
+  await new CatalogIndex(embed, store, "m").search(changed, "kurtka");
+  assert.equal(embedded, 2); // o'zgargan bitta mahsulot + so'rov
 });
